@@ -67,8 +67,10 @@ a{color:inherit;text-decoration:none}
 .shead .idx{font-size:10.5px;color:var(--mut);letter-spacing:.18em}
 
 /* bento stats */
-.bento{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(min-width:760px){.bento{grid-template-columns:repeat(4,1fr);gap:10px}}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:760px){.bento{gap:10px}}
+.box.empty b{color:rgba(246,244,239,.34)}
+.box.empty{border-style:dashed}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:clamp(16px,3vw,26px)}
 .box b{display:block;font-family:"Barlow Condensed","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:clamp(26px,5.4vw,42px);line-height:1;letter-spacing:-.02em;color:#C4151F}
 .box b.r{color:var(--red2)}
@@ -209,9 +211,8 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
     <div class="shead"><h2 class="lat">Why Xfit</h2><span class="idx lat num">01</span></div>
     <div class="bento">
       <div class="box rv"><b class="num">6,988</b><span>متابع على إنستجرام</span></div>
-      <div class="box rv d1"><b class="num">59</b><span>تقييم على جوجل</span></div>
-      <div class="box rv d2"><b class="num">6ص–2ص</b><span>المواعيد، 20 ساعة في اليوم</span></div>
-      <div class="box rv d2"><b class="num" style="font-size:clamp(20px,4vw,30px);letter-spacing:0">CYBEX</b><span>ماركة الأجهزة</span></div>
+      <div class="box empty rv d1"><b>—</b><span>عدد المشتركين</span></div>
+      <div class="box empty rv d2"><b>—</b><span>عدد اللي اتدربوا</span></div>
     </div>
   </section>
 
