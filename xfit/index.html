@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
 <link rel="stylesheet" href="hero2.css">
-<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="gallery2.css">
 <style>
 @font-face{font-family:Cairo;src:url(cairo400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Cairo;src:url(cairo800.woff2) format("woff2");font-weight:800;font-display:swap}
@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
 .bento{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(min-width:760px){.bento{grid-template-columns:repeat(4,1fr);gap:10px}}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:clamp(16px,3vw,26px)}
-.box b{display:block;font-family:"Barlow Condensed","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:clamp(26px,5.4vw,42px);line-height:1;letter-spacing:-.02em;color:var(--neon)}
+.box b{display:block;font-family:"Barlow Condensed","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:clamp(26px,5.4vw,42px);line-height:1;letter-spacing:-.02em;color:#C4151F}
 .box b.r{color:var(--red2)}
 .box span{display:block;margin-top:8px;font-size:11.5px;color:var(--mut)}
 
@@ -82,6 +82,29 @@ a{color:inherit;text-decoration:none}
 .shots figure{margin:0;overflow:hidden;border-radius:3px;height:clamp(240px,54vw,520px);background-size:cover;background-position:center}
 .shots img{width:100%;height:clamp(240px,54vw,520px);object-fit:cover;transition:transform 1.5s cubic-bezier(.16,1,.3,1)}
 .shots figure:hover img{transform:scale(1.04)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.gal>div{background-size:cover;background-position:center;border-radius:3px}
+.gal .g1,.gal .g6{grid-column:1/-1}
+.gal .g1{aspect-ratio:16/9}
+.gal .g6{aspect-ratio:16/9}
+.gal .g2,.gal .g3,.gal .g4,.gal .g5{aspect-ratio:4/5}
+@media(min-width:760px){
+  .gal{grid-template-columns:repeat(3,1fr);gap:8px}
+  .gal .g1{aspect-ratio:21/9}
+  .gal .g6{grid-column:2/-1;aspect-ratio:4/5}
+}
+
+/* reviews */
+.revs{display:grid;gap:10px}
+@media(min-width:760px){.revs{grid-template-columns:1fr 1fr}}
+.rev{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:clamp(16px,3vw,24px)}
+.rev .st{color:#C4151F;font-size:12px;letter-spacing:.28em}
+.rev blockquote{margin:12px 0 0;font-size:14.5px;line-height:1.9;color:#E6E3DC}
+.rev figcaption{display:flex;align-items:baseline;gap:8px;margin-top:14px;font-size:12px;color:var(--mut)}
+.rev figcaption b{color:var(--ink);font-weight:800}
+.rsrc{margin:14px 0 0;font-size:11.5px;color:var(--mut)}
 
 /* band */
 .band{position:relative;min-height:clamp(360px,62vh,620px);display:flex;align-items:center;overflow:hidden;margin-top:var(--sec)}
@@ -164,7 +187,7 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
      <div class="col">
       <p class="kick lat">Alexandria · Ibrahimiyah</p>
       <h1 dir="ltr">Look<br>Better.<br><em>Get Stronger.</em></h1>
-      <p class="sub">أجهزة CYBEX، كارديو، ومدربين على الأرض — في&nbsp;63&nbsp;شارع عمر لطفي، الإبراهيمية.</p>
+      <p class="sub">كارديو وحديد، ومدربين على الأرض — في&nbsp;63&nbsp;شارع عمر لطفي، الإبراهيمية.</p>
       <div class="row">
         <a class="btn solid" data-wa href="#">كلمنا على واتساب</a>
         <a class="btn ghost" href="#hours">المواعيد</a>
@@ -173,19 +196,22 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
     </div>
   </section>
 
-  <section class="collage" aria-label="صور من الجيم">
-    <div class="shot-in1 rv"></div>
-    <div class="shot-in3 rv d1"></div>
-    <div class="shot-in2 rv d2"></div>
+  <section class="gal" aria-label="صور من الجيم">
+    <div class="g1 rv"></div>
+    <div class="g2 rv"></div>
+    <div class="g3 rv d1"></div>
+    <div class="g4 rv"></div>
+    <div class="g5 rv d1"></div>
+    <div class="g6 rv"></div>
   </section>
 
   <section class="wrap">
-    <div class="shead"><h2 class="lat">By the numbers</h2><span class="idx lat num">01</span></div>
+    <div class="shead"><h2 class="lat">Why Xfit</h2><span class="idx lat num">01</span></div>
     <div class="bento">
-      <div class="box rv"><b class="num">3.8</b><span>تقييم جوجل</span></div>
-      <div class="box rv d1"><b class="num">59</b><span>مراجعة</span></div>
-      <div class="box rv d2"><b class="num">7</b><span>أيام في الأسبوع</span></div>
-      <div class="box rv d2"><b class="num">2ص</b><span>آخر موعد للتمرين</span></div>
+      <div class="box rv"><b class="num">6,988</b><span>متابع على إنستجرام</span></div>
+      <div class="box rv d1"><b class="num">59</b><span>تقييم على جوجل</span></div>
+      <div class="box rv d2"><b class="num">6ص–2ص</b><span>المواعيد، 20 ساعة في اليوم</span></div>
+      <div class="box rv d2"><b class="num" style="font-size:clamp(20px,4vw,30px);letter-spacing:0">CYBEX</b><span>ماركة الأجهزة</span></div>
     </div>
   </section>
 
@@ -242,6 +268,33 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
       <a class="btn solid" data-wa href="#">كلمنا على واتساب</a>
       <a class="btn ghost" href="https://www.google.com/maps/place/X+fit+gym/@31.2137192,29.9251254,17z/data=!4m7!3m6!1s0x14f5c5a42cebf72b:0x4559ab4a099fc82e!8m2!3d31.2137192!4d29.9251254!10e1!16s%2Fg%2F11v69yyb62" target="_blank" rel="noopener">افتح الخريطة</a>
     </div>
+  </section>
+
+  <section class="wrap" id="reviews">
+    <div class="shead"><h2 class="lat">Reviews</h2><span class="idx lat num">05</span></div>
+    <div class="revs">
+      <figure class="rev rv">
+        <div class="st">★★★★★</div>
+        <blockquote>ماشاءالله الجيم ممتاز ولسه عاملين تجديدات وجايبين اجهزه جديده والكباتن ممتازه ومتعاونه جدا بنحس ف الجيم اننا كلنا عيله</blockquote>
+        <figcaption><b>Rahma ahmed</b><span>جوجل</span></figcaption>
+      </figure>
+      <figure class="rev rv d1">
+        <div class="st">★★★★★</div>
+        <blockquote>One of the best gym I've visited so far in Alexandria. The equipment and machines are very new and well maintained.. treadmill, bicycle, stairs climber and cardio section are working perfectly and have no time limit. This gym is powered by both air conditioner and big standing fan so it's really comfortable in the summer.</blockquote>
+        <figcaption><b>Izzat</b><span>جوجل</span></figcaption>
+      </figure>
+      <figure class="rev rv">
+        <div class="st">★★★★★</div>
+        <blockquote>The best gym in Alexandria, the best in the area and always advanced👌</blockquote>
+        <figcaption><b>Captin Fathy</b><span>جوجل</span></figcaption>
+      </figure>
+      <figure class="rev rv d1">
+        <div class="st">★★★★★</div>
+        <blockquote>The best gym in this area</blockquote>
+        <figcaption><b>Eslam Abuzaid</b><span>جوجل</span></figcaption>
+      </figure>
+    </div>
+    <p class="rsrc">أراء حقيقية من جوجل، منقولة زي ما هي.</p>
   </section>
 
 </main>
