@@ -106,7 +106,21 @@ a{color:inherit;text-decoration:none}
 .rev blockquote{margin:12px 0 0;font-size:14.5px;line-height:1.9;color:#E6E3DC}
 .rev figcaption{display:flex;align-items:baseline;gap:8px;margin-top:14px;font-size:12px;color:var(--mut)}
 .rev figcaption b{color:var(--ink);font-weight:800}
-.rsrc{margin:14px 0 0;font-size:11.5px;color:var(--mut)}
+
+
+/* lightbox */
+.gal>div{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:60;display:none;background:rgba(7,7,8,.96)}
+.lb.on{display:flex;align-items:center;justify-content:center}
+.lb img{max-width:92vw;max-height:84vh;object-fit:contain;border-radius:4px;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+.lb button{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;
+  background:rgba(246,244,239,.08);border:1px solid rgba(246,244,239,.2);border-radius:50%;color:var(--ink);
+  font-size:20px;line-height:1;font-family:inherit;cursor:pointer}
+.lb button:hover{background:rgba(246,244,239,.16)}
+.lb-x{top:16px;left:16px;font-size:24px}
+.lb-p{top:50%;right:12px;transform:translateY(-50%)}
+.lb-n{top:50%;left:12px;transform:translateY(-50%)}
+.lb-c{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.14em;color:var(--mut)}
 
 /* band */
 .band{position:relative;min-height:clamp(360px,62vh,620px);display:flex;align-items:center;overflow:hidden;margin-top:var(--sec)}
@@ -125,7 +139,14 @@ a{color:inherit;text-decoration:none}
 @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;height:clamp(170px,32vw,210px);object-fit:cover}
-.card .t{padding:clamp(16px,2.6vw,22px)}
+.card .t{display:block;width:100%;text-align:right;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;padding:clamp(16px,2.6vw,22px);position:relative;padding-left:44px}
+.card .chev{position:absolute;left:clamp(14px,2.4vw,20px);top:clamp(16px,2.6vw,22px);width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(246,244,239,.24);border-radius:50%;font-size:14px;line-height:1;color:var(--mut);transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s}
+.card.open .chev{transform:rotate(45deg);border-color:var(--red2);color:var(--red2)}
+.card .panel{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.16,1,.3,1)}
+.card.open .panel{max-height:520px}
+.card .pimg{height:clamp(150px,30vw,190px);background-size:cover;background-position:center;border-top:1px solid var(--line)}
+.card .note{margin:0;padding:14px clamp(16px,2.6vw,22px) clamp(16px,2.6vw,22px);color:var(--mut);font-size:12px;line-height:1.8;border-top:1px solid var(--line)}
 .card h3{margin:0;font-size:clamp(16px,2.6vw,19px);font-weight:800}
 .card p{margin:6px 0 0;color:var(--mut);font-size:12.5px;line-height:1.75}
 
@@ -176,7 +197,7 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
 
 <header class="bar" id="bar">
   <div class="wrap in">
-    <a class="brand" href="#top">X<span>FIT</span></a>
+    <a class="brand" href="#top"><b id="brandA" style="font-weight:800">X</b><span id="brandB">FIT</span></a>
     <a class="pill" data-wa href="#">كلمنا على واتساب</a>
   </div>
 </header>
@@ -219,14 +240,26 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
   <section class="wrap">
     <div class="shead"><h2 class="lat">What you get</h2><span class="idx lat num">03</span></div>
     <div class="cards">
-      <article class="card rv">
-        <div class="t"><h3>أجهزة CYBEX</h3><p>أجهزة تمرين كاملة، جوه صالة مكيفة وواسعة.</p></div>
+      <article class="card rv" data-card>
+        <button class="t" type="button" aria-expanded="false">
+          <span class="chev" aria-hidden="true">+</span>
+          <h3>أجهزة CYBEX</h3><p>أجهزة تمرين كاملة، جوه صالة مكيفة وواسعة.</p>
+        </button>
+        <div class="panel"><div class="pimg g1"></div></div>
       </article>
-      <article class="card rv d1">
-        <div class="t"><h3>كارديو</h3><p>مشايات وعجل بفيو مفتوح على الشارع.</p></div>
+      <article class="card rv d1" data-card>
+        <button class="t" type="button" aria-expanded="false">
+          <span class="chev" aria-hidden="true">+</span>
+          <h3>كارديو</h3><p>مشايات وعجل بفيو مفتوح على الشارع.</p>
+        </button>
+        <div class="panel"><div class="pimg g2"></div></div>
       </article>
-      <article class="card rv d2">
-        <div class="t"><h3>مدربين على الأرض</h3><p>حد يظبطلك التمرين من أول مرة.</p></div>
+      <article class="card rv d2" data-card>
+        <button class="t" type="button" aria-expanded="false">
+          <span class="chev" aria-hidden="true">+</span>
+          <h3>مدربين على الأرض</h3><p>حد يظبطلك التمرين من أول مرة.</p>
+        </button>
+        <div class="panel"><p class="note">صور المدربين هتتضاف بعد ما نتفق مع الجيم.</p></div>
       </article>
     </div>
   </section>
@@ -277,36 +310,35 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
       <figure class="rev rv">
         <div class="st">★★★★★</div>
         <blockquote>ماشاءالله الجيم ممتاز ولسه عاملين تجديدات وجايبين اجهزه جديده والكباتن ممتازه ومتعاونه جدا بنحس ف الجيم اننا كلنا عيله</blockquote>
-        <figcaption><b>Rahma ahmed</b><span>جوجل</span></figcaption>
+        <figcaption><b>Rahma ahmed</b></figcaption>
       </figure>
       <figure class="rev rv d1">
         <div class="st">★★★★★</div>
         <blockquote>One of the best gym I've visited so far in Alexandria. The equipment and machines are very new and well maintained.. treadmill, bicycle, stairs climber and cardio section are working perfectly and have no time limit. This gym is powered by both air conditioner and big standing fan so it's really comfortable in the summer.</blockquote>
-        <figcaption><b>Izzat</b><span>جوجل</span></figcaption>
+        <figcaption><b>Izzat</b></figcaption>
       </figure>
       <figure class="rev rv">
         <div class="st">★★★★★</div>
         <blockquote>The best gym in Alexandria, the best in the area and always advanced👌</blockquote>
-        <figcaption><b>Captin Fathy</b><span>جوجل</span></figcaption>
+        <figcaption><b>Captin Fathy</b></figcaption>
       </figure>
       <figure class="rev rv d1">
         <div class="st">★★★★★</div>
         <blockquote>The best gym in this area</blockquote>
-        <figcaption><b>Eslam Abuzaid</b><span>جوجل</span></figcaption>
+        <figcaption><b>Eslam Abuzaid</b></figcaption>
       </figure>
     </div>
-    <p class="rsrc">أراء حقيقية من جوجل، منقولة زي ما هي.</p>
   </section>
 
 </main>
 
 <footer>
   <div class="mq" aria-hidden="true">
-    <span>Xfit Gym <i>·</i> Ibrahimiyah <i>·</i> Open till 2AM <i>·</i> Train Hard <i>·</i> </span>
-    <span>Xfit Gym <i>·</i> Ibrahimiyah <i>·</i> Open till 2AM <i>·</i> Train Hard <i>·</i> </span>
+    <span data-mq>Xfit Gym <i>·</i> Ibrahimiyah <i>·</i> Open till 2AM <i>·</i> Train Hard <i>·</i> </span>
+    <span data-mq>Xfit Gym <i>·</i> Ibrahimiyah <i>·</i> Open till 2AM <i>·</i> Train Hard <i>·</i> </span>
   </div>
   <div class="wrap fin">
-    <span>Xfit Gym</span>
+    <span data-brand>Xfit Gym</span>
     <span class="lat">63 Omar Lotfy St · Ibrahimiyah</span>
   </div>
 </footer>
@@ -314,10 +346,34 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
 <div class="sticky"><a data-wa href="#">كلمنا على واتساب</a></div>
 
 <script>
-var CONFIG = { whatsapp: "201111242016", msg: "عايز أعرف عن الاشتراكات في Xfit" };
+/* ============================================================
+   هوية المكان — أي عميل جديد = تغيير السطور دي بس.
+   brandFirst: الجزء الأول من اللوجو (أبيض)
+   brandAccent: الجزء الملوّن (أحمر)
+   brandFull: الاسم الكامل زي ما يظهر في الفوتر والماركي والـtitle
+   ============================================================ */
+var CONFIG = {
+  whatsapp: "201111242016",
+  msg: "عايز أعرف عن الاشتراكات في Xfit",
+  brandFirst: "X",
+  brandAccent: "FIT",
+  brandFull: "Xfit Gym",
+  city: "Ibrahimiyah"
+};
 (function(){
   var wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.msg);
   document.querySelectorAll("[data-wa]").forEach(function(el){ el.href = wa; });
+  /* الاسم من CONFIG */
+  var ba=document.getElementById("brandA"), bb=document.getElementById("brandB");
+  if(ba) ba.textContent=CONFIG.brandFirst;
+  if(bb) bb.textContent=CONFIG.brandAccent;
+  document.querySelectorAll("[data-brand]").forEach(function(el){ el.textContent=CONFIG.brandFull; });
+  document.querySelectorAll("[data-mq]").forEach(function(el){
+    el.textContent = CONFIG.brandFull+" · "+CONFIG.city+" · Open till 2AM · Train Hard · ";
+  });
+  document.title = CONFIG.brandFull+" — الإبراهيمية، الإسكندرية";
+  var md=document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute("content", CONFIG.brandFull+" — جيم في 63 شارع عمر لطفي، الإبراهيمية، الإسكندرية. أجهزة، كارديو، ومواعيد لحد 2 ص. كلمنا على واتساب.");
   var bar = document.getElementById("bar");
   var st=document.querySelector(".sticky");
   function onScroll(){ bar.classList.toggle("solid", window.scrollY > 40); if(st) st.classList.toggle("on", window.scrollY > window.innerHeight*0.85); }
@@ -329,6 +385,74 @@ var CONFIG = { whatsapp: "201111242016", msg: "عايز أعرف عن الاشت
     }, {rootMargin:"0px 0px -6% 0px", threshold:.05});
     rvs.forEach(function(el){ io.observe(el); });
   } else { rvs.forEach(function(el){ el.classList.add("vis"); }); }
+})();
+</script>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="صور الجيم" aria-hidden="true">
+  <button class="lb-x" type="button" aria-label="إغلاق">×</button>
+  <button class="lb-p" type="button" aria-label="الصورة السابقة">›</button>
+  <button class="lb-n" type="button" aria-label="الصورة التالية">‹</button>
+  <img id="lbImg" alt="صورة من الجيم">
+  <div class="lb-c" id="lbC"></div>
+</div>
+
+<script>
+(function(){
+  var tiles=[].slice.call(document.querySelectorAll(".gal>div"));
+  var lb=document.getElementById("lb");
+  if(!tiles.length||!lb) return;
+  var img=document.getElementById("lbImg"), cnt=document.getElementById("lbC"), i=0;
+  function srcOf(el){
+    var b=getComputedStyle(el).backgroundImage||"";
+    var m=b.match(/url\(["']?(.*?)["']?\)/);
+    return m?m[1]:"";
+  }
+  function show(n){
+    i=(n+tiles.length)%tiles.length;
+    img.src=srcOf(tiles[i]);
+    cnt.textContent=(i+1)+" / "+tiles.length;
+  }
+  function open(n){
+    show(n); lb.classList.add("on"); lb.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+  }
+  function close(){
+    lb.classList.remove("on"); lb.setAttribute("aria-hidden","true");
+    document.body.style.overflow=""; img.removeAttribute("src");
+  }
+  tiles.forEach(function(t,n){
+    t.setAttribute("role","button"); t.setAttribute("tabindex","0");
+    t.addEventListener("click",function(){ open(n); });
+    t.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(n); } });
+  });
+  lb.addEventListener("click",function(e){ if(e.target===lb) close(); });
+  lb.querySelector(".lb-x").addEventListener("click",close);
+  lb.querySelector(".lb-p").addEventListener("click",function(e){ e.stopPropagation(); show(i-1); });
+  lb.querySelector(".lb-n").addEventListener("click",function(e){ e.stopPropagation(); show(i+1); });
+  document.addEventListener("keydown",function(e){
+    if(!lb.classList.contains("on")) return;
+    if(e.key==="Escape") close();
+    else if(e.key==="ArrowLeft") show(i+1);
+    else if(e.key==="ArrowRight") show(i-1);
+  });
+  var cards=[].slice.call(document.querySelectorAll("[data-card]"));
+  cards.forEach(function(c){
+    var btn=c.querySelector(".t");
+    btn.addEventListener("click",function(){
+      var open=c.classList.contains("open");
+      cards.forEach(function(o){ o.classList.remove("open"); var b=o.querySelector(".t"); if(b) b.setAttribute("aria-expanded","false"); });
+      if(!open){ c.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+    });
+  });
+
+  var x0=null;
+  lb.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener("touchend",function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50){ show(dx>0? i-1 : i+1); }
+    x0=null;
+  },{passive:true});
 })();
 </script>
 </body>
