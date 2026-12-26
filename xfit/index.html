@@ -88,14 +88,14 @@ a{color:inherit;text-decoration:none}
 /* gallery */
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .gal>div{background-size:cover;background-position:center;border-radius:3px}
-.gal .g1,.gal .g6{grid-column:1/-1}
+.gal .g1,.gal .g4{grid-column:1/-1}
 .gal .g1{aspect-ratio:16/9}
-.gal .g6{aspect-ratio:16/9}
-.gal .g2,.gal .g3,.gal .g4,.gal .g5{aspect-ratio:4/5}
+.gal .g4{aspect-ratio:16/9}
+.gal .g2,.gal .g3{aspect-ratio:4/5}
 @media(min-width:760px){
   .gal{grid-template-columns:repeat(3,1fr);gap:8px}
   .gal .g1{aspect-ratio:21/9}
-  .gal .g6{grid-column:2/-1;aspect-ratio:4/5}
+  .gal .g4{grid-column:auto;aspect-ratio:4/5}
 }
 
 /* reviews */
@@ -136,7 +136,7 @@ a{color:inherit;text-decoration:none}
 
 /* cards */
 .cards{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;height:clamp(170px,32vw,210px);object-fit:cover}
 .card .t{display:block;width:100%;text-align:right;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;padding:clamp(16px,2.6vw,22px);position:relative;padding-left:44px}
@@ -147,6 +147,9 @@ a{color:inherit;text-decoration:none}
 .card.open .panel{max-height:520px}
 .card .pimg{height:clamp(150px,30vw,190px);background-size:cover;background-position:center;border-top:1px solid var(--line)}
 .card .note{margin:0;padding:14px clamp(16px,2.6vw,22px) clamp(16px,2.6vw,22px);color:var(--mut);font-size:12px;line-height:1.8;border-top:1px solid var(--line)}
+.card .plist{margin:0;padding:14px clamp(16px,2.6vw,22px) clamp(16px,2.6vw,22px);list-style:none;border-top:1px solid var(--line);font-size:13px;color:#DAD6CE;line-height:2}
+.card .plist li{position:relative;padding-inline-start:16px}
+.card .plist li::before{content:"";position:absolute;inset-inline-start:0;top:.95em;width:7px;height:1px;background:var(--red2)}
 .card h3{margin:0;font-size:clamp(16px,2.6vw,19px);font-weight:800}
 .card p{margin:6px 0 0;color:var(--mut);font-size:12.5px;line-height:1.75}
 
@@ -224,8 +227,6 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
     <div class="g2 rv"></div>
     <div class="g3 rv d1"></div>
     <div class="g4 rv"></div>
-    <div class="g5 rv d1"></div>
-    <div class="g6 rv"></div>
   </section>
 
   <section class="wrap">
@@ -260,6 +261,20 @@ footer .fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;f
           <h3>مدربين على الأرض</h3><p>حد يظبطلك التمرين من أول مرة.</p>
         </button>
         <div class="panel"></div>
+      </article>
+      <article class="card rv" data-card>
+        <button class="t" type="button" aria-expanded="false">
+          <span class="chev" aria-hidden="true">+</span>
+          <h3>منطقة الريكفري</h3><p>ساونا وجاكوزي وحوض تلج، جوه الجيم.</p>
+        </button>
+        <div class="panel">
+          <ul class="plist">
+            <li>ساونا</li>
+            <li>جاكوزي</li>
+            <li>حوض تلج (Ice Bath)</li>
+            <li>مساج ريكفري</li>
+          </ul>
+        </div>
       </article>
     </div>
   </section>
