@@ -80,6 +80,11 @@ a{color:inherit;text-decoration:none}
 .price{padding-block:clamp(40px,7vw,80px);border-bottom:1px solid var(--line)}
 .price .grid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:clamp(24px,4vw,40px)}
 @media(min-width:720px){.price .grid{grid-template-columns:1fr 1fr;gap:20px}}
+@media(min-width:980px){.price .grid{grid-template-columns:repeat(3,1fr)}}
+.card p{margin:14px 0 0;color:#C9C6BE;font-size:13.5px;line-height:1.8}
+.offer{margin:clamp(18px,3vw,26px) 0 0;font-size:13px;color:var(--mut);line-height:1.9}
+.offer b{color:var(--sand);font-weight:800}
+.price-cta{margin-top:clamp(20px,3vw,28px)}
 .card{border:1px solid var(--line);border-radius:4px;padding:clamp(22px,4vw,34px);transition:border-color .4s}
 .card:hover{border-color:rgba(243,241,236,.34)}
 .card .k{font-size:12px;color:var(--mut);letter-spacing:.14em}
@@ -183,28 +188,26 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;fo
     </div>
     <div class="grid">
       <div class="card rv">
-        <span class="k lat">Simple</span>
-        <div class="v"><b class="num" id="p1">—</b><s id="cur1">ج.م</s></div>
-        <ul>
-          <li>صفحة واحدة بكل حاجة المهمة</li>
-          <li>صور المكان والمنيو أو الخدمات</li>
-          <li>مواعيد، عنوان، خريطة، وزر واتساب</li>
-          <li>سريعة على الموبايل القديم</li>
-        </ul>
-        <span class="tag lat">one page</span>
+        <span class="k lat">One page</span>
+        <div class="v"><b class="num" id="p1">—</b><s>ج.م</s></div>
+        <p>كل حاجة في صفحة واحدة: صور، مواعيد، أراء، وزرار واتساب.</p>
+        <span class="tag lat">صفحة واحدة</span>
       </div>
       <div class="card rv d1">
-        <span class="k lat">With booking</span>
-        <div class="v"><b class="num" id="p2">—</b><s id="cur2">ج.م</s></div>
-        <ul>
-          <li>كل اللي في البسيط</li>
-          <li>حجز أو طلب من الموقع نفسه</li>
-          <li>ربط بالخريطة والواتساب</li>
-          <li>تعديلات بعد التسليم</li>
-        </ul>
-        <span class="tag lat">booking</span>
+        <span class="k lat">Page + menu</span>
+        <div class="v"><b class="num" id="p2">—</b><s>ج.م</s></div>
+        <p>نفس الصفحة، ومعاها منيو أو كتالوج خدمات كامل.</p>
+        <span class="tag lat">صفحة + منيو</span>
+      </div>
+      <div class="card rv d2">
+        <span class="k lat">Full site</span>
+        <div class="v"><b class="num" id="p3">—</b><s>ج.م</s></div>
+        <p>موقع كامل بخمس صفحات، وشهر متابعة وتعديلات بعد التسليم.</p>
+        <span class="tag lat">5 صفحات</span>
       </div>
     </div>
+    <p class="offer rv"><b>أول عميلين:</b> <span id="offerPrice">—</span> ج.م مقابل الإذن بعرض الشغل كدراسة حالة.</p>
+    <div class="price-cta rv"><a class="big" id="waPrice" href="#">كلمني على واتساب <span>↗</span></a></div>
   </section>
 
   <section class="cta wrap">
@@ -229,8 +232,10 @@ var CONFIG = {
   brandLat: "studio",
   whatsapp: "201012874105",   /* رقم الواتساب بدون + */
   waMessage: "عايز موقع لمكاني",
-  priceSimple: 1500,
-  priceBooking: 2500,
+  priceOne: 4000,
+  priceMenu: 6500,
+  priceFull: 9000,
+  priceOffer: "2,500–3,000",
   currency: "ج.م"
 };
 /* ==================================================================== */
@@ -243,10 +248,11 @@ var CONFIG = {
   d.getElementById('brandAr').textContent=CONFIG.brand;
   d.getElementById('brandLat').textContent=CONFIG.brandLat;
   d.getElementById('footBrand').textContent=CONFIG.brand+" · "+new Date().getFullYear();
-  d.getElementById('p1').textContent=CONFIG.priceSimple;
-  d.getElementById('p2').textContent=CONFIG.priceBooking;
-  d.getElementById('cur1').textContent=CONFIG.currency;
-  d.getElementById('cur2').textContent=CONFIG.currency;
+  d.getElementById('p1').textContent=CONFIG.priceOne.toLocaleString('en-US');
+  d.getElementById('p2').textContent=CONFIG.priceMenu.toLocaleString('en-US');
+  d.getElementById('p3').textContent=CONFIG.priceFull.toLocaleString('en-US');
+  d.getElementById('offerPrice').textContent=CONFIG.priceOffer;
+  d.getElementById('waPrice').href=wa;
 
   var hero=d.getElementById('hero');
   var h1=hero.querySelector('h1');
