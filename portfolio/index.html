@@ -9,7 +9,7 @@
 @font-face{font-family:Cairo;src:url(cairo400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Cairo;src:url(cairo800.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{
-  --bg:#0A0A0B; --ink:#F3F1EC; --mut:#8B8880; --line:rgba(243,241,236,.14);
+  --bg:#0A0A0B; --ink:#F3F1EC; --mut:#9C9991; --line:rgba(243,241,236,.14);
   --sand:#D9C7A7; --max:1180px; --gut:clamp(20px,5vw,64px);
 }
 *{box-sizing:border-box}
@@ -137,13 +137,31 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;fo
   <section class="wrap">
     <div class="shead">
       <h2 class="lat">Selected work</h2>
-      <span class="idx lat num" dir="ltr">01 / 02</span>
+      <span class="idx lat num" dir="ltr">01 / 03</span>
     </div>
 
     <!-- ============================================================
          كيس جديد = انسخ الـ article ده كامل وغيّر المحتوى.
          image: اسم الصورة · name · kind · city · year · desc · link
          ============================================================ -->
+    <article class="case rv">
+      <div>
+        <div class="phone" data-src="https://mariamdady07-pixel.github.io/site-samples/hush/">
+          <div class="ph-screen">
+            <div class="ph-fallback" style="background-image:url(case-hush.webp)"><span>اسحب جوه الموبايل</span></div>
+          </div>
+        </div>
+        <p class="ph-hint lat">live preview</p>
+      </div>
+      <div>
+      <div class="meta lat">
+        <span>Café</span><span class="num">2026</span>
+      </div>
+      <h3>Hush Café</h3>
+      <p>كافيه بفرعين في إسكندرية. منيو كامل بالأسعار، الفرعين، وسلة طلب بتطلع سليب، ورقم واتساب للطلب. مصمم للموبايل الأول.</p>
+      <a class="go" href="https://mariamdady07-pixel.github.io/site-samples/hush/" target="_blank" rel="noopener">شوف الموقع <span>↗</span></a>
+      </div>
+    </article>
     <article class="case rv">
       <div>
         <div class="phone" data-src="https://mariamdady07-pixel.github.io/site-samples/dokkan-samak/v6.html">
@@ -187,7 +205,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;fo
   <section class="price wrap">
     <div class="shead" style="border:0;padding-top:clamp(34px,6vw,64px)">
       <h2 class="lat">Pricing</h2>
-      <span class="idx lat num" dir="ltr">02 / 02</span>
+      <span class="idx lat num" dir="ltr">02 / 03</span>
     </div>
     <div class="grid">
       <div class="card rv">
@@ -214,7 +232,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;fo
   </section>
 
   <section class="cta wrap">
-    <p class="eyebrow lat rv" style="margin:0 0 18px">Contact</p>
+    <p class="eyebrow lat rv" style="margin:0 0 18px;display:flex;gap:12px;justify-content:center;align-items:baseline">Contact <span class="idx num" dir="ltr">03 / 03</span></p>
     <h2 class="rv">عايز موقع يخلّي مكانك يبان زي ما هو؟</h2>
     <a class="big rv d1" id="waBig" href="#">كلمني على واتساب <span>↗</span></a>
     <p class="sub rv d2">رد في نفس اليوم</p>
@@ -293,11 +311,12 @@ var CONFIG = {
     if(ph.dataset.done) return;
     ph.dataset.done='1';
     var scr=ph.querySelector('.ph-screen');
-    var fb=scr.querySelector('.ph-fallback'); if(fb) fb.style.display='none';
+    var fb=scr.querySelector('.ph-fallback');
     var fr=d.createElement('iframe');
     fr.src=ph.dataset.src; fr.loading='lazy'; fr.title='معاينة الموقع';
     fr.setAttribute('scrolling','yes');
     fr.addEventListener('load',function(){
+      if(fb) fb.style.display='none';
       try{
         var st=fr.contentDocument.createElement('style');
         st.textContent='::-webkit-scrollbar{width:0;height:0}html{scrollbar-width:none}';
