@@ -65,11 +65,13 @@
   }
 
   /* ---------- counters ---------- */
+  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  function toArabicDigits(str) {
+    return String(str).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; })
+                      .replace(".", "٫");
+  }
   function formatNum(value, decimals, suffix) {
-    return value.toLocaleString("ar-EG", {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals
-    }) + (suffix || "");
+    return toArabicDigits(value.toFixed(decimals)) + (suffix || "");
   }
 
   function runCounter(el) {
