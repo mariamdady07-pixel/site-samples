@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Hush Café — coffee hero</title>
+<link rel="preload" href="fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="css/coffee.css" />
+</head>
+<body class="cv">
+
+<header class="nav">
+  <a class="nav__mark" href="#heroWrap">Hush</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#next">Menu</a>
+    <a href="#next">Branches</a>
+    <a href="#next">Reviews</a>
+  </nav>
+  <a class="nav__cta" href="#next">Order</a>
+</header>
+
+<main>
+<section class="hero-wrap" id="heroWrap">
+  <div class="hero-stage" id="heroStage">
+
+    <div class="layer layer--bg" id="layerBg" aria-hidden="true">
+      <span class="bg__glow"></span>
+      <span class="bg__vignette"></span>
+      <span class="bg__grain"></span>
+    </div>
+
+    <div class="layer layer--cup" id="layerCup">
+      <div class="cup-box" id="cupBox">
+        <div class="slide is-on" data-drink="hot">
+          <div class="slide__splash" aria-hidden="true"><img src="assets/splash-crown.png" alt="" width="1989" height="1180" /></div>
+          <img class="slide__cup" src="assets/frappe.webp" alt="Hush iced coffee in a Hush cup" width="414" height="1000" />
+        </div>
+        <div class="slide" data-drink="iced">
+          <div class="slide__splash" aria-hidden="true"><img src="assets/splash-crown.png" alt="" width="1989" height="1180" /></div>
+          <img class="slide__cup" src="assets/iced.webp" alt="Hush iced tea with orange, lemon and mint" width="289" height="405" />
+        </div>
+        <div class="pedestal" aria-hidden="true">
+          <span class="pedestal__disc"></span>
+          <span class="pedestal__shadow"></span>
+          <span class="pedestal__rim"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer layer--beans" id="layerBeans" aria-hidden="true">
+      <img class="bean bean--a" src="assets/beans/bean-1.png" alt="" width="260" height="340" />
+      <img class="bean bean--b" src="assets/beans/bean-2.png" alt="" width="220" height="290" />
+      <img class="bean bean--c" src="assets/beans/bean-3.png" alt="" width="300" height="392" />
+      <img class="bean bean--d" src="assets/beans/bean-1.png" alt="" width="260" height="340" />
+      <img class="bean bean--e" src="assets/beans/bean-2.png" alt="" width="220" height="290" />
+      <img class="bean bean--f" src="assets/beans/bean-3.png" alt="" width="300" height="392" />
+      <img class="bean bean--g" src="assets/beans/bean-1.png" alt="" width="260" height="340" />
+    </div>
+
+    <div class="layer layer--beans-near" id="layerBeansNear" aria-hidden="true">
+      <img class="bean bean--h" src="assets/beans/bean-3.png" alt="" width="300" height="392" />
+      <img class="bean bean--i" src="assets/beans/bean-1.png" alt="" width="260" height="340" />
+    </div>
+
+    <div class="layer layer--copy" id="layerCopy">
+      <p class="eyebrow">Coffee shop · Alexandria</p>
+      <h1 class="hero__h1">Croffles and coffee,<br /> in Alexandria.</h1>
+      <p class="lead">Two branches — 66 Fouad Street and Camp Cesar on Army Road. Around a hundred things on the menu.</p>
+      <a class="pill" href="#next">Open the menu</a>
+    </div>
+
+    <p class="hero__tag" id="heroTag" aria-hidden="true">Quiet room,<br />loud coffee.</p>
+
+    <canvas id="steam" aria-hidden="true"></canvas>
+
+    <div class="dots" role="tablist" aria-label="Drinks">
+      <button class="dot is-on" type="button" role="tab" aria-selected="true" aria-label="Hush iced coffee"></button>
+      <button class="dot" type="button" role="tab" aria-selected="false" aria-label="Hush iced tea"></button>
+    </div>
+
+    <a class="hero__next" href="#next" aria-label="Scroll to the menu">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15" /><path d="M6 13l6 6 6-6" /></svg>
+    </a>
+  </div>
+</section>
+
+<section class="nx" id="next">
+  <p class="nx__kicker">The menu</p>
+  <h2 class="nx__title">The croffle is the signature.</h2>
+  <p class="nx__body">Croissant dough, pressed in a waffle iron. Coffee alongside it, all day.</p>
+</section>
+</main>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/coffee.js" defer></script>
+</body>
+</html>

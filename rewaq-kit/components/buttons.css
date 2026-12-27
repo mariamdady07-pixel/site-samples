@@ -1,0 +1,22 @@
+/* rewaq-kit / buttons — زرار بيتداس فعلًا: بينزل 1–2px ويرجع */
+.rk-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:46px;padding:0 var(--rk-4);
+  border-radius:10px;border:1px solid transparent;
+  background:var(--rk-cream);color:var(--rk-ink-on-cream);
+  font:500 14px/1 var(--rk-sans);letter-spacing:.01em;
+  cursor:pointer;
+  transition:transform var(--rk-fast) ease,background-color var(--rk-fast) ease,opacity var(--rk-fast) ease;
+}
+.rk-btn:hover{background:var(--rk-paper-hover)}
+.rk-btn:active{transform:translateY(2px) scale(.985)}
+.rk-btn:focus-visible{outline:2px solid var(--rk-gold);outline-offset:3px}
+.rk-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+.rk-btn--ghost{background:transparent;color:var(--rk-cream);border-color:rgba(183,182,156,.4)}
+.rk-btn--ghost:hover{background:rgba(245,234,215,.08)}
+.rk-btn--ghost:active{transform:translateY(2px) scale(.985)}
+
+@media (prefers-reduced-motion:reduce){
+  .rk-btn,.rk-btn:active{transition:none;transform:none}
+}

@@ -3,186 +3,292 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Hush Café — croffles and coffee, Alexandria</title>
-<meta name="description" content="Hush Café: croffles, coffee and a quiet room in Alexandria. Two branches — 66 Fouad Street and Camp Cesar." />
-<meta name="theme-color" content="#0D110C" />
-<link rel="preload" href="fonts/cormorant-garamond-300.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+<title>Hush Café — Alexandria</title>
+<meta name="description" content="Hush Café, Alexandria. Croffles and coffee on Fouad Street and Army Road." />
+<link rel="preload" href="fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="fonts.css" />
-<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="../rewaq-kit/tokens.css" />
+<link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
 
 <header class="nav">
-  <a class="nav__mark" href="#top" aria-label="Hush Café, back to top">Hush</a>
+  <a class="nav__mark" href="#hero">Hush</a>
   <nav class="nav__links" aria-label="Sections">
     <a href="#menu">Menu</a>
+    <a href="#place">The room</a>
     <a href="#branches">Branches</a>
-    <a href="#reviews">Reviews</a>
-    <a class="nav__ig" href="https://www.instagram.com/hush__eg/" target="_blank" rel="noopener">@hush__eg</a>
   </nav>
-  <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">
-    <span></span><span></span>
-  </button>
-  <div class="nav__panel" id="navPanel" hidden>
-    <a href="#menu">Menu</a>
-    <a href="#branches">Branches</a>
-    <a href="#reviews">Reviews</a>
-    <a href="https://www.instagram.com/hush__eg/" target="_blank" rel="noopener">@hush__eg</a>
-  </div>
+  <a class="nav__cta" href="#branches">Find us</a>
 </header>
 
-<main id="top">
-
+<main>
   <section class="hero" id="hero">
-    <p class="hero__word" aria-hidden="true">Hush</p>
-
-    <div class="stage" id="stage">
-      <canvas id="scene" aria-hidden="true"></canvas>
-      <div class="stage__labels" id="labels" aria-hidden="true"></div>
-      <button class="stage__hit" id="hit" type="button" aria-label="Break the cup into its ingredients"></button>
-    </div>
-
     <div class="hero__copy">
-      <p class="eyebrow">Coffee shop · Alexandria</p>
-      <h1>Croffles and coffee,<br />in Alexandria.</h1>
-      <p class="lead">Two branches — 66 Fouad Street, next to the Lebanese Embassy, and Camp Cesar on Army Road. Around a hundred things on the menu. The croffle is the signature.</p>
+      <p class="eyebrow">Coffee shop &middot; Alexandria</p>
+      <h1 class="hero__title">Croffles and coffee,<br />in Alexandria.</h1>
+      <p class="hero__lead">Two branches — 66 Fouad Street and 12 Farah Street in Camp Cesar. Croffles, matcha, frapp&eacute;, and coffee hot and iced.</p>
       <div class="hero__actions">
-        <a class="btn" href="#menu">Open the menu</a>
-        <a class="btn btn--quiet" href="#branches">Find the branches</a>
+        <a class="cta" href="#menu">See the menu</a>
+        <a class="cta cta--ghost" href="#branches">Branches</a>
       </div>
-      <dl class="facts">
-        <div><dt>Instagram</dt><dd>56.4K</dd></div>
-        <div><dt>Posts</dt><dd>784</dd></div>
-        <div><dt>Google</dt><dd>4.4★ <span>114 reviews</span></dd></div>
-      </dl>
+      <p class="hero__tag">Quiet room,<br />loud coffee.</p>
     </div>
 
-    <div class="hint" id="hint">
-      <button class="hint__btn" id="explodeBtn" type="button" aria-pressed="false" aria-controls="labels">
-        <span class="hint__dot" aria-hidden="true"></span>
-        <span id="explodeLabel">Tap the cup — see what's in it</span>
-      </button>
-    </div>
+    <figure class="hero__photo">
+      <img src="assets/photos/frappe-cream.webp" alt="A Hush frappé in the house green cup, topped with cream" width="864" height="1080" fetchpriority="high" decoding="async" />
+    </figure>
   </section>
 
-  <section class="section signature" id="signature">
-    <div class="wrap signature__grid">
-      <div class="signature__text">
-        <p class="eyebrow">01 — The signature</p>
-        <h2>The croffle.</h2>
-        <p class="lead">A croissant pressed flat in a waffle iron until the ridges go crisp and the middle stays soft. Square, ridged, warm.</p>
-        <ul class="croffle-list">
-          <li>Ferrero Rocher</li><li>Nutella</li><li>Pistachio</li>
-          <li>White chocolate</li><li>Kinder</li><li>Smoked turkey</li>
-          <li>Feta &amp; thyme</li><li>Mixed cheese</li><li>Salami</li>
-        </ul>
+  <section class="section feature" id="pick">
+    <div class="feature__panel">
+      <div class="feature__curve" aria-hidden="true"></div>
+      <p class="feature__vt" aria-hidden="true">Winter Latte</p>
+      <div class="feature__art">
+        <div class="feature__bob">
+          <figure class="feature__frame">
+            <img src="assets/photos/feature-winter.webp" alt="A green Hush cup with the HUSH label facing the camera" width="900" height="1200" loading="lazy" decoding="async" />
+          </figure>
+          <span class="feature__dot feature__dot--1" aria-hidden="true"></span>
+          <span class="feature__dot feature__dot--2" aria-hidden="true"></span>
+          <span class="feature__dot feature__dot--3" aria-hidden="true"></span>
+        </div>
       </div>
-      <figure class="signature__fig">
-        <img src="assets/croffle.webp" alt="A bowl of Hush croffle pieces between branded green cups" width="427" height="1000" loading="lazy" decoding="async" />
-      </figure>
+      <div class="feature__copy">
+        <p class="kicker">Seasonal pick</p>
+        <h2 class="feature__title">Caramel Cinnamon Latte</h2>
+        <p class="feature__lead">The winter latte we would order first. Caramel, cinnamon, a hot cup for a cold walk.</p>
+        <p class="feature__price">135 <span class="cur">EGP</span></p>
+        <button class="feature__add" type="button" data-name="Caramel Cinnamon Latte" data-price="135" data-section="winter-latte-seasonal" data-thumb="assets/photos/feature-winter-t.webp">Add to bag</button>
+      </div>
     </div>
   </section>
 
   <section class="section menu" id="menu">
-    <div class="wrap">
-      <div class="menu__head">
-        <p class="eyebrow">02 — The menu</p>
-        <h2>A hundred things, sorted.</h2>
-        <p class="body menu__note" id="priceNote">Prices run about 55–170 EGP. The list below was published in September 2026 — ask at the counter for today's.</p>
-      </div>
+    <p class="kicker">The menu</p>
+    <h2 class="section__title">Nine boards, all day.</h2>
+    <p class="section__lead">Pick a board and the list swaps in. Prices are the shop&rsquo;s own, as published.</p>
 
-      <div class="tabs" role="tablist" aria-label="Menu sections">
-        <button class="tab" role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="true">Coffee</button>
-        <button class="tab" role="tab" id="tab-iced" aria-controls="panel-iced" aria-selected="false" tabindex="-1">Iced</button>
-        <button class="tab" role="tab" id="tab-cold" aria-controls="panel-cold" aria-selected="false" tabindex="-1">Cold</button>
-        <button class="tab" role="tab" id="tab-croffle" aria-controls="panel-croffle" aria-selected="false" tabindex="-1">Croffle &amp; bakery</button>
-        <button class="tab" role="tab" id="tab-dessert" aria-controls="panel-dessert" aria-selected="false" tabindex="-1">Dessert</button>
-        <button class="tab" role="tab" id="tab-extras" aria-controls="panel-extras" aria-selected="false" tabindex="-1">Extras</button>
-      </div>
-
-      <div class="menu__body">
-        <div class="panels" id="panels"></div>
-        <figure class="menu__fig" id="menuFig">
-          <img id="menuImg" src="assets/cup.webp" alt="" width="466" height="825" decoding="async" />
-        </figure>
-      </div>
+    <div class="menu__bar">
+    <div class="chips" role="tablist" aria-label="Menu categories">
+    <button class="chip is-active" role="tab" aria-selected="true" aria-controls="p-hot-coffee" id="t-hot-coffee" data-panel="p-hot-coffee">Hot coffee</button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-iced-coffee" id="t-iced-coffee" data-panel="p-iced-coffee">Iced coffee</button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-turkish-coffee" id="t-turkish-coffee" data-panel="p-turkish-coffee">Turkish coffee</button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-winter-latte-seasonal" id="t-winter-latte-seasonal" data-panel="p-winter-latte-seasonal">Winter latte (seasonal)</button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-matcha-special" id="t-matcha-special" data-panel="p-matcha-special">Matcha (special)</button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-frappe" id="t-frappe" data-panel="p-frappe">Frappe</button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-croffle-signature" id="t-croffle-signature" data-panel="p-croffle-signature">Croffle (signature)</button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-hot-no-coffee" id="t-hot-no-coffee" data-panel="p-hot-no-coffee">Hot, no coffee</button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-tea" id="t-tea" data-panel="p-tea">Tea</button>
     </div>
+    <div class="viewtoggle" role="group" aria-label="Menu layout">
+      <button class="viewtoggle__b is-on" type="button" data-view="list" aria-pressed="true">List</button>
+      <button class="viewtoggle__b" type="button" data-view="grid" aria-pressed="false">Cards</button>
+      <button class="viewtoggle__b" type="button" data-view="lines" aria-pressed="false">Lines</button>
+    </div>
+    </div>
+
+    <div class="menu__panels">
+    <article class="panel is-active" id="p-hot-coffee" role="tabpanel" aria-labelledby="t-hot-coffee">
+      <figure class="panel__media" style="background-image:url(assets/photos/banner-hot-coffee.webp)"><img src="assets/photos/pour-latte.webp" alt="A hot latte in a Hush cup" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <div class="panel__body">
+        <div class="panel__head"><h3 class="panel__name">Hot coffee</h3><span class="panel__count">10</span></div>
+        <ul class="items">
+          <li class="item" style="--i:0"><img class="item__thumb" src="assets/photos/pouring-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="corto-classic" /><span class="item__name">Corto Classic</span><span class="dots"></span><span class="price"><span class="price__num">115</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Corto Classic to the bag" data-name="Corto Classic" data-price="115" data-section="hot-coffee">+</button></li>
+          <li class="item" style="--i:1"><img class="item__thumb" src="assets/photos/pour-latte-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="cappuccino" /><span class="item__name">Cappuccino</span><span class="dots"></span><span class="price"><span class="price__num">125</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Cappuccino to the bag" data-name="Cappuccino" data-price="125" data-section="hot-coffee">+</button></li>
+          <li class="item" style="--i:2"><img class="item__thumb" src="assets/photos/pouring-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="cafe-latte" /><span class="item__name">Cafe Latte</span><span class="dots"></span><span class="price"><span class="price__num">125</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Cafe Latte to the bag" data-name="Cafe Latte" data-price="125" data-section="hot-coffee">+</button></li>
+          <li class="item" style="--i:3"><img class="item__thumb" src="assets/photos/pour-latte-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="flat-white" /><span class="item__name">Flat White</span><span class="dots"></span><span class="price"><span class="price__num">135</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Flat White to the bag" data-name="Flat White" data-price="135" data-section="hot-coffee">+</button></li>
+          <li class="item" style="--i:4"><img class="item__thumb" src="assets/photos/pouring-z2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="caramel-macchiato" /><span class="item__name">Caramel Macchiato</span><span class="dots"></span><span class="price"><span class="price__num">160</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Caramel Macchiato to the bag" data-name="Caramel Macchiato" data-price="160" data-section="hot-coffee">+</button></li>
+          <li class="item" style="--i:5"><img class="item__thumb" src="assets/photos/pour-latte-z2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="americano" /><span class="item__name">Americano</span><span class="dots"></span><span class="price"><span class="price__num">105</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Americano to the bag" data-name="Americano" data-price="105" data-section="hot-coffee">+</button></li>
+          <li class="item" style="--i:6"><img class="item__thumb" src="assets/photos/pour-latte-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="espresso" /><span class="item__name">Espresso</span><span class="dots"></span><span class="price"><span class="price__num">63</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Espresso to the bag" data-name="Espresso" data-price="63" data-section="hot-coffee">+</button></li>
+          <li class="item" style="--i:7"><img class="item__thumb" src="assets/photos/pouring-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="macchiato" /><span class="item__name">Macchiato</span><span class="dots"></span><span class="price"><span class="price__num">69</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Macchiato to the bag" data-name="Macchiato" data-price="69" data-section="hot-coffee">+</button></li>
+          <li class="item" style="--i:8"><img class="item__thumb" src="assets/photos/pour-latte-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="spanish-latte" /><span class="item__name">Spanish Latte</span><span class="dots"></span><span class="price"><span class="price__num">109</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Spanish Latte to the bag" data-name="Spanish Latte" data-price="109" data-section="hot-coffee">+</button></li>
+          <li class="item" style="--i:9"><img class="item__thumb" src="assets/photos/pour-latte-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="mocha-white-dark" /><span class="item__name">Mocha White-Dark</span><span class="dots"></span><span class="price"><span class="price__num">109</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Mocha White-Dark to the bag" data-name="Mocha White-Dark" data-price="109" data-section="hot-coffee">+</button></li>
+        </ul>
+      </div>
+    </article>
+    <article class="panel" id="p-iced-coffee" data-view-default="lines" role="tabpanel" aria-labelledby="t-iced-coffee">
+      <figure class="panel__media" style="background-image:url(assets/photos/banner-iced-coffee.webp)"><img src="assets/photos/iced-coffee.webp" alt="An iced coffee in a Hush cup next to a croissant sandwich" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <div class="panel__body">
+        <div class="panel__head"><h3 class="panel__name">Iced coffee</h3><span class="panel__count">13</span></div>
+        <ul class="items">
+          <li class="item" style="--i:0"><img class="item__thumb" src="assets/photos/iced-coffee-cup-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-latte" /><span class="item__name">Iced Latte</span><span class="dots"></span><span class="price"><span class="price__num">135</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Latte to the bag" data-name="Iced Latte" data-price="135" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:1"><img class="item__thumb" src="assets/photos/iced-g06-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-flat-white" /><span class="item__name">Iced Flat White</span><span class="dots"></span><span class="price"><span class="price__num">140</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Flat White to the bag" data-name="Iced Flat White" data-price="140" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:2"><img class="item__thumb" src="assets/photos/iced-coffee-cup-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-caramel-macchiato" /><span class="item__name">Iced Caramel Macchiato</span><span class="dots"></span><span class="price"><span class="price__num">165</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Caramel Macchiato to the bag" data-name="Iced Caramel Macchiato" data-price="165" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:3"><img class="item__thumb" src="assets/photos/iced-g06-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-spanish-latte" /><span class="item__name">Iced Spanish Latte</span><span class="dots"></span><span class="price"><span class="price__num">160</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Spanish Latte to the bag" data-name="Iced Spanish Latte" data-price="160" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:4"><img class="item__thumb" src="assets/photos/iced-coffee-cup-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-mocha" /><span class="item__name">Iced Mocha</span><span class="dots"></span><span class="price"><span class="price__num">150</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Mocha to the bag" data-name="Iced Mocha" data-price="150" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:5"><img class="item__thumb" src="assets/photos/iced-coffee-cup-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-white-mocha" /><span class="item__name">Iced White Mocha</span><span class="dots"></span><span class="price"><span class="price__num">160</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced White Mocha to the bag" data-name="Iced White Mocha" data-price="160" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:6"><img class="item__thumb" src="assets/photos/iced-coffee-cup-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-americano" /><span class="item__name">Iced Americano</span><span class="dots"></span><span class="price"><span class="price__num">105</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Americano to the bag" data-name="Iced Americano" data-price="105" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:7"><img class="item__thumb" src="assets/photos/iced-coffee-cup-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="cafe-latte" /><span class="item__name">Cafe Latte</span><span class="dots"></span><span class="price"><span class="price__num">97</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Cafe Latte to the bag" data-name="Cafe Latte" data-price="97" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:8"><img class="item__thumb" src="assets/photos/iced-g06-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="flat-white" /><span class="item__name">Flat White</span><span class="dots"></span><span class="price"><span class="price__num">103</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Flat White to the bag" data-name="Flat White" data-price="103" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:9"><img class="item__thumb" src="assets/photos/iced-coffee-cup-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="caramel-macchiato" /><span class="item__name">Caramel Macchiato</span><span class="dots"></span><span class="price"><span class="price__num">120</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Caramel Macchiato to the bag" data-name="Caramel Macchiato" data-price="120" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:10"><img class="item__thumb" src="assets/photos/iced-g06-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="spanish-latte" /><span class="item__name">Spanish Latte</span><span class="dots"></span><span class="price"><span class="price__num">109</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Spanish Latte to the bag" data-name="Spanish Latte" data-price="109" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:11"><img class="item__thumb" src="assets/photos/iced-coffee-cup-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="mocha-white-dark" /><span class="item__name">Mocha White-Dark</span><span class="dots"></span><span class="price"><span class="price__num">109</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Mocha White-Dark to the bag" data-name="Mocha White-Dark" data-price="109" data-section="iced-coffee">+</button></li>
+          <li class="item" style="--i:12"><img class="item__thumb" src="assets/photos/iced-g06-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="americano" /><span class="item__name">Americano</span><span class="dots"></span><span class="price"><span class="price__num">92</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Americano to the bag" data-name="Americano" data-price="92" data-section="iced-coffee">+</button></li>
+        </ul>
+      </div>
+    </article>
+    <article class="panel" id="p-turkish-coffee" role="tabpanel" aria-labelledby="t-turkish-coffee">
+      <figure class="panel__media" style="background-image:url(assets/photos/banner-turkish-coffee.webp)"><img src="assets/photos/pour-latte.webp" alt="Coffee being poured into a Hush cup" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <div class="panel__body">
+        <div class="panel__head"><h3 class="panel__name">Turkish coffee</h3><span class="panel__count">4</span></div>
+        <ul class="items">
+          <li class="item" style="--i:0"><img class="item__thumb" src="assets/photos/pour-latte-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="turkish-coffee-s" /><span class="item__name">Turkish Coffee S</span><span class="dots"></span><span class="price"><span class="price__num">55</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Turkish Coffee S to the bag" data-name="Turkish Coffee S" data-price="55" data-section="turkish-coffee">+</button></li>
+          <li class="item" style="--i:1"><img class="item__thumb" src="assets/photos/pouring-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="turkish-coffee-d" /><span class="item__name">Turkish Coffee D</span><span class="dots"></span><span class="price"><span class="price__num">65</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Turkish Coffee D to the bag" data-name="Turkish Coffee D" data-price="65" data-section="turkish-coffee">+</button></li>
+          <li class="item" style="--i:2"><img class="item__thumb" src="assets/photos/pour-latte-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="french-coffee" /><span class="item__name">French Coffee</span><span class="dots"></span><span class="price"><span class="price__num">70</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add French Coffee to the bag" data-name="French Coffee" data-price="70" data-section="turkish-coffee">+</button></li>
+          <li class="item" style="--i:3"><img class="item__thumb" src="assets/photos/pouring-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="nutella-coffee" /><span class="item__name">Nutella Coffee</span><span class="dots"></span><span class="price"><span class="price__num">86</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Nutella Coffee to the bag" data-name="Nutella Coffee" data-price="86" data-section="turkish-coffee">+</button></li>
+        </ul>
+      </div>
+    </article>
+    <article class="panel" id="p-winter-latte-seasonal" role="tabpanel" aria-labelledby="t-winter-latte-seasonal">
+      <figure class="panel__media" style="background-image:url(assets/photos/banner-winter-latte-seasonal.webp)"><img src="assets/photos/pouring.webp" alt="A hot drink being poured into a Hush cup" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <div class="panel__body">
+        <div class="panel__head"><h3 class="panel__name">Winter latte (seasonal)</h3><span class="panel__count">4</span></div>
+        <ul class="items">
+          <li class="item" style="--i:0"><img class="item__thumb" src="assets/photos/pouring-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="caramel-cinnamon-latte" /><span class="item__name">Caramel Cinnamon Latte</span><span class="dots"></span><span class="price"><span class="price__num">135</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Caramel Cinnamon Latte to the bag" data-name="Caramel Cinnamon Latte" data-price="135" data-section="winter-latte-seasonal">+</button></li>
+          <li class="item" style="--i:1"><img class="item__thumb" src="assets/photos/pour-latte-z2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="vanilla-cinnamon-latte" /><span class="item__name">Vanilla Cinnamon Latte</span><span class="dots"></span><span class="price"><span class="price__num">135</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Vanilla Cinnamon Latte to the bag" data-name="Vanilla Cinnamon Latte" data-price="135" data-section="winter-latte-seasonal">+</button></li>
+          <li class="item" style="--i:2"><img class="item__thumb" src="assets/photos/pour-latte-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="cinnamon-roll-latte" /><span class="item__name">Cinnamon Roll Latte</span><span class="dots"></span><span class="price"><span class="price__num">135</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Cinnamon Roll Latte to the bag" data-name="Cinnamon Roll Latte" data-price="135" data-section="winter-latte-seasonal">+</button></li>
+          <li class="item" style="--i:3"><img class="item__thumb" src="assets/photos/pouring-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="irish-latte" /><span class="item__name">Irish Latte</span><span class="dots"></span><span class="price"><span class="price__num">125</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Irish Latte to the bag" data-name="Irish Latte" data-price="125" data-section="winter-latte-seasonal">+</button></li>
+        </ul>
+      </div>
+    </article>
+    <article class="panel" id="p-matcha-special" data-view-default="lines" role="tabpanel" aria-labelledby="t-matcha-special">
+      <figure class="panel__media" style="background-image:url(assets/photos/banner-matcha-special.webp)"><img src="assets/photos/iced-matcha.webp" alt="An iced matcha in a Hush cup" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <div class="panel__body">
+        <div class="panel__head"><h3 class="panel__name">Matcha (special)</h3><span class="panel__count">12</span></div>
+        <ul class="items">
+          <li class="item" style="--i:0"><img class="item__thumb" src="assets/photos/iced-matcha-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="matcha-latte" /><span class="item__name">Matcha Latte</span><span class="dots"></span><span class="price"><span class="price__num">135</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Matcha Latte to the bag" data-name="Matcha Latte" data-price="135" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:1"><img class="item__thumb" src="assets/photos/iced-matcha-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="matcha-spanish-latte" /><span class="item__name">Matcha Spanish Latte</span><span class="dots"></span><span class="price"><span class="price__num">185</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Matcha Spanish Latte to the bag" data-name="Matcha Spanish Latte" data-price="185" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:2"><img class="item__thumb" src="assets/photos/iced-matcha-z2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="white-chocolate-matcha" /><span class="item__name">White Chocolate Matcha</span><span class="dots"></span><span class="price"><span class="price__num">185</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add White Chocolate Matcha to the bag" data-name="White Chocolate Matcha" data-price="185" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:3"><img class="item__thumb" src="assets/photos/iced-matcha-z3-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-matcha-latte" /><span class="item__name">Iced Matcha Latte</span><span class="dots"></span><span class="price"><span class="price__num">155</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Matcha Latte to the bag" data-name="Iced Matcha Latte" data-price="155" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:4"><img class="item__thumb" src="assets/photos/iced-matcha-z4-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-spanish-matcha" /><span class="item__name">Iced Spanish Matcha</span><span class="dots"></span><span class="price"><span class="price__num">185</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Spanish Matcha to the bag" data-name="Iced Spanish Matcha" data-price="185" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:5"><img class="item__thumb" src="assets/photos/iced-matcha-z5-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-white-chocolate-matcha" /><span class="item__name">Iced White Chocolate Matcha</span><span class="dots"></span><span class="price"><span class="price__num">185</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced White Chocolate Matcha to the bag" data-name="Iced White Chocolate Matcha" data-price="185" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:6"><img class="item__thumb" src="assets/photos/iced-matcha-z4-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="matcha-frappe" /><span class="item__name">Matcha Frappe</span><span class="dots"></span><span class="price"><span class="price__num">165</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Matcha Frappe to the bag" data-name="Matcha Frappe" data-price="165" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:7"><img class="item__thumb" src="assets/photos/iced-matcha-z5-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-matcha-mango" /><span class="item__name">Iced Matcha Mango</span><span class="dots"></span><span class="price"><span class="price__num">190</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Matcha Mango to the bag" data-name="Iced Matcha Mango" data-price="190" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:8"><img class="item__thumb" src="assets/photos/iced-matcha-z3-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="iced-matcha-strawberry" /><span class="item__name">Iced Matcha Strawberry</span><span class="dots"></span><span class="price"><span class="price__num">190</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Iced Matcha Strawberry to the bag" data-name="Iced Matcha Strawberry" data-price="190" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:9"><img class="item__thumb" src="assets/photos/iced-matcha-z2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="frappe-matcha" /><span class="item__name">Frappe Matcha</span><span class="dots"></span><span class="price"><span class="price__num">145</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Frappe Matcha to the bag" data-name="Frappe Matcha" data-price="145" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:10"><img class="item__thumb" src="assets/photos/iced-matcha-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="ice-matcha-mango" /><span class="item__name">Ice Matcha Mango</span><span class="dots"></span><span class="price"><span class="price__num">137</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Ice Matcha Mango to the bag" data-name="Ice Matcha Mango" data-price="137" data-section="matcha-special">+</button></li>
+          <li class="item" style="--i:11"><img class="item__thumb" src="assets/photos/iced-matcha-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="ice-matcha-strawberry" /><span class="item__name">Ice Matcha Strawberry</span><span class="dots"></span><span class="price"><span class="price__num">137</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Ice Matcha Strawberry to the bag" data-name="Ice Matcha Strawberry" data-price="137" data-section="matcha-special">+</button></li>
+        </ul>
+      </div>
+    </article>
+    <article class="panel" id="p-frappe" data-view-default="lines" role="tabpanel" aria-labelledby="t-frappe">
+      <figure class="panel__media" style="background-image:url(assets/photos/banner-frappe.webp)"><img src="assets/photos/frappe-cream.webp" alt="A Hush frappe topped with cream" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <div class="panel__body">
+        <div class="panel__head"><h3 class="panel__name">Frappe</h3><span class="panel__count">8</span></div>
+        <ul class="items">
+          <li class="item" style="--i:0"><img class="item__thumb" src="assets/photos/frappe-cream-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="coffee-frappe" /><span class="item__name">Coffee Frappe</span><span class="dots"></span><span class="price"><span class="price__num">150</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Coffee Frappe to the bag" data-name="Coffee Frappe" data-price="150" data-section="frappe">+</button></li>
+          <li class="item" style="--i:1"><img class="item__thumb" src="assets/photos/frappe-cream-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="caramel-frappe" /><span class="item__name">Caramel Frappe</span><span class="dots"></span><span class="price"><span class="price__num">160</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Caramel Frappe to the bag" data-name="Caramel Frappe" data-price="160" data-section="frappe">+</button></li>
+          <li class="item" style="--i:2"><img class="item__thumb" src="assets/photos/frappe-cream-z2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="mocha-frappe" /><span class="item__name">Mocha Frappe</span><span class="dots"></span><span class="price"><span class="price__num">130</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Mocha Frappe to the bag" data-name="Mocha Frappe" data-price="130" data-section="frappe">+</button></li>
+          <li class="item" style="--i:3"><img class="item__thumb" src="assets/photos/frappe-cream-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="white-mocha-frappe" /><span class="item__name">White Mocha Frappe</span><span class="dots"></span><span class="price"><span class="price__num">135</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add White Mocha Frappe to the bag" data-name="White Mocha Frappe" data-price="135" data-section="frappe">+</button></li>
+          <li class="item" style="--i:4"><img class="item__thumb" src="assets/photos/frappe-cream-z2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="salted-caramel-frappe" /><span class="item__name">Salted Caramel Frappe</span><span class="dots"></span><span class="price"><span class="price__num">150</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Salted Caramel Frappe to the bag" data-name="Salted Caramel Frappe" data-price="150" data-section="frappe">+</button></li>
+          <li class="item" style="--i:5"><img class="item__thumb" src="assets/photos/frappe-cream-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="cookie-frappe" /><span class="item__name">Cookie Frappe</span><span class="dots"></span><span class="price"><span class="price__num">175</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Cookie Frappe to the bag" data-name="Cookie Frappe" data-price="175" data-section="frappe">+</button></li>
+          <li class="item" style="--i:6"><img class="item__thumb" src="assets/photos/frappe-cream-z2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="mocha-frappe-white" /><span class="item__name">Mocha Frappe White</span><span class="dots"></span><span class="price"><span class="price__num">115</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Mocha Frappe White to the bag" data-name="Mocha Frappe White" data-price="115" data-section="frappe">+</button></li>
+          <li class="item" style="--i:7"><img class="item__thumb" src="assets/photos/frappe-cream-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="mocha-frappe-dark" /><span class="item__name">Mocha Frappe Dark</span><span class="dots"></span><span class="price"><span class="price__num">115</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Mocha Frappe Dark to the bag" data-name="Mocha Frappe Dark" data-price="115" data-section="frappe">+</button></li>
+        </ul>
+      </div>
+    </article>
+    <article class="panel" id="p-croffle-signature" role="tabpanel" aria-labelledby="t-croffle-signature">
+      <figure class="panel__media" style="background-image:url(assets/photos/banner-croffle-signature.webp)"><img src="assets/photos/croffle.webp" alt="A Nutella and hazelnut croffle from Hush" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <div class="panel__body">
+        <div class="panel__head"><h3 class="panel__name">Croffle (signature)</h3><span class="panel__count">9</span></div>
+        <ul class="items">
+          <li class="item" style="--i:0"><img class="item__thumb" src="assets/photos/croffle-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="ferrero-croffle" /><span class="item__name">Ferrero Croffle</span><span class="dots"></span><span class="price"><span class="price__num">143</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Ferrero Croffle to the bag" data-name="Ferrero Croffle" data-price="143" data-section="croffle-signature">+</button></li>
+          <li class="item" style="--i:1"><img class="item__thumb" src="assets/photos/croffle-mango-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="nutella-croffle" /><span class="item__name">Nutella Croffle</span><span class="dots"></span><span class="price"><span class="price__num">149</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Nutella Croffle to the bag" data-name="Nutella Croffle" data-price="149" data-section="croffle-signature">+</button></li>
+          <li class="item" style="--i:2"><img class="item__thumb" src="assets/photos/croffle-mango-2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="pistachio-croffle" /><span class="item__name">Pistachio Croffle</span><span class="dots"></span><span class="price"><span class="price__num">160</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Pistachio Croffle to the bag" data-name="Pistachio Croffle" data-price="160" data-section="croffle-signature">+</button></li>
+          <li class="item" style="--i:3"><img class="item__thumb" src="assets/photos/croissant-board-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="white-chocolate-croffle" /><span class="item__name">White Chocolate Croffle</span><span class="dots"></span><span class="price"><span class="price__num">143</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add White Chocolate Croffle to the bag" data-name="White Chocolate Croffle" data-price="143" data-section="croffle-signature">+</button></li>
+          <li class="item" style="--i:4"><img class="item__thumb" src="assets/photos/croffle-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="kinder-croffle" /><span class="item__name">Kinder Croffle</span><span class="dots"></span><span class="price"><span class="price__num">149</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Kinder Croffle to the bag" data-name="Kinder Croffle" data-price="149" data-section="croffle-signature">+</button></li>
+          <li class="item" style="--i:5"><img class="item__thumb" src="assets/photos/croissant-board-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="smoked-turkey-croffle" /><span class="item__name">Smoked Turkey Croffle</span><span class="dots"></span><span class="price"><span class="price__num">149</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Smoked Turkey Croffle to the bag" data-name="Smoked Turkey Croffle" data-price="149" data-section="croffle-signature">+</button></li>
+          <li class="item" style="--i:6"><img class="item__thumb" src="assets/photos/croffle-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="feta-and-zaatar-croffle" /><span class="item__name">Feta and Zaatar Croffle</span><span class="dots"></span><span class="price"><span class="price__num">137</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Feta and Zaatar Croffle to the bag" data-name="Feta and Zaatar Croffle" data-price="137" data-section="croffle-signature">+</button></li>
+          <li class="item" style="--i:7"><img class="item__thumb" src="assets/photos/croffle-mango-2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="mix-cheese-croffle" /><span class="item__name">Mix Cheese Croffle</span><span class="dots"></span><span class="price"><span class="price__num">149</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Mix Cheese Croffle to the bag" data-name="Mix Cheese Croffle" data-price="149" data-section="croffle-signature">+</button></li>
+          <li class="item" style="--i:8"><img class="item__thumb" src="assets/photos/croffle-mango-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="salami-croffle" /><span class="item__name">Salami Croffle</span><span class="dots"></span><span class="price"><span class="price__num">149</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Salami Croffle to the bag" data-name="Salami Croffle" data-price="149" data-section="croffle-signature">+</button></li>
+        </ul>
+      </div>
+    </article>
+    <article class="panel" id="p-hot-no-coffee" data-view-default="lines" role="tabpanel" aria-labelledby="t-hot-no-coffee">
+      <figure class="panel__media" style="background-image:url(assets/photos/banner-hot-no-coffee.webp)"><img src="assets/photos/hot-choc.webp" alt="Hot chocolate with salted caramel in a Hush cup" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <div class="panel__body">
+        <div class="panel__head"><h3 class="panel__name">Hot, no coffee</h3><span class="panel__count">6</span></div>
+        <ul class="items">
+          <li class="item" style="--i:0"><img class="item__thumb" src="assets/photos/hot-choc-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="hot-chocolate" /><span class="item__name">Hot Chocolate</span><span class="dots"></span><span class="opts" role="group" aria-label="Size, Hot Chocolate"><button class="opt is-on" type="button" data-price="105" data-label="S" aria-pressed="true">S</button><button class="opt" type="button" data-price="120" data-label="M" aria-pressed="false">M</button></span><span class="price"><span class="price__num">105</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Hot Chocolate to the bag" data-name="Hot Chocolate" data-price="105" data-section="hot-no-coffee">+</button></li>
+          <li class="item" style="--i:1"><img class="item__thumb" src="assets/photos/hot-choc-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="hot-chocolate-oreo" /><span class="item__name">Hot Chocolate Oreo</span><span class="dots"></span><span class="opts" role="group" aria-label="Size, Hot Chocolate Oreo"><button class="opt is-on" type="button" data-price="115" data-label="S" aria-pressed="true">S</button><button class="opt" type="button" data-price="135" data-label="M" aria-pressed="false">M</button></span><span class="price"><span class="price__num">115</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Hot Chocolate Oreo to the bag" data-name="Hot Chocolate Oreo" data-price="115" data-section="hot-no-coffee">+</button></li>
+          <li class="item" style="--i:2"><img class="item__thumb" src="assets/photos/hot-choc-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="hot-chocolate-popcorn" /><span class="item__name">Hot Chocolate Popcorn</span><span class="dots"></span><span class="opts" role="group" aria-label="Size, Hot Chocolate Popcorn"><button class="opt is-on" type="button" data-price="125" data-label="S" aria-pressed="true">S</button><button class="opt" type="button" data-price="145" data-label="M" aria-pressed="false">M</button></span><span class="price"><span class="price__num">125</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Hot Chocolate Popcorn to the bag" data-name="Hot Chocolate Popcorn" data-price="125" data-section="hot-no-coffee">+</button></li>
+          <li class="item" style="--i:3"><img class="item__thumb" src="assets/photos/hot-choc-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="hot-chocolate-cookies" /><span class="item__name">Hot Chocolate Cookies</span><span class="dots"></span><span class="opts" role="group" aria-label="Size, Hot Chocolate Cookies"><button class="opt is-on" type="button" data-price="125" data-label="S" aria-pressed="true">S</button><button class="opt" type="button" data-price="145" data-label="M" aria-pressed="false">M</button></span><span class="price"><span class="price__num">125</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Hot Chocolate Cookies to the bag" data-name="Hot Chocolate Cookies" data-price="125" data-section="hot-no-coffee">+</button></li>
+          <li class="item" style="--i:4"><img class="item__thumb" src="assets/photos/hot-choc-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="hot-chocolate-marshmallow" /><span class="item__name">Hot Chocolate Marshmallow</span><span class="dots"></span><span class="opts" role="group" aria-label="Size, Hot Chocolate Marshmallow"><button class="opt is-on" type="button" data-price="120" data-label="S" aria-pressed="true">S</button><button class="opt" type="button" data-price="140" data-label="M" aria-pressed="false">M</button></span><span class="price"><span class="price__num">120</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Hot Chocolate Marshmallow to the bag" data-name="Hot Chocolate Marshmallow" data-price="120" data-section="hot-no-coffee">+</button></li>
+          <li class="item" style="--i:5"><img class="item__thumb" src="assets/photos/hot-choc-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="pistachio-cream" /><span class="item__name">Pistachio Cream</span><span class="dots"></span><span class="opts" role="group" aria-label="Size, Pistachio Cream"><button class="opt is-on" type="button" data-price="125" data-label="S" aria-pressed="true">S</button><button class="opt" type="button" data-price="145" data-label="M" aria-pressed="false">M</button></span><span class="price"><span class="price__num">125</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Pistachio Cream to the bag" data-name="Pistachio Cream" data-price="125" data-section="hot-no-coffee">+</button></li>
+        </ul>
+      </div>
+    </article>
+    <article class="panel" id="p-tea" role="tabpanel" aria-labelledby="t-tea">
+      <figure class="panel__media" style="background-image:url(assets/photos/banner-tea.webp)"><img src="assets/photos/hot-cups.webp" alt="A pile of Hush cups with a hot chocolate" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <div class="panel__body">
+        <div class="panel__head"><h3 class="panel__name">Tea</h3><span class="panel__count">4</span></div>
+        <ul class="items">
+          <li class="item" style="--i:0"><img class="item__thumb" src="assets/photos/pouring-z2-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="black-tea" /><span class="item__name">Black Tea</span><span class="dots"></span><span class="opts" role="group" aria-label="Served, Black Tea"><button class="opt is-on" type="button" data-price="55" data-label="Hot" aria-pressed="true">Hot</button></span><span class="price"><span class="price__num">55</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Black Tea to the bag" data-name="Black Tea" data-price="55" data-section="tea">+</button></li>
+          <li class="item" style="--i:1"><img class="item__thumb" src="assets/photos/pouring-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="passion-fruit-tea" /><span class="item__name">Passion Fruit Tea</span><span class="dots"></span><span class="opts" role="group" aria-label="Served, Passion Fruit Tea"><button class="opt is-on" type="button" data-price="70" data-label="Hot" aria-pressed="true">Hot</button><button class="opt" type="button" data-price="120" data-label="Iced" aria-pressed="false">Iced</button></span><span class="price"><span class="price__num">70</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Passion Fruit Tea to the bag" data-name="Passion Fruit Tea" data-price="70" data-section="tea">+</button></li>
+          <li class="item" style="--i:2"><img class="item__thumb" src="assets/photos/pour-latte-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="peach-tea" /><span class="item__name">Peach Tea</span><span class="dots"></span><span class="opts" role="group" aria-label="Served, Peach Tea"><button class="opt is-on" type="button" data-price="70" data-label="Hot" aria-pressed="true">Hot</button><button class="opt" type="button" data-price="120" data-label="Iced" aria-pressed="false">Iced</button></span><span class="price"><span class="price__num">70</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Peach Tea to the bag" data-name="Peach Tea" data-price="70" data-section="tea">+</button></li>
+          <li class="item" style="--i:3"><img class="item__thumb" src="assets/photos/pouring-z1-t.webp" alt="" width="56" height="56" loading="lazy" decoding="async" data-photo="mango-tea" /><span class="item__name">Mango Tea</span><span class="dots"></span><span class="opts" role="group" aria-label="Served, Mango Tea"><button class="opt is-on" type="button" data-price="70" data-label="Hot" aria-pressed="true">Hot</button><button class="opt" type="button" data-price="120" data-label="Iced" aria-pressed="false">Iced</button></span><span class="price"><span class="price__num">70</span> <span class="cur">EGP</span></span><button class="add-btn" type="button" aria-label="Add Mango Tea to the bag" data-name="Mango Tea" data-price="70" data-section="tea">+</button></li>
+        </ul>
+      </div>
+    </article>
+    </div>
+
+    <p class="source source--note">Item photos are Hush&rsquo;s own gallery shots, reused across a board for now. Each one is a placeholder with a key: when the shop sends its own photo for an item, it drops into that key and nothing else moves.</p>
+    <p class="source">Prices as published on Hush&rsquo;s delivery menu, 13 December 2026. Where a price shows two figures the shop lists them separately: hot and iced for tea, S and M for hot chocolate.</p>
+  </section>
+
+  <section class="section place" id="place">
+    <p class="kicker">The room</p>
+    <h2 class="section__title">Green cups, warm light.</h2>
+    <p class="section__lead">A look inside the Fouad Street branch.</p>
+
+    <div class="place__grid">
+      <figure class="shot shot--tall"><img src="assets/photos/storefront.webp" alt="The Hush storefront on Fouad Street" width="1059" height="1600" loading="lazy" decoding="async" /></figure>
+      <figure class="shot"><img src="assets/photos/pour-latte.webp" alt="Milk being poured into a Hush cup" width="1080" height="608" loading="lazy" decoding="async" /></figure>
+      <figure class="shot"><img src="assets/photos/hot-choc.webp" alt="Hot chocolate with salted caramel in a Hush cup" width="1086" height="1357" loading="lazy" decoding="async" /></figure>
+      <figure class="shot shot--tall"><img src="assets/photos/pouring.webp" alt="A hot drink poured into a green Hush cup" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+      <figure class="shot"><img src="assets/photos/iced-matcha.webp" alt="Iced matcha in a Hush cup" width="1254" height="1254" loading="lazy" decoding="async" /></figure>
+      <figure class="shot"><img src="assets/photos/hot-cups.webp" alt="Hot Hush cups with sleeves" width="900" height="1600" loading="lazy" decoding="async" /></figure>
+    </div>
+    <p class="source">Photos from Hush&rsquo;s own Instagram, @hush__eg.</p>
   </section>
 
   <section class="section branches" id="branches">
-    <div class="wrap">
-      <p class="eyebrow">03 — Branches</p>
-      <h2>Two branches.</h2>
-      <div class="branch-grid">
-        <article class="branch">
-          <h3>Fouad Street</h3>
-          <p class="branch__addr">66 El-Horeya Road (Fouad), Al Mesallah Sharq,<br />next to the Lebanese Embassy</p>
-          <dl class="branch__facts">
-            <div><dt>Hours</dt><dd>7:00 — 00:00 · Fri &amp; Sat to 01:00</dd></div>
-            <div><dt>Phone</dt><dd><a href="tel:+201095743915">010 95743915</a></dd></div>
-            <div><dt>Google</dt><dd>4.4★ · 114 reviews</dd></div>
-          </dl>
-          <a class="btn btn--quiet" href="https://www.google.com/maps/place/?q=place_id:ChIJ51IVBkPD9RQRc4pcBj9zoss" target="_blank" rel="noopener">Open in Maps</a>
-        </article>
-        <article class="branch">
-          <h3>Camp Cesar</h3>
-          <p class="branch__addr">21 Abdel Moneim Gaber Complex,<br />Army Road, Camp Cesar</p>
-          <dl class="branch__facts">
-            <div><dt>Hours</dt><dd>Ask @hush__eg</dd></div>
-            <div><dt>Phone</dt><dd><a href="https://www.instagram.com/hush__eg/" target="_blank" rel="noopener">Message on Instagram</a></dd></div>
-            <div><dt>Google</dt><dd>4.0★ · 56 reviews</dd></div>
-          </dl>
-          <a class="btn btn--quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Hush+caf%C3%A9+Camp+Cesar+Alexandria" target="_blank" rel="noopener">Open in Maps</a>
-        </article>
-      </div>
+    <p class="kicker">Branches</p>
+    <h2 class="section__title">Two rooms, same menu.</h2>
+
+    <div class="branches__grid">
+      <article class="branch">
+        <h3 class="branch__name">Fouad Street</h3>
+        <p class="branch__addr">66 Fouad Street, next to the Lebanese embassy,<br />Alexandria</p>
+        <p class="branch__meta">Daily &middot; hours to confirm</p>
+      </article>
+      <article class="branch">
+        <h3 class="branch__name">Camp Cesar</h3>
+        <p class="branch__addr">12 Farah Street, Army Road, Camp Cesar,<br />Alexandria</p>
+        <p class="branch__meta">Daily &middot; hours to confirm</p>
+      </article>
     </div>
+
+    <p class="branches__phone">Phone &amp; WhatsApp <a href="tel:+201095743915">0109 574 3915</a></p>
   </section>
 
-  <section class="section reviews" id="reviews">
-    <div class="wrap">
-      <p class="eyebrow">04 — Reviews</p>
-      <h2>What people write.</h2>
-      <ul class="quotes">
-        <li class="quote">
-          <p>"The drinks are great. The decor is beautiful."</p>
-          <p class="quote__by">Hanan S. <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
-        </li>
-        <li class="quote">
-          <p>"Amazing place and very helpful staff. They aren't pushy. They are clean and well staffed."</p>
-          <p class="quote__by">Yousef W. <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
-        </li>
-        <li class="quote">
-          <p>"One of the good spots for specialty coffee in Alexandria. The alternative milk options are always appreciated."</p>
-          <p class="quote__by">NAS <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
-        </li>
-        <li class="quote">
-          <p>"10/10 for the hot chocolate. The flavour is rich and well balanced — not overly sugary at all."</p>
-          <p class="quote__by">Aya R. <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
-        </li>
-        <li class="quote">
-          <p>"The green vibes and the view over the Mediterranean are stunning."</p>
-          <p class="quote__by">Philo <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
-        </li>
-      </ul>
+  <footer class="foot">
+    <div class="foot__row">
+      <span class="foot__mark">Hush</span>
+      <nav class="foot__links" aria-label="Elsewhere">
+        <a href="#menu">Menu</a>
+        <a href="#place">The room</a>
+        <a href="#branches">Branches</a>
+      </nav>
     </div>
-  </section>
-
+    <p class="foot__note">Hush Café, Alexandria. Menu prices from the shop&rsquo;s published delivery list, December 2026. Opening hours and in-store prices to be confirmed with the café.</p>
+  </footer>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__inner">
-    <p class="footer__mark">Hush</p>
-    <div class="footer__links">
-      <a href="https://www.instagram.com/hush__eg/" target="_blank" rel="noopener">@hush__eg</a>
-      <a href="tel:+201095743915">010 95743915</a>
-      <a href="#top">Back to top</a>
-    </div>
-    <p class="footer__fine">A design concept for Hush Café, built by Mariam Montaser, 2026. Unofficial — not affiliated with the café. Photography and brand marks belong to Hush Café.</p>
-  </div>
-</footer>
-
-<script src="vendor/lenis.min.js"></script>
-<script type="module" src="js/app.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/feature.js"></script>
+<script type="module" src="js/order.js"></script>
 </body>
 </html>

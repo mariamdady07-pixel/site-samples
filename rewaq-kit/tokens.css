@@ -1,0 +1,179 @@
+/* ==========================================================================
+   rewaq-kit — design tokens  (المصدر الوحيد للقيم)
+   كل لون / خط / مسافة / ظل في الكيت وفي أي موقع بيستخدمه لازم ييجي من هنا.
+   مفيش قيمة لون مكتوبة في أي ملف تاني.
+   القيم اللي في DESIGN-RULES.md هي نفس القيم اللي هنا — لو غيّرت حاجة، غيّرها هنا.
+   ========================================================================== */
+
+:root{
+  /* ---------- 1. الباليت (قيم خام، مش أسماء وظيفية) ---------- */
+  /* الأخضر — هوية البراند */
+  --rk-deep:#24462E;        /* أخضر عميق: نص على خلفية كريمي، وأزرار في الثيم الكريمي */
+  --rk-green:#2E4436;       /* الأخضر الأساسي: خلفية الصفحة */
+  --rk-green-2:#293D31;     /* شريط أغمق شوية: الفوتر / سكشن */
+  --rk-green-3:#26382C;     /* بئر عميق: بانل داخلي / شقّ الماكينة */
+  --rk-green-4:#2B4033;     /* عمق الـhero (آخر ستوب) */
+  --rk-glow-1:#3A5443;      /* وهج الـhero — أقرب للنص */
+  --rk-glow-2:#33493A;      /* وهج الـhero — الوسط */
+
+  /* الكريمي — الورق والنص */
+  --rk-cream:#F5EAD7;
+  --rk-cream-2:#F1E5D0;
+  --rk-cream-3:#FBF3E5;
+  --rk-cream-4:#F7EDDD;
+  --rk-white:#FFFFFF;
+
+  /* الزيتوني والذهبي — تفاصيل صغيرة بس */
+  --rk-olive-500:#8B933C;
+  --rk-olive-soft:#C9CE86;
+  --rk-olive-700:#5A6427;
+  --rk-gold-500:#C9A227;
+  --rk-gold-700:#8F7343;
+  /* the pour: warm coffee browns, used only by the hero stream */
+  --rk-coffee-1:#3F1E0D;
+  --rk-coffee-2:#6B3A1E;
+  --rk-khaki:#B7B69C;       /* خطوط رفيعة */
+
+  /* الماكينة والورق */
+  --rk-slot-1:#22351F;      /* جسم شقّ الماكينة */
+  --rk-slot-2:#16241A;
+  --rk-slot-3:#0A110C;      /* فتحة الشقّ نفسها */
+  --rk-paper-x:#EADFC8;     /* زرار القفل على الورق */
+  --rk-paper-hover:#EFE3CE;
+  --rk-ink-on-gold:#20180A;
+  --rk-ink-on-cream:#22351F;
+  --rk-scrim:rgba(10,17,12,.62);   /* ستارة فوق الصفحة */
+  --rk-scrim-2:rgba(12,20,15,.55);
+
+  /* الورق */
+  --rk-paper:#F5EAD7;
+  --rk-paper-ink:#241C12;
+  --rk-paper-rule:#B9A98C;
+  --rk-paper-dim:#6A5C46;
+  --rk-paper-code:#4A3F2E;
+
+  /* ---------- 2. الأدوار (اللي المكوّنات بتستخدمه) — الثيم الغامق، الافتراضي ---------- */
+  --rk-bg:var(--rk-green);
+  --rk-bg-2:var(--rk-green-2);
+  --rk-bg-3:var(--rk-green-3);
+  --rk-bg-4:var(--rk-green-4);
+  --rk-glow-1:#3A5443;
+  --rk-glow-2:#33493A;
+
+  --rk-panel:#344B3B;       /* كارت مرفوع */
+  --rk-panel-2:#3B5442;
+
+  --rk-ink:var(--rk-cream); /* النص الأساسي */
+  --rk-ink-2:#DFD8C6;       /* نص ثانوي */
+  --rk-dim:#B3BCAD;         /* نص خفيف / ميتا */
+
+  --rk-olive:var(--rk-olive-500);
+  --rk-olive-deep:#C9CE86;
+  --rk-khaki:#B7B69C;
+  --rk-gold:var(--rk-gold-500);   /* لينك واحد بس في الصفحة */
+
+  --rk-line:rgba(245,234,215,.14);
+  --rk-line-2:rgba(245,234,215,.24);
+
+  --rk-btn-bg:var(--rk-cream);
+  --rk-btn-ink:var(--rk-deep);
+
+  --rk-veil:rgba(46,68,54,.94);   /* ستارة النافبار */
+  --rk-word:rgba(245,234,215,.05); /* الكلمة العملاقة في الخلفية */
+
+  /* ---------- 3. الثيم الكريمي (بديل) ---------- */
+  /* ---------- 4. الخطوط ---------- */
+  --rk-serif:"Fraunces",Georgia,serif;
+  --rk-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rk-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* ---------- 5. المسافات (شبكة 4px) ---------- */
+  --rk-1:4px; --rk-2:8px; --rk-3:12px; --rk-4:16px;
+  --rk-5:24px; --rk-6:32px; --rk-7:48px; --rk-8:64px;
+
+  /* ---------- 5b. خطوط رفيعة وأغشية ---------- */
+  --rk-hair:rgba(244,235,220,.07);      /* فاصل رفيع على الغامق */
+  --rk-hair-2:rgba(244,235,220,.055);
+  --rk-hair-3:rgba(244,235,220,.06);
+  --rk-dots:rgba(244,235,220,.16);      /* نقاط قائمة الأسعار */
+  --rk-wash:rgba(244,235,220,.06);      /* hover خفيف */
+  --rk-halo:rgba(104,134,110,.22);      /* هالة الـhero */
+  --rk-halo-0:rgba(104,134,110,0);
+  --rk-glow-0:rgba(51,73,58,0);
+  --rk-pulse:rgba(139,147,60,.5);
+  --rk-pulse-2:rgba(194,161,107,.45);
+  --rk-pulse-0:rgba(194,161,107,0);
+  --rk-shade-16:rgba(0,0,0,.16);
+  --rk-shade-0:rgba(0,0,0,0);
+  --rk-warm-1:rgba(214,146,78,1);       /* وهج دافي (تكسشر المنتج) */
+  --rk-warm-2:rgba(206,138,74,.62);
+  --rk-warm-3:rgba(201,138,75,0);
+  --rk-halo-warm-1:rgba(246,236,214,.34);  /* هالة ورا مكوّنات المنتج */
+  --rk-halo-warm-2:rgba(246,236,214,.12);
+  --rk-halo-warm-3:rgba(246,236,214,0);
+
+  /* ---------- 6. الحواف ---------- */
+  --rk-r-xs:4px; --rk-r-sm:8px; --rk-r-md:12px; --rk-r-lg:16px; --rk-r-pill:999px;
+
+  /* ---------- 7. الظلال ---------- */
+  --rk-shadow-paper:0 26px 60px rgba(0,0,0,.42);
+  --rk-shadow-soft:0 10px 26px rgba(0,0,0,.28);
+  --rk-shadow-deep:0 18px 40px rgba(0,0,0,.5);
+  --rk-shadow-chip:0 6px 18px rgba(0,0,0,.28);
+  --rk-shadow-img:0 30px 50px rgba(0,0,0,.55);
+  --rk-shadow-img-2:0 26px 40px rgba(0,0,0,.5);
+
+  /* ---------- 8. المقاسات ---------- */
+  --rk-gutter:20px;         /* بادنج جانبي على الموبايل */
+  --rk-max:1240px;          /* أقصى عرض للمحتوى */
+
+  /* ---------- 9. الحركة ---------- */
+  --rk-ease:cubic-bezier(.2,.8,.2,1);
+  --rk-ease-out:cubic-bezier(.32,.72,0,1);
+  --rk-back:cubic-bezier(.34,1.56,.64,1);   /* تجاوز صغير عند الظهور (back.out) */
+  --rk-ease-move:cubic-bezier(.77,0,.175,1);
+  --rk-fast:150ms;
+  --rk-mid:260ms;
+}
+
+/* الثيم الكريمي: نفس الأدوار، قيم مقلوبة. الكيت ما بيعرفش اسم البراند — الأسماء دي
+   أسماء ألوان (cream / green) وبتتحدد من `data-theme` على <html>. */
+:root[data-theme="cream"]{
+  --rk-bg:var(--rk-cream);
+  --rk-bg-2:var(--rk-cream-2);
+  --rk-bg-3:var(--rk-cream-2);
+  --rk-bg-4:var(--rk-cream-2);
+
+  --rk-panel:var(--rk-cream-3);
+  --rk-panel-2:var(--rk-cream-4);
+
+  --rk-ink:var(--rk-deep);
+  --rk-ink-2:#3C5442;
+  --rk-dim:#5F6B5D;
+
+  --rk-olive:var(--rk-olive-500);
+  --rk-olive-deep:var(--rk-olive-700);
+  --rk-khaki:#B7B69C;
+  --rk-gold:var(--rk-gold-700);
+
+  --rk-line:rgba(36,70,46,.13);
+  --rk-line-2:rgba(36,70,46,.22);
+
+  --rk-btn-bg:var(--rk-deep);
+  --rk-btn-ink:var(--rk-cream);
+
+  --rk-veil:rgba(245,234,215,.94);
+  --rk-word:rgba(36,70,46,.055);
+
+  /* وهج الـhero على الورق: دافي وأغمق شوية من الخلفية بدل الأخضر الغامق */
+  --rk-glow-1:#EFE0C7;
+  --rk-glow-2:#F6ECDB;
+  --rk-glow-0:rgba(246,236,219,0);
+  --rk-hair:rgba(36,70,46,.08);
+  --rk-hair-2:rgba(36,70,46,.06);
+  --rk-hair-3:rgba(36,70,46,.07);
+  --rk-dots:rgba(36,70,46,.2);
+  --rk-wash:rgba(36,70,46,.045);
+  --rk-halo:rgba(120,140,110,.2);
+  --rk-halo-0:rgba(120,140,110,0);
+}

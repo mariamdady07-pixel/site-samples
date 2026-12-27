@@ -1,0 +1,105 @@
+/* rewaq-kit / receipt — ورقة مطبوعة تطلع من شقّ الجهاز */
+.rk-receipt{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;
+  background:rgba(10,17,12,.62);opacity:0;pointer-events:none;transition:opacity var(--rk-mid) ease}
+.rk-receipt[data-open="true"]{opacity:1;pointer-events:auto}
+.rk-receipt__slot{position:relative;width:min(360px,100%);height:44px;border-radius:10px 10px 3px 3px;
+  background:linear-gradient(180deg,var(--rk-slot-1),var(--rk-slot-2));
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 8px 18px rgba(0,0,0,.4);
+  z-index:2;margin-bottom:-4px}
+.rk-receipt__slot::after{content:"";position:absolute;left:18px;right:18px;bottom:7px;height:5px;border-radius:3px;
+  background:var(--rk-slot-3);box-shadow:inset 0 2px 4px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06)}
+.rk-receipt__wrap{position:relative;width:min(360px,100%);max-height:88vh;overflow:auto;padding-bottom:2px}
+.rk-receipt__paper{
+  position:relative;background:var(--rk-paper);color:var(--rk-paper-ink);
+  padding:28px 26px 44px;box-shadow:var(--rk-shadow-paper);
+  min-height:min(74vh,640px);display:flex;flex-direction:column;
+  transform-origin:top center;
+  font-family:var(--rk-mono);font-size:12.5px;line-height:1.62;
+  animation:rk-print 1.5s steps(9,end) both;
+}
+/* the paper comes out of the slot in steps, not smoothly */
+@keyframes rk-print{from{transform:scaleY(.02);opacity:.35}
+  to{transform:scaleY(1);opacity:1}}
+.rk-receipt__paper > *{animation:rk-ink 1ms linear both}
+.rk-receipt__paper > *:nth-child(1){animation-delay:0.21s}
+.rk-receipt__paper > *:nth-child(2){animation-delay:0.32s}
+.rk-receipt__paper > *:nth-child(3){animation-delay:0.43s}
+.rk-receipt__paper > *:nth-child(4){animation-delay:0.54s}
+.rk-receipt__paper > *:nth-child(5){animation-delay:0.65s}
+.rk-receipt__paper > *:nth-child(6){animation-delay:0.76s}
+.rk-receipt__paper > *:nth-child(7){animation-delay:0.87s}
+.rk-receipt__paper > *:nth-child(8){animation-delay:0.98s}
+.rk-receipt__paper > *:nth-child(9){animation-delay:1.09s}
+.rk-receipt__paper > *:nth-child(10){animation-delay:1.2s}
+.rk-receipt__paper > *:nth-child(11){animation-delay:1.31s}
+.rk-receipt__paper > *:nth-child(12){animation-delay:1.42s}
+.rk-receipt__paper > *:nth-child(13){animation-delay:1.53s}
+@keyframes rk-ink{from{opacity:0}to{opacity:1}}
+.rk-receipt__brand{font-family:var(--rk-serif);font-size:26px;letter-spacing:.16em;text-transform:uppercase;
+  text-align:center;margin:0 0 2px}
+.rk-receipt__sub{text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--rk-paper-dim);margin:0 0 14px}
+.rk-receipt__rule{border:0;border-top:1px dashed var(--rk-paper-rule);margin:14px 0}
+.rk-receipt__meta{display:flex;justify-content:space-between;gap:8px}
+.rk-receipt__items{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.rk-receipt__items li{display:grid;grid-template-columns:1fr auto;gap:8px}
+.rk-receipt__tot{display:flex;justify-content:space-between;font-weight:700;margin-top:8px}
+.rk-receipt__thanks{text-align:center;margin:16px 0 0;font-family:var(--rk-serif);font-size:17px;letter-spacing:.04em}
+.rk-receipt__bar{display:flex;align-items:flex-end;gap:2px;height:42px;margin:auto 0 4px}
+.rk-receipt__bar i{display:block;background:var(--rk-paper-ink);height:100%}
+.rk-receipt__code{text-align:center;font-size:11px;letter-spacing:.3em;color:var(--rk-paper-code)}
+.rk-receipt__x{position:absolute;top:6px;right:2px;width:38px;height:38px;border-radius:999px;border:0;
+  background:rgba(245,234,215,.92);color:var(--rk-paper-ink);font-size:17px;cursor:pointer;z-index:3}
+@media (max-width:560px){
+  .rk-receipt{padding:0}
+  /* phone: the strip of the machine stays at the top, the paper keeps its own
+     height and sits centred under it — it never stretches to fill the screen */
+  .rk-receipt__wrap{width:100%;height:auto;max-height:none;background:transparent;
+    display:block;overflow:visible;padding:0}
+  .rk-receipt__slot{display:block;width:100%;height:28px;border-radius:0;margin-bottom:-1px;
+    background:linear-gradient(180deg,var(--rk-slot-1),var(--rk-slot-2));
+    box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
+  .rk-receipt__slot::after{left:14px;right:14px;bottom:5px;height:4px}
+  .rk-receipt__paper{box-shadow:none;transform:none;width:100%;height:auto;
+    min-height:0;max-height:calc(88vh - 28px);max-height:calc(88dvh - 28px);
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:46px 22px 40px;animation:rk-print-m .5s var(--rk-ease) both}
+  @keyframes rk-print-m{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  .rk-receipt__x{top:8px;right:10px;background:var(--rk-paper-x);
+    box-shadow:0 2px 8px rgba(0,0,0,.18)}
+}
+@media (prefers-reduced-motion:reduce){
+  .rk-receipt__paper,.rk-receipt__paper > *{animation:none}
+}
+
+/* ---------- variant: ticket — short card, rounded ---------- */
+.rk-receipt[data-variant="ticket"] .rk-receipt__slot{display:none}
+.rk-receipt[data-variant="ticket"] .rk-receipt__paper{
+  border-radius:16px;clip-path:none !important;transform:none;
+  box-shadow:0 18px 44px rgba(0,0,0,.36);
+  animation:rk-ticket .42s var(--rk-ease) both}
+@keyframes rk-ticket{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.rk-receipt[data-variant="ticket"] .rk-receipt__paper::after{
+  content:"";position:absolute;left:24px;right:24px;bottom:16px;border-top:1px dashed var(--rk-paper-rule)}
+
+/* ---------- variant: tag — hanging card on a string, gentle swing ---------- */
+.rk-receipt[data-variant="tag"] .rk-receipt__slot{display:none}
+.rk-receipt[data-variant="tag"] .rk-receipt__wrap{transform-origin:top center;
+  animation:rk-tag 2.8s ease-in-out infinite alternate}
+@keyframes rk-tag{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.rk-receipt[data-variant="tag"] .rk-receipt__wrap::before{
+  content:"";position:absolute;top:-28px;left:50%;width:2px;height:28px;
+  background:linear-gradient(180deg,rgba(245,234,215,.15),rgba(245,234,215,.55))}
+.rk-receipt[data-variant="tag"] .rk-receipt__paper{
+  border-radius:10px;clip-path:none !important;transform:none;padding-top:40px;
+  animation:rk-ticket .42s var(--rk-ease) both}
+.rk-receipt[data-variant="tag"] .rk-receipt__paper::after{
+  content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:14px;height:14px;border-radius:50%;background:var(--rk-slot-1);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){
+  .rk-receipt[data-variant="tag"] .rk-receipt__wrap{animation:none}
+}
+
+/* verification / low-power hook: no transitions, no staged print */
+.rk-receipt.rk-nofx,.rk-receipt.rk-nofx *{transition:none !important;animation:none !important}

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="green">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Hush Café — croffles and coffee, Alexandria</title>
+<meta name="description" content="Hush Café: croffles, coffee and a quiet room in Alexandria. Two branches — 66 Fouad Street and Camp Cesar." />
+<meta name="theme-color" content="#0D110C" />
+<link rel="preload" href="fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Hush Café" />
+<meta property="og:title" content="Hush Café — croffles and coffee, Alexandria" />
+<meta property="og:description" content="A concept site for Hush Café in Alexandria: croffles, coffee, two branches — 66 Fouad Street and Camp Cesar." />
+<meta property="og:image" content="assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="../rewaq-kit/tokens.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav__mark" href="#top" aria-label="Hush Café, back to top">Hush</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#menu">Menu</a>
+    <a href="#branches">Branches</a>
+    <a href="#reviews">Reviews</a>
+    <a class="nav__ig" href="https://www.instagram.com/hush__eg/" target="_blank" rel="noopener">@hush__eg</a>
+  </nav>
+  <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+  <div class="nav__panel" id="navPanel" hidden>
+    <a href="#menu">Menu</a>
+    <a href="#branches">Branches</a>
+    <a href="#reviews">Reviews</a>
+    <a href="https://www.instagram.com/hush__eg/" target="_blank" rel="noopener">@hush__eg</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <p class="hero__word" aria-hidden="true">Hush</p>
+
+    <!-- the splash and the smoke sit outside .stage on purpose: .stage makes a
+         stacking context, and a screen blend inside it would have nothing to
+         blend against. Hero-relative coordinates match the stage's. -->
+    <div class="wrap-splash" id="splash" aria-hidden="true"><img src="assets/splash-column.png" alt="" /></div>
+    <div class="wrap-smoke" id="smoke2" aria-hidden="true"><img src="assets/smoke-veil.png" alt="" /></div>
+    <div class="wrap-smoke" id="smoke" aria-hidden="true"><img src="assets/smoke-wisp.png" alt="" /></div>
+    <div class="stage" id="stage">
+      <div class="pour" id="pour" aria-hidden="true"><i></i></div>
+      <span class="ripple" id="ripple" aria-hidden="true"><u></u></span>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="stage__labels" id="labels" aria-hidden="true"></div>
+      <button class="stage__hit" id="hit" type="button" aria-label="Break the cup into its ingredients"></button>
+    </div>
+
+    <div class="hero__copy">
+      <p class="eyebrow">Coffee shop · Alexandria</p>
+      <h1>Croffles and coffee,<br />in Alexandria.</h1>
+      <p class="lead">Two branches — 66 Fouad Street, next to the Lebanese Embassy, and Camp Cesar on Army Road. Around a hundred things on the menu. The croffle is the signature.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#menu">Open the menu</a>
+        <a class="btn btn--quiet" href="#branches">Find the branches</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Instagram</dt><dd>56.4K</dd></div>
+        <div><dt>Posts</dt><dd>784</dd></div>
+        <div><dt>Google</dt><dd>4.4★ <span>114 reviews</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="hint" id="hint">
+      <button class="hint__btn" id="explodeBtn" type="button" aria-pressed="false" aria-controls="labels">
+        <span class="hint__dot" aria-hidden="true"></span>
+        <span id="explodeLabel">Tap the cup — see what's in it</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section signature" id="signature">
+    <div class="wrap signature__grid">
+      <div class="signature__text">
+        <p class="eyebrow">01 — The signature</p>
+        <h2>The croffle.</h2>
+        <p class="lead">A croissant pressed flat in a waffle iron until the ridges go crisp and the middle stays soft. Square, ridged, warm.</p>
+        <ul class="croffle-list">
+          <li>Ferrero Rocher</li><li>Nutella</li><li>Pistachio</li>
+          <li>White chocolate</li><li>Kinder</li><li>Smoked turkey</li>
+          <li>Feta &amp; thyme</li><li>Mixed cheese</li><li>Salami</li>
+        </ul>
+      </div>
+      <figure class="signature__fig">
+        <img src="assets/croffle.webp" alt="A bowl of Hush croffle pieces between branded green cups" width="427" height="1000" loading="lazy" decoding="async" />
+      </figure>
+    </div>
+
+    <div class="wrap inside">
+      <div class="inside__head">
+        <h3 class="inside__title">What's in the cup.</h3>
+        <p class="inside__sub">The same six things the cup breaks into above.</p>
+      </div>
+      <ul class="inside__list">
+          <li class="inside__item">
+            <span class="inside__num">01</span>
+            <p class="inside__name">Cocoa powder</p>
+            <p class="inside__note">dusted over the top</p>
+          </li>
+          <li class="inside__item">
+            <span class="inside__num">02</span>
+            <p class="inside__name">Chocolate sauce</p>
+            <p class="inside__note">drizzled over</p>
+          </li>
+          <li class="inside__item">
+            <span class="inside__num">03</span>
+            <p class="inside__name">Marshmallow</p>
+            <p class="inside__note">two, on top</p>
+          </li>
+          <li class="inside__item">
+            <span class="inside__num">04</span>
+            <p class="inside__name">Milk</p>
+            <p class="inside__note">steamed</p>
+          </li>
+          <li class="inside__item">
+            <span class="inside__num">05</span>
+            <p class="inside__name">Coffee</p>
+            <p class="inside__note">the base</p>
+          </li>
+          <li class="inside__item">
+            <span class="inside__num">06</span>
+            <p class="inside__name">Sugar</p>
+            <p class="inside__note">a spoon</p>
+          </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section menu" id="menu">
+    <div class="wrap">
+      <div class="menu__head">
+        <p class="eyebrow">02 — The menu</p>
+        <h2>A hundred things, sorted.</h2>
+        <p class="body menu__note" id="priceNote">Prices run about 55–170 EGP. The list below was published in September 2026 — ask at the counter for today's.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Menu sections">
+        <button class="tab" role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="true">Coffee</button>
+        <button class="tab" role="tab" id="tab-iced" aria-controls="panel-iced" aria-selected="false" tabindex="-1">Iced</button>
+        <button class="tab" role="tab" id="tab-cold" aria-controls="panel-cold" aria-selected="false" tabindex="-1">Cold</button>
+        <button class="tab" role="tab" id="tab-croffle" aria-controls="panel-croffle" aria-selected="false" tabindex="-1">Croffle &amp; bakery</button>
+        <button class="tab" role="tab" id="tab-dessert" aria-controls="panel-dessert" aria-selected="false" tabindex="-1">Dessert</button>
+        <button class="tab" role="tab" id="tab-extras" aria-controls="panel-extras" aria-selected="false" tabindex="-1">Extras</button>
+      </div>
+
+      <div class="menu__body">
+        <div class="panels" id="panels"></div>
+        <figure class="menu__fig" id="menuFig">
+          <img id="menuImg" src="assets/cup.webp" alt="" width="466" height="825" decoding="async" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section branches" id="branches">
+    <div class="wrap">
+      <p class="eyebrow">03 — Branches</p>
+      <h2>Two branches.</h2>
+      <div class="branch-grid">
+        <article class="branch">
+          <h3>Fouad Street</h3>
+          <p class="branch__addr">66 El-Horeya Road (Fouad), Al Mesallah Sharq,<br />next to the Lebanese Embassy</p>
+          <dl class="branch__facts">
+            <div><dt>Hours</dt><dd>7:00 — 00:00 · Fri &amp; Sat to 01:00</dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+201095743915">010 95743915</a></dd></div>
+            <div><dt>Google</dt><dd>4.4★ · 114 reviews</dd></div>
+          </dl>
+          <a class="btn btn--quiet" href="https://www.google.com/maps/place/?q=place_id:ChIJ51IVBkPD9RQRc4pcBj9zoss" target="_blank" rel="noopener">Open in Maps</a>
+        </article>
+        <article class="branch">
+          <h3>Camp Cesar</h3>
+          <p class="branch__addr">21 Abdel Moneim Gaber Complex,<br />Army Road, Camp Cesar</p>
+          <dl class="branch__facts">
+            <div><dt>Hours</dt><dd>Ask @hush__eg</dd></div>
+            <div><dt>Phone</dt><dd><a href="https://www.instagram.com/hush__eg/" target="_blank" rel="noopener">Message on Instagram</a></dd></div>
+            <div><dt>Google</dt><dd>4.0★ · 56 reviews</dd></div>
+          </dl>
+          <a class="btn btn--quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Hush+caf%C3%A9+Camp+Cesar+Alexandria" target="_blank" rel="noopener">Open in Maps</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">04 — Reviews</p>
+      <h2>What people write.</h2>
+      <ul class="quotes">
+        <li class="quote">
+          <p>"The drinks are great. The decor is beautiful."</p>
+          <p class="quote__by">Hanan S. <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
+        </li>
+        <li class="quote">
+          <p>"Amazing place and very helpful staff. They aren't pushy. They are clean and well staffed."</p>
+          <p class="quote__by">Yousef W. <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
+        </li>
+        <li class="quote">
+          <p>"One of the good spots for specialty coffee in Alexandria. The alternative milk options are always appreciated."</p>
+          <p class="quote__by">NAS <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
+        </li>
+        <li class="quote">
+          <p>"10/10 for the hot chocolate. The flavour is rich and well balanced — not overly sugary at all."</p>
+          <p class="quote__by">Aya R. <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
+        </li>
+        <li class="quote">
+          <p>"The green vibes and the view over the Mediterranean are stunning."</p>
+          <p class="quote__by">Philo <span aria-label="5 out of 5 stars">★★★★★</span> <span class="quote__src">Google review</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="footer__mark">Hush</p>
+    <div class="footer__links">
+      <a href="https://www.instagram.com/hush__eg/" target="_blank" rel="noopener">@hush__eg</a>
+      <a href="tel:+201095743915">010 95743915</a>
+      <a href="#top">Back to top</a>
+    </div>
+    <p class="footer__fine">A design concept for Hush Café, built by Mariam Montaser, 2026. Unofficial — not affiliated with the café. Photography and brand marks belong to Hush Café.</p>
+  </div>
+</footer>
+
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/order.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
