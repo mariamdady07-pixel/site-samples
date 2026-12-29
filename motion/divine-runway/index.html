@@ -552,6 +552,14 @@
 .dv-swipe i:last-child{animation-delay:.15s}
 @keyframes dvNudge{0%,100%{transform:translateX(-3px);opacity:.6}50%{transform:translateX(3px);opacity:1}}
 </style>
+
+<style>
+/* her direction: current piece is the hero, neighbours sit back */
+.rw__hero:not(.is-on) .rw__figure{transform:scale(.86);filter:blur(5px) saturate(.9);opacity:.5;transition:none}
+.rw__hero:not(.is-on) .rw__pins,.rw__hero:not(.is-on) .rw__zoom{opacity:0!important;visibility:hidden!important}
+.rw__model:not(.is-on) .rw__figure{filter:blur(3px);opacity:.55}
+.dv-swipe i{animation:none!important;opacity:.8}
+</style>
 </head><body><header class="site-header"><a href="./" class="brand" aria-label="Divine home" style="font-weight:600;letter-spacing:.28em;font-size:13px;text-decoration:none;color:inherit">DIVINE</a><nav aria-label="Main navigation"><a href="./" aria-current="page">Lookbook</a></nav><button id="open-bag" style="display:none" aria-hidden="true" tabindex="-1"></button></header><main><runway-section
   id="Runway-template--28035983671601__the_runway_wdM8BG"
   class="rw rw--add-icon rw--popup rw--list has-dividers has-border"
@@ -566,7 +574,7 @@
   data-mheight-mode="custom"
   data-mheight-vh="109"
   data-reflect="false"
-  data-autoplay="true"
+  data-autoplay="false"
   data-speed="5000"
   data-after-add="stay"
   data-bundle-code=""
