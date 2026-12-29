@@ -390,8 +390,12 @@ body.rec #cur .t{left:36px;top:26px;font-size:12px;padding:7px 11px}
   mask-composite:intersect;
 }
 .fig .shadow{display:none!important}
+.tag .pr{color:var(--ink)!important;opacity:.55;letter-spacing:.04em}
+.qv-price{color:var(--ink)!important;opacity:.6}
 #bagbtn,#cur-sel,#addall,#i-tot{display:none!important}
 #bag{display:none!important}
+.tag .sz{display:none!important}
+#bgtype{top:36%!important}
 .qv-media .zt{display:none}
 </style>
 </head>
@@ -448,9 +452,8 @@ body.rec #cur .t{left:36px;top:26px;font-size:12px;padding:7px 11px}
     <p class="qv-desc" id="qv-desc"></p>
     <div class="lbl"><span>COLOUR</span><span id="qv-col"></span></div>
     <div class="sw" id="qv-sw"></div>
-    <div class="lbl"><span>SIZE</span><span id="qv-sh">Size guide</span></div>
-    <div class="sizes" id="qv-sizes"></div>
-    <button class="cta" id="qv-add"><span id="qv-addl">Add to bag</span><span id="qv-addp"></span></button>
+    <div class="sizes" id="qv-sizes" style="display:none"></div>
+        <button class="cta" id="qv-add"><span id="qv-addl">Inquire on Instagram</span><span id="qv-addp"></span></button>
     <div class="acc">
       <details><summary>Composition <i>+</i></summary><p>Fabric and composition on request from the boutique.</p></details>
       <details><summary>Fit &amp; care <i>+</i></summary><p>Sizing and fit advice on request. Sizes shown are S to XL; other sizes can be ordered.</p></details>
@@ -488,17 +491,17 @@ body.rec #cur .t{left:36px;top:26px;font-size:12px;padding:7px 11px}
 const IMG = f => '../../divine/'+f;
 const LOOKS = [
   {a:'Statement',b:'Wrap Jacket',season:'Divine · Alexandria',img:IMG('p01.webp'),ar:1000/1302,box:[0,0,1,1],
-   items:[{code:'DV 01',name:'Statement Wrap Jacket',price:null,x:.50,y:.40,s:'r',col:'3 colourways',sw:['#6b4a3a','#efe7dc'],z:2.4,desc:'Brown wrap jacket with a wide shawl collar and soft volume through the sleeve, worn over zebra-print wide-leg trousers.'}]},
+   items:[{code:'DV 01',name:'Statement Wrap Jacket',price:null,x:.58,y:.52,s:'r',col:'3 colourways',sw:['#6b4a3a','#efe7dc'],z:2.4,desc:'Brown wrap jacket with a wide shawl collar and soft volume through the sleeve, worn over zebra-print wide-leg trousers.'}]},
   {a:'Tweed',b:'Set',season:'Divine · Alexandria',img:IMG('p04.webp'),ar:1000/1186,box:[0,0,1,1],
-   items:[{code:'DV 02',name:'Tweed Set',price:null,x:.50,y:.45,s:'r',col:'4 colourways',sw:['#1c1c1c','#c9c4b8'],z:2.4,desc:'Cropped bouclé tweed jacket with gold buttons over a matching mini skirt, worn with a small top-handle bag.'}]},
+   items:[{code:'DV 02',name:'Tweed Set',price:null,x:.58,y:.52,s:'r',col:'4 colourways',sw:['#1c1c1c','#c9c4b8'],z:2.4,desc:'Cropped bouclé tweed jacket with gold buttons over a matching mini skirt, worn with a small top-handle bag.'}]},
   {a:'Bow-Tie',b:'Tweed Dress',season:'Divine · Alexandria',img:IMG('p05.webp'),ar:1000/1299,box:[0,0,1,1],
-   items:[{code:'DV 03',name:'Bow-Tie Tweed Dress',price:null,x:.50,y:.42,s:'r',col:'2 colourways',sw:['#e8e2d4','#2a2a2a'],z:2.4,desc:'Cream tweed mini dress with a removable oversized bow at the neck, ruffled cuffs and a pleated hem.'}]},
+   items:[{code:'DV 03',name:'Bow-Tie Tweed Dress',price:null,x:.58,y:.52,s:'r',col:'2 colourways',sw:['#e8e2d4','#2a2a2a'],z:2.4,desc:'Cream tweed mini dress with a removable oversized bow at the neck, ruffled cuffs and a pleated hem.'}]},
   {a:'Leather',b:'Co-ord',season:'Divine · Alexandria',img:IMG('p06.webp'),ar:1000/1213,box:[0,0,1,1],
-   items:[{code:'DV 04',name:'Gold-Button Leather Co-ord',price:null,x:.50,y:.45,s:'r',col:'3 colourways',sw:['#141414','#5a4a3a'],z:2.4,desc:'Black leather jacket and matching wide trousers, both worked with a double row of gold buttons.'}]},
+   items:[{code:'DV 04',name:'Gold-Button Leather Co-ord',price:null,x:.58,y:.52,s:'r',col:'3 colourways',sw:['#141414','#5a4a3a'],z:2.4,desc:'Black leather jacket and matching wide trousers, both worked with a double row of gold buttons.'}]},
   {a:'Sequin',b:'Fur-Trim Set',season:'Divine · Alexandria',img:IMG('p10.webp'),ar:1000/1250,box:[0,0,1,1],
-   items:[{code:'DV 05',name:'Sequin Fur-Trim Set',price:null,x:.50,y:.45,s:'r',col:'3 colourways',sw:['#4a1a24','#141414'],z:2.4,desc:'Off-shoulder sequin jacket with a fur trim at the neck and cuffs, worn with a matching mini skirt.'}]},
+   items:[{code:'DV 05',name:'Sequin Fur-Trim Set',price:null,x:.58,y:.52,s:'r',col:'3 colourways',sw:['#4a1a24','#141414'],z:2.4,desc:'Off-shoulder sequin jacket with a fur trim at the neck and cuffs, worn with a matching mini skirt.'}]},
   {a:'Two-Tone',b:'Set',season:'Divine · Alexandria',img:IMG('p20.webp'),ar:1000/1334,box:[0,0,1,1],
-   items:[{code:'DV 06',name:'Two-Tone Set',price:null,x:.50,y:.45,s:'r',col:'2 colourways',sw:['#e8c8c0','#f2e4d8'],z:2.4,desc:'Pink and cream striped waistcoat and trouser set with a matching collarless jacket.'}]}
+   items:[{code:'DV 06',name:'Two-Tone Set',price:null,x:.58,y:.52,s:'r',col:'2 colourways',sw:['#e8c8c0','#f2e4d8'],z:2.4,desc:'Pink and cream striped waistcoat and trouser set with a matching collarless jacket.'}]}
 ];
 const RATES={USD:[1,'$'],EUR:[.92,'€'],GBP:[.79,'£'],JPY:[151,'¥']};
 let CUR='USD';
@@ -524,7 +527,7 @@ const LY=$$('.layer');
 
 function layout(){
   const W=innerWidth,H=innerHeight,mob=W<640;
-  const figH=H*(mob?.6:.8), feet=H*(mob?.78:.905);
+  const figH=H*(mob?.72:.84), feet=H*(mob?.88:.95);
   LY.forEach((ly,i)=>{
     const [x0,y0,x1,y1]=LOOKS[i].box;
     let ih=figH/(y1-y0), iw=ih*LOOKS[i].ar;
@@ -762,19 +765,19 @@ function openQV(li,k){
   crop($('#qv-crop'),L,it,it.z);
   $('#qv-k').textContent=`${L.a} × ${L.b} — ${String(li+1).padStart(2,'0')}/06`;
   $('#qv-code').textContent=`${it.code} · ${L.season}`;
-  $('#qv-name').textContent=it.name; $('#qv-price').textContent=fmt(it.price); $('#qv-addp').textContent=fmt(it.price);
+  $('#qv-name').textContent=it.name; $('#qv-price').textContent=fmt(it.price); $('#qv-addp').textContent='';
   $('#qv-desc').textContent=it.desc; $('#qv-col').textContent=it.col;
   $('#qv-sw').innerHTML=it.sw.map((c,i)=>`<button class="${i?'':'on'}" style="background:${c}" data-c="${i?'Swap':''}" aria-label="Colour ${i+1}"></button>`).join('');
   $$('#qv-sw button').forEach(b=>b.onclick=()=>{$$('#qv-sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
     const m=$('#qv-crop img'); m.animate([{filter:'none'},{filter:'brightness(1.2) blur(3px)'},{filter:'none'}],{duration:600,easing:OUT})});
   $('#qv-sizes').innerHTML=['S','M','L','XL'].map(z=>`<button>${z}</button>`).join('');
   $$('#qv-sizes button').forEach(b=>b.onclick=()=>{$$('#qv-sizes button').forEach(x=>x.classList.remove('on'));b.classList.add('on');qvSize=b.textContent;$('#qv-addl').textContent='Add to bag — '+qvSize});
-  $('#qv-addl').textContent='Add to bag'; $('#qv-add').classList.remove('go');
+  $('#qv-addl').textContent='Inquire on Instagram'; $('#qv-add').classList.remove('go');
   openPanel($('#qv'));
   [...$('#qv .qv-body').children].forEach((c,i)=>c.animate([{transform:'translateY(24px)',clipPath:'inset(0 0 100% 0)'},{transform:'none',clipPath:'inset(0 0 -10% 0)'}],{duration:900,delay:250+i*45,easing:OUT,fill:'backwards'}));
   $('#qv-crop img').animate([{scale:'1.25'},{scale:'1'}],{duration:1400,easing:OUT,composite:'add'});
 }
-$('#qv-add').onclick=()=>{
+$('#qv-add').onclick=()=>{ window.open('https://www.instagram.com/divineboutique.eg/','_blank','noopener'); return;
   if(!qvSize){const s=$('#qv-sizes');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');$('#qv-sh').textContent='Select a size';$('#qv-sh').style.color='#d23';return}
   $('#qv-sh').textContent='Size guide';$('#qv-sh').style.color='';
   const b=$('#qv-add'); b.classList.add('go'); $('#qv-addl').textContent='Added ✓';
@@ -893,7 +896,7 @@ document.addEventListener('pointerleave',()=>setLabel(''));
 /* ---------- intro ---------- */
 const L0=LOOKS[0];
 setCounter(1,false); setInfo(L0,1,true); setType(L0,1,true);
-$('#ldw').innerHTML=[...'OBVERSE'].map(c=>`<i>${c}</i>`).join('');
+$('#ldw').innerHTML=[...'DIVINE'].map(c=>`<i>${c}</i>`).join('');
 function intro(){
   const ld=$('#loader'), letters=[...ld.querySelectorAll('.w i')];
   if(REC){ld.style.display='none'}
