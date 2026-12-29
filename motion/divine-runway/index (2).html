@@ -554,29 +554,25 @@
 </style>
 
 <style>
-/* her direction: current piece is the hero, neighbours sit back */
-.rw__hero:not(.is-on) .rw__figure{transform:scale(.86);filter:blur(5px) saturate(.9);opacity:.5;transition:none}
+/* her direction: framed hero, blurred next peek, no autonomous motion */
+.rw__hero{left:0!important;right:0!important;margin:0!important;transform:none!important;animation:dvFade .8s ease both}
+.rw__hero.is-on{z-index:5}
+.rw__figure{margin-left:auto!important;margin-right:auto!important;width:calc(100vw - 44px)!important;max-width:calc(100vw - 44px)!important;height:auto!important;transition:none!important}
+.rw__model{filter:none!important}
+.rw__hero.is-on .rw__model{opacity:1!important;filter:none!important}
+.rw__hero.is-on .rw__figure{filter:none!important;opacity:1!important;transform:none!important}
+.rw__hero:not(.is-on) .rw__figure{filter:blur(6px) saturate(.9)!important;opacity:.6!important;transition:none!important}
+.rw__hero.dv-next .rw__figure{transform:translateX(96px) scale(.94)!important}
+.rw__hero.dv-prev .rw__figure{transform:translateX(-96px) scale(.94)!important}
 .rw__hero:not(.is-on) .rw__pins,.rw__hero:not(.is-on) .rw__zoom{opacity:0!important;visibility:hidden!important}
-.rw__model:not(.is-on) .rw__figure{filter:blur(3px);opacity:.55}
 .dv-swipe i{animation:none!important;opacity:.8}
+.dv-swipe{bottom:-6px!important;opacity:.55!important}
 .rw__add,.rw__cta,.rw__picker,.rw__bundle{display:none!important}
 img[data-model-image]{transition:none!important}
-.rw__hero.is-on .rw__figure{filter:none!important;transition:transform .3s ease,filter .22s ease,opacity .22s ease}
-.rw__hero:first-child .rw__figure{filter:none!important;opacity:1!important}
-.rw__figure{height:min(var(--rw-model-h,560px),560px)!important;max-width:calc(100vw - 20px)!important}
-
-/* DV: neighbours peek from behind, one-time opening motion only */
-.rw__hero.dv-prev .rw__figure{margin-left:-64px!important}
-.rw__hero.dv-next .rw__figure{margin-right:-64px!important}
-@keyframes dvOpen{from{opacity:0;transform:translateY(26px) scale(.99)}to{opacity:1;transform:none}}
-.rw__heroes{animation:dvOpen 1.15s cubic-bezier(.16,.84,.28,1) both}
+@keyframes dvOpen{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes dvFade{from{opacity:0}to{opacity:1}}
-.rw__hero{animation:dvFade .85s ease both}
-.rw__hero.dv-next{animation-delay:.14s}
-.dv-swipe{bottom:-6px!important;opacity:.55!important}
+.rw__heroes{animation:dvOpen 1s cubic-bezier(.16,.84,.28,1) both}
 @media (prefers-reduced-motion:reduce){.rw__heroes{animation:none!important}}
-
-.rw__hero{left:0!important;right:0!important;margin:0!important;transform:none!important}.rw__figure{margin-left:auto!important;margin-right:auto!important}
 </style>
 <link rel="preload" as="image" href="../../divine/p01.webp"><link rel="preload" as="image" href="../../divine/p04.webp"><link rel="preload" as="image" href="../../divine/p05.webp"><link rel="preload" as="image" href="../../divine/p06.webp"><link rel="preload" as="image" href="../../divine/p10.webp">
 </head><body><header class="site-header"><a href="./" class="brand" aria-label="Divine home" style="font-weight:600;letter-spacing:.28em;font-size:13px;text-decoration:none;color:inherit">DIVINE</a><nav aria-label="Main navigation"><a href="./" aria-current="page">Lookbook</a></nav><button id="open-bag" style="display:none" aria-hidden="true" tabindex="-1"></button></header><main><runway-section
@@ -2628,6 +2624,13 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
   function tag(){
     var a=-1;
     for(var i=0;i<heroes.length;i++){ if(heroes[i].classList.contains('is-on')){a=i;break;} }
+    if(a<0){
+      var best=null,bd=1e9;
+      heroes.forEach(function(h){var f=h.querySelector('.rw__figure'); if(!f) return;
+        var r=f.getBoundingClientRect(); var d=Math.abs((r.x+r.width/2)-innerWidth/2);
+        if(d<bd){bd=d;best=h;}});
+      if(best){ best.classList.add('is-on'); return; }
+    }
     if(a===last) return;
     last=a;
     heroes.forEach(function(h,i){
