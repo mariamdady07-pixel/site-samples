@@ -1,7 +1,7 @@
 /* Divine — service worker
    Caches the shell and the catalogue so the shop opens fast on a weak connection
    and still shows the pieces offline. Bump CACHE when the site changes. */
-var CACHE = "divine-v1";
+var CACHE = "divine-v2";
 var SHELL = ["./", "./index.html", "./config.js", "./products.json", "./branddata.json",
              "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
@@ -30,6 +30,18 @@ self.addEventListener("fetch", function(e){
         caches.open(CACHE).then(function(c){ c.put("./index.html", copy); });
         return r;
       }).catch(function(){ return caches.match("./index.html"); })
+    );
+    return;
+  }
+
+  // Catalogue data changes when the boutique edits it: always try the network first,
+  // and fall back to the cached copy only when the connection fails.
+  if(/\/(products|branddata)\.json$/.test(url.pathname)){
+    e.respondWith(
+      fetch(req).then(function(r){
+        if(r && r.ok){ var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(req, copy); }); }
+        return r;
+      }).catch(function(){ return caches.match(req); })
     );
     return;
   }
