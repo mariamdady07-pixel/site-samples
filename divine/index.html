@@ -103,6 +103,18 @@
   .notice{background:#151312;border-bottom:1px solid var(--line);color:var(--cream-dim);
     font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:9px 14px;line-height:1.5}
   .notice b{color:var(--cream);font-weight:500;letter-spacing:.16em}
+  /* moving sample strip: the honest label, kept, and always in motion unless the OS asks for less */
+  .noticemarq{background:#151312;border-bottom:1px solid var(--line);color:var(--cream-dim);overflow:hidden;
+    font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;padding:7px 0;line-height:1.2}
+  html[dir="rtl"] .noticemarq{letter-spacing:normal;text-transform:none;font-size:11px}
+  .nm-track{display:flex;gap:56px;white-space:nowrap;width:max-content;animation:nmScroll 26s linear infinite}
+  .nm-track span{flex:0 0 auto}
+  html[dir="rtl"] .nm-track{animation-name:nmScrollRtl}
+  @keyframes nmScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes nmScrollRtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  @media(prefers-reduced-motion:reduce){
+    .nm-track{animation:none;width:auto;justify-content:center;flex-wrap:wrap;gap:8px 24px;white-space:normal}
+  }
 
   header{position:sticky;top:0;z-index:60;background:rgba(10,10,10,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:1280px;margin:0 auto;gap:14px}
@@ -365,7 +377,12 @@
   html[dir="rtl"] .fcount,html[dir="rtl"] .chip,html[dir="rtl"] .brandline{text-transform:none}
   html[dir="rtl"] .backlink{direction:ltr;text-align:right}
   @media(max-width:600px){
-    .brand{font-size:14px;letter-spacing:.18em;padding-left:.18em}
+    #shop{padding-top:26px}
+    /* two rows: brand + controls, then the section links centred underneath */
+    .nav{flex-wrap:wrap;row-gap:7px}
+    .brand{order:1;font-size:14px;letter-spacing:.18em;padding-left:.18em}
+    .nav-right{order:2;margin-inline-start:auto}
+    .mainnav{order:3;flex:1 0 100%;justify-content:center;gap:16px;font-size:10px;letter-spacing:.08em;padding:1px 0 2px}
     .mainnav{gap:7px;font-size:8.6px;letter-spacing:.06em;font-weight:500}
     .nav-right{gap:2px}
     .ico{width:25px;height:25px}
@@ -529,6 +546,14 @@
 
 
 <header>
+  <div class="noticemarq" role="note">
+    <div class="nm-track">
+      <span>Sample design concept — not the official Divine site</span>
+      <span aria-hidden="true">Sample design concept — not the official Divine site</span>
+      <span aria-hidden="true">Sample design concept — not the official Divine site</span>
+      <span aria-hidden="true">Sample design concept — not the official Divine site</span>
+    </div>
+  </div>
   <div class="nav">
     <a class="brand" href="#top">DIVINE</a>
     <nav class="mainnav">
@@ -795,7 +820,7 @@ window.DIVINE_AR = {
   "Bottoms": "بناطيل", "Other": "تانية",
   "New season": "موسم جديد", "View": "شوفي", "Sample price": "سعر تجريبي",
   "Sizes": "المقاسات", "on request": "عند الطلب", "Add to bag": "ضيفي للشنطة",
-  "Last pieces": "آخر قطع", "Price on request": "السعر عند الطلب",
+  "Last pieces": "آخر قطع", "Price on request": "السعر عند الطلب", "piece": "قطعة", "pieces": "قطع",
   "Delivery across Egypt": "توصيل لكل مصر", "To every governorate": "لكل المحافظات",
   "Exchange & return": "استبدال واسترجاع", "Message us and we arrange it": "كلّمينا وإحنا نرتّبها",
   "Confirmed before payment": "تأكيد قبل الدفع", "You approve the total first": "إنتي اللي بتوافقي على الإجمالي الأول",
@@ -1318,7 +1343,7 @@ window.DIVINE_AR_RULES = [
   function add(id, colour, size){
     var k = keyOf(id, colour, size);
     if(cart[k]) cart[k].qty++; else cart[k] = {id:id, colour:colour||"", size:size||"", qty:1};
-    save(); renderCart(); toast("Added to bag");
+    save(); renderCart(); toast(T("Added to bag"));
     divineTrack("AddToCart", {content_ids:[id], content_type:"product", value:(find(id)&&find(id).price)||0, currency:cur}, id);
   }
   function renderCart(){
@@ -1585,9 +1610,9 @@ window.DIVINE_AR_RULES = [
       var it=cart[k], p=find(it.id); if(!p) return "";
       n+=it.qty;
       var meta=[T(p.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
-      return '<div class="srow"><span>'+esc(p.name)+' <i>×'+it.qty+' · '+esc(meta.join(", "))+'</i></span><b>'+(p.price!=null?money(p.price*it.qty):"—")+'</b></div>';
+      return '<div class="srow"><span>'+esc(p.name)+' <i>×'+it.qty+' · '+esc(meta.join(", "))+'</i></span><b>'+((p.price!=null&&p.price>0)?money(p.price*it.qty):T("Price on request"))+'</b></div>';
     }).join("");
-    return '<div class="summary">'+rows+'<div class="srow stotal"><span>'+n+' piece'+(n===1?'':'s')+'</span><b>'+totalText()+'</b></div></div>';
+    return '<div class="summary">'+rows+'<div class="srow stotal"><span>'+n+' '+T(n===1?"piece":"pieces")+'</span><b>'+totalText()+'</b></div></div>';
   }
   function openCheckout(){
     if(!count()) return;
