@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9f8">
+<title>Recovery House — احجزي</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:#f7f9f8}
+  body{font-family:"SF Arabic","Geeza Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color:#0d2622;
+       min-height:100dvh;padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 22px);
+       display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+  header{display:flex;justify-content:space-between;align-items:baseline}
+  .brand{font-size:12px;letter-spacing:.26em;font-weight:700}
+  .tag{font-size:11px;opacity:.5}
+  h1{font-size:clamp(26px,7.6vw,34px);line-height:1.15;letter-spacing:-.02em;margin:26px 0 8px;font-weight:700}
+  .sub{font-size:13.5px;line-height:1.65;opacity:.6;margin-bottom:26px;max-width:24rem}
+  .label{font-size:10.5px;letter-spacing:.22em;opacity:.45;margin:18px 0 10px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{position:relative;border:1px solid rgba(13,38,34,.16);background:transparent;border-radius:99px;
+        min-height:46px;padding:0 16px;font:inherit;font-size:13.5px;color:inherit;overflow:hidden;
+        display:inline-flex;align-items:center;gap:8px}
+  .chip .ink{position:absolute;inset:0;background:#0f5f5a;border-radius:99px;
+             transform:scale(0);transform-origin:50% 50%;transition:transform 260ms cubic-bezier(.4,0,.2,1)}
+  .chip.on .ink{transform:scale(1)}
+  .chip span,.chip .tick{position:relative;z-index:1;transition:color 220ms}
+  .chip.on span{color:#f2fbfa}
+  .tick{width:15px;height:15px;flex:none;opacity:0;transform:scale(.5);
+        transition:opacity 200ms,transform 380ms cubic-bezier(.34,1.56,.64,1)}
+  .chip.on .tick{opacity:1;transform:scale(1)}
+  .chip .tick path{stroke:#c8f5ee;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cta{margin-top:auto;padding-top:24px}
+  .cta button{width:100%;min-height:54px;border:0;border-radius:99px;background:#0f5f5a;color:#f2fbfa;
+              font:inherit;font-size:15px;font-weight:700;
+              transition:opacity 240ms,transform 240ms cubic-bezier(.34,1.4,.64,1)}
+  .cta button:disabled{opacity:.28;transform:none}
+  .cta button:not(:disabled):active{transform:scale(.98)}
+  .sum{font-size:12px;opacity:.55;text-align:center;margin-top:10px;min-height:16px}
+  #code{display:none;margin-top:14px;background:#0d2622;color:#cfe7e2;border-radius:16px;padding:13px 15px;
+        font-family:ui-monospace,Menlo,monospace;font-size:10.5px;line-height:1.6;direction:ltr;text-align:left;white-space:pre-wrap}
+  #code.on{display:block}
+  #codeb{position:static;border:0;background:rgba(13,38,34,.08);
+         color:#0d2622;border-radius:99px;height:28px;padding:0 11px;font:inherit;font-size:11px}
+</style>
+</head>
+<body>
+<header><div class="brand">RECOVERY HOUSE</div><button id="codeb" type="button">الكود</button><div class="tag">كفر عبده</div></header>
+
+<h1>احجزي موعدك<br>في ٣٠ ثانية</h1>
+<p class="sub">اختاري اليوم والوقت. الحجز بيتأكد على واتساب قبل الموعد بـ٢٤ ساعة.</p>
+
+<div class="label">اليوم</div>
+<div class="chips" id="days">
+  <button class="chip" type="button" data-v="الأحد ٤ يناير"><span>الأحد ٤ يناير</span><svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><i class="ink"></i></button>
+  <button class="chip" type="button" data-v="الاثنين ٥ يناير"><span>الاثنين ٥ يناير</span><svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><i class="ink"></i></button>
+  <button class="chip" type="button" data-v="الثلاثاء ٦ يناير"><span>الثلاثاء ٦ يناير</span><svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><i class="ink"></i></button>
+</div>
+
+<div class="label">الوقت</div>
+<div class="chips" id="times">
+  <button class="chip" type="button" data-v="١١:٠٠ ص"><span>١١:٠٠ ص</span><svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><i class="ink"></i></button>
+  <button class="chip" type="button" data-v="١:٣٠ م"><span>١:٣٠ م</span><svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><i class="ink"></i></button>
+  <button class="chip" type="button" data-v="٤:٠٠ م"><span>٤:٠٠ م</span><svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><i class="ink"></i></button>
+  <button class="chip" type="button" data-v="٦:٣٠ م"><span>٦:٣٠ م</span><svg class="tick" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><i class="ink"></i></button>
+</div>
+
+<div class="cta">
+  <button id="go" type="button" disabled>أكدي الحجز</button>
+  <div class="sum" id="sum">اختاري اليوم والوقت</div>
+  <div id="code"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* pattern: selectable chip group with a spring check (MotionSites layout-and-ui).
+     fill wipes out from the centre, the tick springs past its size and settles. */
+  var INK_MS=260, INK_EASE='cubic-bezier(.4,0,.2,1)';
+  var TICK_MS=380, TICK_EASE='cubic-bezier(.34,1.56,.64,1)';
+  var day=null, time=null;
+  function pick(group,btn){
+    var host=document.getElementById(group);
+    [].forEach.call(host.querySelectorAll('.chip'),function(b){ b.classList.toggle('on', b===btn); });
+    if(group==='days') day=btn.dataset.v; else time=btn.dataset.v;
+    var sum=document.getElementById('sum'), go=document.getElementById('go');
+    if(day&&time){ sum.textContent=day+' · '+time; go.disabled=false; }
+    else { sum.textContent=day?'اختاري الوقت':'اختاري اليوم والوقت'; go.disabled=true; }
+  }
+  ['days','times'].forEach(function(g){
+    document.getElementById(g).addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('.chip'):null;
+      if(b) pick(g,b);
+    });
+  });
+  document.getElementById('codeb').addEventListener('click',function(){
+    document.getElementById('code').classList.toggle('on');
+  });
+  document.getElementById('code').textContent=
+    '/* chip group with spring check */\n'+
+    '.chip .ink{transform:scale(0);transition:transform 260ms cubic-bezier(.4,0,.2,1)}\n'+
+    '.chip.on .ink{transform:scale(1)}          /* fill wipes from the centre */\n'+
+    '.chip .tick{opacity:0;transform:scale(.5);\n'+
+    '  transition:opacity 200ms, transform 380ms cubic-bezier(.34,1.56,.64,1)}\n'+
+    '.chip.on .tick{opacity:1;transform:scale(1)}  /* 1.56 = overshoot, then settle */\n'+
+    'label colour: 220ms · button enable: opacity 240ms';
+})();
+</script>
+</body>
+</html>
