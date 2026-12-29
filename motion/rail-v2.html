@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#efece6">
+<title>ديفاين — الشماعة</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:#efece6}
+  body{font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;color:#1b1a18;
+       -webkit-user-select:none;user-select:none;touch-action:pan-y}
+
+  /* ---------- the room ---------- */
+  #stage{position:fixed;inset:0;overflow:hidden;
+         background:
+           radial-gradient(120% 80% at 50% 0%, #f7f4ef 0%, #efece6 42%, #e6e1d9 100%);
+         perspective:0px;perspective-origin:0 0;
+         will-change:transform}
+  #stage::after{ /* wall floor line, like the reference room */
+    content:"";position:absolute;left:0;right:0;bottom:0;height:34%;
+    background:linear-gradient(#0000,#0000000d 40%,#00000018);pointer-events:none;z-index:1}
+
+  #world{position:absolute;left:0;top:0;transform-style:preserve-3d;transform-origin:0 0}
+
+  .piece{position:absolute;left:0;top:0;transform-origin:50% 0;transform-style:preserve-3d;
+         will-change:transform;backface-visibility:hidden}
+  .piece img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;
+             -webkit-user-drag:none;pointer-events:none;
+             filter:drop-shadow(0 14px 18px rgba(60,48,38,.16))}
+
+  .bar{position:absolute;left:0;top:0;transform-origin:0 50%;border-radius:99px}
+  #rail{height:5px;background:linear-gradient(180deg,#cfc8bd,#9a938a 45%,#b8b1a6);box-shadow:0 1px 0 #fff8}
+  #arm {height:5px;background:linear-gradient(180deg,#cfc8bd,#9a938a 45%,#b8b1a6);box-shadow:0 1px 0 #fff8}
+  #post{width:5px;background:linear-gradient(90deg,#cfc8bd,#9a938a 45%,#b8b1a6)}
+
+  /* ---------- chrome ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:6;padding:calc(env(safe-area-inset-top) + 14px) 18px 0;
+         display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+  .brand{font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:600;opacity:.72}
+  .hint{font-size:11.5px;line-height:1.5;opacity:.55;text-align:left;direction:rtl;max-width:46%}
+
+  #card{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:6;
+        background:#1b1a18;color:#f6f2ec;border-radius:20px;padding:15px 16px 15px;
+        display:flex;align-items:center;gap:12px;
+        box-shadow:0 18px 40px -14px rgba(30,22,16,.55);
+        transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  #card.swap{opacity:0;transform:translateY(14px)}
+  #card .t{flex:1;min-width:0}
+  #card .k{font-size:10.5px;letter-spacing:.16em;opacity:.5;margin-bottom:5px}
+  #card .n{font-size:15.5px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #card button{flex:none;border:0;background:#f6f2ec;color:#1b1a18;border-radius:99px;
+        padding:11px 16px;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+  #card button:active{transform:scale(.96)}
+  #dots{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:6;
+        display:flex;gap:5px;justify-content:center;pointer-events:none}
+  #dots i{width:4px;height:4px;border-radius:99px;background:#1b1a18;opacity:.18;transition:opacity .3s,width .3s}
+  #dots i.on{opacity:.7;width:14px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="world"></div></div>
+
+<header>
+  <div class="brand">Divine</div>
+  <div class="hint">اسحبي الشماعة يمين وشمال<br>والقطعة تطلع لوحدها</div>
+</header>
+
+<div id="dots"></div>
+
+<div id="card">
+  <div class="t"><div class="k">القطعة</div><div class="n" id="pname">—</div></div>
+  <button type="button">أضيفي للسلة</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= catalogue ================= */
+  // real Divine pieces; cut-outs keep the garment exactly as photographed
+  var PIECES = [
+    {id:"p04", name:"طقم تويد",                    img:"assets/r-p04.webp"},
+    {id:"p01", name:"معطف لف",                     img:"assets/r-p01.webp"},
+    {id:"p13", name:"توب بأزرار صينية",            img:"assets/r-p13.webp"},
+    {id:"p02", name:"معطف فرو وجلد",               img:"assets/r-p02.webp"},
+    {id:"p19", name:"توب بأكمام منفوخة",           img:"assets/r-p19.webp"},
+    {id:"p03", name:"كورسيه بشراشيب",              img:"assets/r-p03.webp"},
+    {id:"p06", name:"طقم جلد بأزرار دهبي",         img:"assets/r-p06.webp"},
+    {id:"p14", name:"جاكيت جلد أنيمال برنت",       img:"assets/r-p14.webp"},
+    {id:"p10", name:"طقم سيكوين بفرو",             img:"assets/r-p10.webp"},
+    {id:"p07", name:"جاكيت كولّار قصير",           img:"assets/r-p07.webp"},
+    {id:"p05", name:"فستان تويد",                  img:"assets/r-p05.webp"},
+    {id:"p08", name:"لوك قميص وجاكيت وحزام",       img:"assets/r-p08.webp"}
+  ];
+
+  /* ================= room geometry =================
+     One CSS camera (perspective P at origin ox,oy) and one number per piece:
+     u = index - railPos. Same maths the reference build uses.            */
+  var RAIL_ANGLE = 30;          // rail leaves the wall at 30°
+  var QUEUE_TURN = -70;         // a queued piece shows its front edge
+  var SWING_MAX  = 4.2;         // drawn swing, degrees (tanh soft limit)
+  var SWING_OMEGA = 9.2, SWING_ZETA = 0.42, SWING_GAIN = 0.085, SWING_DELAY = 0.028;
+  var RAIL_OMEGA = 7.6;
+  var BREEZE_A = 118, BREEZE_W = 1.35;   // the room's air, so the clothes stay alive at rest
+
+  var G = {};
+  function geom(){
+    var W = innerWidth, H = innerHeight;
+    G.W=W; G.H=H;
+    G.P  = 1.7*H;
+    G.ox = 0.455*W;  G.oy = 0.335*H;
+    G.frontHeight = 0.425*H;
+    G.railY = 0.105*H;
+    G.gap = 0.062*H;
+    G.firstGap = 0.17*H;
+    G.arm = 0.46*H;
+    G.front = {x:0.435*W, y:G.railY, z:0};
+    G.armRoot = {x:G.front.x, y:G.railY, z:-G.arm};
+    G.visible = 9;
+    G.endT = G.firstGap + G.gap*(G.visible+0.9);
+  }
+  var RAD = Math.PI/180;
+  function railPoint(t){ var a=RAIL_ANGLE*RAD;
+    return {x:G.armRoot.x + t*Math.cos(a), y:G.railY, z:G.armRoot.z - t*Math.sin(a)}; }
+  function project(p){ var s = G.P/(G.P-p.z);
+    return {x:G.ox + (p.x-G.ox)*s, y:G.oy + (p.y-G.oy)*s, s:s}; }
+  function lerp3(a,b,t){ return {x:a.x+(b.x-a.x)*t, y:a.y+(b.y-a.y)*t, z:a.z+(b.z-a.z)*t}; }
+  function smooth(t){ return t*t*(3-2*t); }
+
+  /* pose(u) — the whole rail in one function */
+  function pose(u){
+    if(u >= 0.5){
+      var t = u>=1 ? G.firstGap + G.gap*(u-1) : G.firstGap*((u-0.5)/0.5);
+      return {at:railPoint(t), turn:QUEUE_TURN, vis:u <= G.visible+0.25, far:Math.max(0,u-1)};
+    }
+    if(u >= 0){
+      var a = u/0.5;
+      return {at:lerp3(G.front,G.armRoot,a), turn:QUEUE_TURN*smooth(a), vis:true, far:0};
+    }
+    if(u >= -0.25){
+      var b = -u/0.25;
+      return {at:lerp3(G.front,G.armRoot,b), turn:QUEUE_TURN*smooth(b), vis:true, far:0};
+    }
+    var c = Math.min(1,(-u-0.25)/0.25);
+    return {at:railPoint(G.endT*0.12*c), turn:QUEUE_TURN, vis:u>=-0.5, far:0};
+  }
+
+  /* ================= build ================= */
+  var world = document.getElementById('world');
+  var els = [], swings = [], swingVel = [], dots = document.getElementById('dots');
+
+  var railEl = document.createElement('div'); railEl.className='bar'; railEl.id='rail'; world.appendChild(railEl);
+  var armEl  = document.createElement('div'); armEl.className='bar';  armEl.id='arm';  world.appendChild(armEl);
+  var postEl = document.createElement('div'); postEl.className='bar'; postEl.id='post'; world.appendChild(postEl);
+
+  PIECES.forEach(function(p,i){
+    var d = document.createElement('div');
+    d.className='piece'; d.dataset.i = i;
+    var im = document.createElement('img');
+    im.src = p.img; im.alt = p.name; im.decoding='async';
+    d.appendChild(im);
+    world.appendChild(d);
+    els.push(d); swings.push(0); swingVel.push(0);
+    var dot = document.createElement('i'); dots.appendChild(dot);
+  });
+
+  function layout(){
+    geom();
+    var stage = document.getElementById('stage');
+    stage.style.perspective = G.P+'px';
+    stage.style.perspectiveOrigin = G.ox+'px '+G.oy+'px';
+
+    var fh = G.frontHeight, fw = fh*0.75;   // cut-outs are 3:4
+    els.forEach(function(el){
+      el.style.width = fw+'px'; el.style.height = fh+'px';
+      el.style.marginLeft = (-fw/2)+'px';
+    });
+
+    // steel: the rail, its face-out arm and the wall post
+    railEl.style.width = G.endT+'px';
+    railEl.style.transform = 'translate3d('+G.armRoot.x+'px,'+(G.railY-2.5)+'px,'+G.armRoot.z+'px) rotateY('+RAIL_ANGLE+'deg)';
+    armEl.style.width = G.arm+'px';
+    armEl.style.transform = 'translate3d('+G.armRoot.x+'px,'+(G.railY-2.5)+'px,'+G.armRoot.z+'px) rotateY(-90deg)';
+    var end = railPoint(G.endT);
+    postEl.style.height = (0.10*G.H)+'px';
+    postEl.style.transform = 'translate3d('+(end.x-2.5)+'px,'+G.railY+'px,'+end.z+'px)';
+    paint();
+  }
+
+  /* ================= motion ================= */
+  var railPos = 0, railTarget = 0, railVel = 0;
+  var clock = 0, accHist = [], running = false, dragging = false;
+  var N = PIECES.length;
+
+  function uOf(i){ return i - railPos; }
+  function accAt(t){
+    if(!accHist.length) return 0;
+    for(var k=accHist.length-1;k>=0;k--){ if(accHist[k].t <= t) return accHist[k].a; }
+    return 0;
+  }
+
+  function paint(){
+    for(var i=0;i<N;i++){
+      var u = uOf(i), p = pose(u);
+      var el = els[i];
+      if(!p.vis){ if(el.style.visibility!=='hidden') el.style.visibility='hidden'; continue; }
+      if(el.style.visibility==='hidden') el.style.visibility='';
+      var sw = SWING_MAX*Math.tanh(swings[i]/SWING_MAX);
+      el.style.transform = 'translate3d('+p.at.x.toFixed(2)+'px,'+p.at.y.toFixed(2)+'px,'+p.at.z.toFixed(2)+'px)'+
+                           ' rotateY('+p.turn.toFixed(2)+'deg) rotateZ('+sw.toFixed(3)+'deg)';
+      // aerial perspective: far pieces take the wall's tone, never a ghost
+      var d = Math.max(0, u-0.15);
+      el.style.opacity = String(Math.max(0.18, 1 - d*0.115));
+      el.style.filter = 'saturate('+(1-Math.min(.5,d*.07)).toFixed(2)+')';
+    }
+  }
+
+  function advance(dt){
+    dt = Math.min(dt, 0.05);
+    var steps = Math.max(1, Math.ceil(dt/(1/240))), h = dt/steps;
+    for(var s=0;s<steps;s++){
+      clock += h;
+      var prev = railVel;
+      var acc = RAIL_OMEGA*RAIL_OMEGA*(railTarget-railPos) - 2*RAIL_OMEGA*railVel;
+      railVel += acc*h; railPos += railVel*h;
+      var a = (railVel-prev)/h;
+      accHist.push({t:clock, a:a});
+      if(accHist.length>2400) accHist.splice(0,600);
+
+      for(var i=0;i<N;i++){
+        var u = uOf(i);
+        var drive = accAt(clock - Math.max(0,u)*SWING_DELAY);
+        // pendulum + the room's air, so the rail never looks frozen
+        var breeze = BREEZE_A*Math.sin(clock*BREEZE_W + i*0.62) + BREEZE_A*0.35*Math.sin(clock*2.3 + i*1.7);
+        var sa = -SWING_OMEGA*SWING_OMEGA*(swings[i] + SWING_GAIN*drive)
+                 - 2*SWING_ZETA*SWING_OMEGA*swingVel[i] + breeze;
+        swingVel[i] += sa*h;
+        swings[i]  += swingVel[i]*h;
+      }
+    }
+  }
+
+  var last = 0, settle = 0;
+  function loop(now){
+    if(!last) last = now;
+    var dt = (now-last)/1000; last = now;
+    advance(dt); paint();
+    var moving = Math.abs(railVel)>0.0015 || Math.abs(railTarget-railPos)>0.0015;
+    if(moving){ settle = 0; requestAnimationFrame(loop); }
+    else { railVel=0; railPos=railTarget; running=false; last=0; requestAnimationFrame(loop); } // breeze keeps it breathing
+  }
+  function wake(){ if(!running){ running=true; last=0; requestAnimationFrame(loop); } }
+
+  /* ================= interaction ================= */
+  var idx = 0, cardEl = document.getElementById('card'), nameEl = document.getElementById('pname');
+  function setFront(i, instant){
+    idx = ((i % N) + N) % N;
+    railTarget = idx;
+    if(instant){ railPos = idx; railVel = 0; }
+    var p = PIECES[idx];
+    if(nameEl.textContent !== p.name){
+      cardEl.classList.add('swap');
+      setTimeout(function(){ nameEl.textContent = p.name; cardEl.classList.remove('swap'); }, 160);
+    }
+    var ds = dots.children;
+    for(var k=0;k<ds.length;k++) ds[k].className = (k===idx?'on':'');
+    wake();
+  }
+
+  var sx=0, sy=0, st=0, srail=0, moved=0;
+  var stage = document.getElementById('stage');
+  stage.addEventListener('pointerdown', function(e){
+    dragging=true; sx=e.clientX; sy=e.clientY; st=Date.now(); srail=railTarget; moved=0;
+    try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  stage.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    moved = Math.max(moved, Math.abs(dx)+Math.abs(dy));
+    if(Math.abs(dx) > 6) railTarget = srail + dx/(0.135*G.W);
+    if(railTarget < -0.6) railTarget = -0.6;
+    if(railTarget > N-1+0.6) railTarget = N-1+0.6;
+    wake();
+  });
+  function up(e){
+    if(!dragging) return; dragging=false;
+    if(moved < 9 && Date.now()-st < 400){
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      var pc = el && el.closest ? el.closest('.piece') : null;
+      if(pc){ setFront(parseInt(pc.dataset.i,10)); }
+      else { setFront(Math.round(railTarget) + 1); }
+    } else {
+      var snapped = Math.round(railTarget);
+      snapped = Math.max(0, Math.min(N-1, snapped));
+      setFront(snapped);
+    }
+  }
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', function(e){
+    railTarget += (e.deltaY||e.deltaX)/220; 
+    railTarget = Math.max(-0.6, Math.min(N-1+0.6, railTarget));
+    clearTimeout(wheelT); wheelT = setTimeout(function(){ setFront(Math.max(0,Math.min(N-1,Math.round(railTarget)))); },140);
+    wake(); e.preventDefault();
+  }, {passive:false});
+  var wheelT;
+  document.getElementById('card').querySelector('button').addEventListener('click', function(){ setFront(idx+1); });
+
+  var rt;
+  addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ layout(); wake(); }, 120); });
+
+  /* boot */
+  layout(); setFront(0, true);
+  // open on a small step so the first frame already shows the rail alive
+  setTimeout(function(){ railPos = -0.35; railVel = 0.6; wake(); }, 60);
+})();
+</script>
+</body>
+</html>
