@@ -1,0 +1,27 @@
+{
+  "_readme": "Everything the boutique fills in later lives here. Nothing in this file is invented by the site.",
+  "sizeGuide": {
+    "tops": {},
+    "bottoms": {},
+    "outerwear": {}
+  },
+  "model": {},
+  "shipping": {
+    "rates": {}
+  },
+  "stock": {},
+  "discounts": {},
+  "reviews": {},
+  "orders": {
+    "_note": "Where a placed order goes. Fill whatsapp and sheetEndpoint and every order is recorded and can be sent in one tap. Leave sheetEndpoint empty and the order still completes: the confirmation offers WhatsApp instead.",
+    "whatsapp": "201000000000",
+    "_whatsapp_note": "PLACEHOLDER — replace with the boutique's WhatsApp number, country code first, digits only, no + or spaces (an Egyptian mobile looks like 201012345678).",
+    "sheetEndpoint": "",
+    "_sheet_note": "PLACEHOLDER — paste the Google Apps Script web-app URL here (Deploy > New deployment > Web app > Anyone). The script appends each order as a row. Empty means orders are not recorded in a sheet."
+  },
+  "policy": {
+    "shipping": "",
+    "returns": "",
+    "_note": "Optional extra wording for the Shipping and Returns drawers. Empty keeps the built-in sample wording."
+  }
+}

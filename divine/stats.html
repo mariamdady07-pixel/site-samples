@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divine — stats (this device only)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{--ink:#0a0a0a;--cream:#efe9df;--cream-dim:#b9b2a7;--gold:#c9a86a;--line:rgba(239,233,223,.16);--panel:#121212}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--cream);font:14px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}
+  h1,h2{font-family:"Didot","Bodoni MT","Times New Roman",Georgia,serif;font-weight:400;margin:0}
+  a{color:var(--gold)}
+  .wrap{max-width:900px;margin:0 auto;padding:26px 18px 80px}
+  .top{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+  .top h1{font-size:30px}
+  .tag{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,106,.5);border-radius:999px;padding:5px 10px}
+  .muted{color:var(--cream-dim);font-size:12.5px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px}
+  @media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  .tile{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px}
+  .tile span{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+  .tile b{display:block;font-family:"Didot","Times New Roman",Georgia,serif;font-size:30px;font-weight:400;margin-top:6px}
+  .panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px;margin-top:16px}
+  .panel h2{font-size:18px;margin-bottom:4px}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+  th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+  th{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);font-weight:500}
+  .bar{height:4px;background:rgba(201,168,106,.5);border-radius:2px;margin-top:4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:11px 18px;font:inherit;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer;text-decoration:none}
+  .btn.solid{background:var(--cream);color:#111;border-color:var(--cream)}
+  .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .empty{border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--cream-dim);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Divine — stats</h1>
+      <div class="muted">Counted on this device only. No third-party tracker, no cookies sent anywhere.</div>
+    </div>
+    <span class="tag">Owner view</span>
+  </div>
+
+  <div id="body"></div>
+
+  <div class="panel">
+    <h2>How this works</h2>
+    <p class="muted">The shop counts page views, item views, add-to-bag and orders in this browser's own storage, and this page reads those counters. Nothing is uploaded, so the numbers are what happened on this device — not a network-wide total. For network-wide numbers, switch on the Meta and TikTok pixels in <code>config.js</code>; the same four events are already wired to them.</p>
+    <div class="flex" style="margin-top:12px">
+      <a class="btn" href="index.html">Back to the shop</a>
+      <a class="btn" href="owner.html">Owner page</a>
+      <button class="btn" id="reset">Reset counters</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+function read(k, def){ try{ return JSON.parse(localStorage.getItem(k)) || def; }catch(e){ return def; } }
+
+function render(){
+  var s = read("divine_stats_v1", {counts:{}, items:{}});
+  var c = s.counts || {};
+  var orders = read("divine_orders", []);
+  var itemViews = 0; for(var k in (s.items||{})) itemViews += s.items[k];
+  var orderCount = (c.order || 0) + 0;
+  var conv = c.page_view ? Math.round((orderCount / c.page_view) * 1000) / 10 : 0;
+
+  var tiles = [
+    ["Page views", c.page_view || 0],
+    ["Item views", itemViews],
+    ["Add to bag", c.add_to_bag || 0],
+    ["Orders", Math.max(orderCount, orders.length)]
+  ];
+
+  var top = Object.keys(s.items || {}).map(function(id){ return {id:id, n:s.items[id]}; })
+    .sort(function(a,b){ return b.n - a.n; }).slice(0, 8);
+  var max = top.length ? top[0].n : 1;
+
+  var last = orders.slice(-5).reverse();
+
+  $("body").innerHTML =
+    '<div class="tiles">' + tiles.map(function(t){
+      return '<div class="tile"><span>'+t[0]+'</span><b>'+t[1]+'</b></div>';
+    }).join("") + '</div>'+
+    '<p class="muted">Orders per page view: '+conv+'% · counters started '+(s.since ? new Date(s.since).toLocaleString() : "—")+
+      ' · last activity '+(s.last ? new Date(s.last).toLocaleString() : "—")+'</p>'+
+    '<div class="panel"><h2>Most-viewed pieces</h2>'+
+      (top.length ? '<table><tr><th>Piece</th><th>Views</th></tr>'+top.map(function(t){
+        return '<tr><td>'+t.id+'<div class="bar" style="width:'+Math.round(t.n/max*100)+'%"></div></td><td>'+t.n+'</td></tr>';
+      }).join("")+'</table>' : '<div class="empty" style="margin-top:10px">No item views counted yet. Open a piece in the shop on this device and it shows up here.</div>')+
+    '</div>'+
+    '<div class="panel"><h2>Last orders on this device</h2>'+
+      (last.length ? '<table><tr><th>Reference</th><th>Total</th><th>Governorate</th><th>When</th></tr>'+last.map(function(o){
+        return '<tr><td>'+o.number+'</td><td>'+o.total+' EGP</td><td>'+((o.customer&&o.customer.city)||"—")+'</td><td>'+new Date(o.at).toLocaleString()+'</td></tr>';
+      }).join("")+'</table>' : '<div class="empty" style="margin-top:10px">No orders placed on this device yet. The order itself still reaches the boutique on WhatsApp — this list is only this browser\'s copy.</div>')+
+    '</div>';
+}
+$("reset").onclick = function(){
+  try{ localStorage.removeItem("divine_stats_v1"); }catch(e){}
+  render();
+};
+render();
+</script>
+</body>
+</html>

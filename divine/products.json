@@ -9,7 +9,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p01.jpg"
+        "p01.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhTVkJOIfzy/",
@@ -23,7 +23,7 @@
         "XL"
       ],
       "styling": {
-        "image": "c-p13-4.jpg",
+        "image": "c-p13-4.webp",
         "pieces": [
           "p01",
           "p13"
@@ -37,7 +37,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p02.jpg"
+        "p02.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhQ3JckoSIU/",
@@ -58,7 +58,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p03.jpg"
+        "p03.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhBSGm6Idsm/",
@@ -79,7 +79,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p04.jpg"
+        "p04.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhLf04Onlh8/",
@@ -87,21 +87,21 @@
         {
           "name": "Navy",
           "images": [
-            "c-p04-1.jpg",
-            "c-p04-2.jpg"
+            "c-p04-1.webp",
+            "c-p04-2.webp"
           ]
         },
         {
           "name": "Burgundy",
           "images": [
-            "c-p04-3.jpg",
-            "c-p04-4.jpg"
+            "c-p04-3.webp",
+            "c-p04-4.webp"
           ]
         },
         {
           "name": "All colours",
           "images": [
-            "c-p04-6.jpg"
+            "c-p04-6.webp"
           ]
         }
       ],
@@ -121,7 +121,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p05.jpg"
+        "p05.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhJI0C_novi/",
@@ -142,7 +142,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p06.jpg"
+        "p06.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DgemMcIDSC2/",
@@ -163,7 +163,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p07.jpg"
+        "p07.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhQHCISod38/",
@@ -184,7 +184,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p08.jpg"
+        "p08.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhDPEo3IfIq/",
@@ -200,7 +200,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p09.jpg"
+        "p09.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhBnjbMoXne/",
@@ -221,7 +221,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p10.jpg"
+        "p10.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhIoVpinmSl/",
@@ -242,7 +242,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p11.jpg"
+        "p11.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DhOJdhPocH2/",
@@ -263,7 +263,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p12.jpg"
+        "p12.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DgPwM2AOScK/",
@@ -284,7 +284,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p13.jpg"
+        "p13.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/Df19bgqDjoP/",
@@ -292,22 +292,22 @@
         {
           "name": "Burgundy",
           "images": [
-            "c-p13-1.jpg",
-            "c-p13-2.jpg",
-            "c-p13-4.jpg",
-            "c-p13-6.jpg"
+            "c-p13-1.webp",
+            "c-p13-2.webp",
+            "c-p13-4.webp",
+            "c-p13-6.webp"
           ]
         },
         {
           "name": "Black",
           "images": [
-            "c-p13-3.jpg"
+            "c-p13-3.webp"
           ]
         },
         {
           "name": "All colours",
           "images": [
-            "c-p13-5.jpg"
+            "c-p13-5.webp"
           ]
         }
       ],
@@ -320,7 +320,7 @@
         "XL"
       ],
       "styling": {
-        "image": "c-p13-4.jpg",
+        "image": "c-p13-4.webp",
         "pieces": [
           "p13",
           "p01"
@@ -334,7 +334,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p14.jpg"
+        "p14.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DfrwI6MDp3d/",
@@ -342,27 +342,27 @@
         {
           "name": "Red",
           "images": [
-            "c-p14-1.jpg",
-            "c-p14-2.jpg",
-            "c-p14-6.jpg"
+            "c-p14-1.webp",
+            "c-p14-2.webp",
+            "c-p14-6.webp"
           ]
         },
         {
           "name": "Brown",
           "images": [
-            "c-p14-3.jpg"
+            "c-p14-3.webp"
           ]
         },
         {
           "name": "Black",
           "images": [
-            "c-p14-4.jpg"
+            "c-p14-4.webp"
           ]
         },
         {
           "name": "Beige",
           "images": [
-            "c-p14-5.jpg"
+            "c-p14-5.webp"
           ]
         }
       ],
@@ -382,7 +382,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p15.jpg"
+        "p15.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DfkJkIEDnoL/",
@@ -403,7 +403,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p16.jpg"
+        "p16.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/Dey2AVfjlls/",
@@ -424,7 +424,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p17.jpg"
+        "p17.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DexdXl_DGjb/",
@@ -445,7 +445,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p18.jpg"
+        "p18.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/Dew4-NxOlBz/",
@@ -466,7 +466,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p19.jpg"
+        "p19.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/Ddgqi4AjEuA/",
@@ -487,7 +487,7 @@
       "price": 0,
       "currency": "EGP",
       "images": [
-        "p20.jpg"
+        "p20.webp"
       ],
       "available": true,
       "source": "https://www.instagram.com/divineboutique.eg/p/DdOhB9EDiIz/",
@@ -495,14 +495,14 @@
         {
           "name": "Orange",
           "images": [
-            "c-p20-1.jpg",
-            "c-p20-2.jpg"
+            "c-p20-1.webp",
+            "c-p20-2.webp"
           ]
         },
         {
           "name": "Blue",
           "images": [
-            "c-p20-3.jpg"
+            "c-p20-3.webp"
           ]
         }
       ],
