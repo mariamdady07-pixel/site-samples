@@ -1689,7 +1689,7 @@ window.DIVINE_AR_RULES = [
       if(mm.id==="card"){ var r=startCardPayment({number:num}); if(!r.ok){ toast("Card payment is not connected yet"); return; } }
       var items=Object.keys(cart).map(function(k){
         var it=cart[k], p=find(it.id);
-        return {id:it.id, name:p?p.name:it.id, type:p?p.type:"", colour:it.colour, size:it.size, qty:it.qty, price:(p&&p.price!=null)?p.price:null, image:(p&&p.images&&p.images[0])||""};
+        return {id:it.id, name:p?pn(p):it.id, type:p?p.type:"", colour:it.colour, size:it.size, qty:it.qty, price:(p&&p.price!=null)?p.price:null, image:(p&&p.images&&p.images[0])||""};
       });
       var shipRate = (BD.shipping && BD.shipping.rates && BD.shipping.rates[f.city]!=null) ? BD.shipping.rates[f.city] : null;
       var order={number:num, at:new Date().toISOString(), items:items, customer:f, total:total(),
@@ -1757,7 +1757,7 @@ window.DIVINE_AR_RULES = [
     if(!order){ location.hash=""; return; }
     var items = order.items.map(function(it){
       var meta=[T(it.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
-      return '<div class="oitem"><img src="'+esc(it.image)+'" alt=""><div class="oi"><b>'+esc(it.name)+'</b><span>'+esc(meta.join(" · "))+'</span><span>'+T("Qty")+' '+it.qty+((it.price!=null && it.price>0) ? ' · '+money(it.price*it.qty) : '')+'</span></div></div>';
+      return '<div class="oitem"><img src="'+esc(it.image)+'" alt=""><div class="oi"><b>'+esc((find(it.id)?pn(find(it.id)):"") || it.name)+'</b><span>'+esc(meta.join(" · "))+'</span><span>'+T("Qty")+' '+it.qty+((it.price!=null && it.price>0) ? ' · '+money(it.price*it.qty) : '')+'</span></div></div>';
     }).join("");
     $("orderPage").innerHTML =
       '<a class="backlink" href="#">'+T("← Back to the shop")+'</a>'+
@@ -1772,7 +1772,7 @@ window.DIVINE_AR_RULES = [
         (order.discount? '<div class="srow"><span>'+T("Discount")+' '+esc(order.discountLabel||"")+'</span><b>−'+money(order.discount)+'</b></div>':'')+
         '<div class="ototal"><span>'+T("Total")+'</span><b'+(order.total==null?' class="long"':'')+'>'+(order.total==null ? T("To be confirmed by the boutique") : money(order.total))+'</b></div>'+
         '<div class="srow payrow"><span>'+T("Payment")+'</span><b>'+
-          (order.payment==="cod" ? T("Cash on delivery — agreed with the boutique on confirmation")
+          (order.payment==="cod" ? T("Cash on delivery — you pay the courier when your order arrives.")
                                  : esc(T(order.paymentLabel||order.payment)))+'</b></div>'+
         '<p class="hint">'+T("Delivering to")+': '+esc(order.customer.name)+' · '+esc(order.customer.phone)+' · '+esc(tv(order.customer.city))+'</p>'+
         '<div class="actions"><a class="btn ghost" href="shipping.html">'+T("Shipping")+'</a></div>'+
