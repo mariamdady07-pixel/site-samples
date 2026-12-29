@@ -978,7 +978,7 @@ window.DIVINE_AR = {
   "Sample price — prices come from the boutique. Nothing on this page is a price you pay.": "سعر تجريبي — الأسعار بتيجي من البوتيك. مفيش سعر على الصفحة دي بتدفعيه.",
   "Keep this reference — it is how the boutique finds your order.": "احتفظي بالرقم ده — البوتيك بيلاقي طلبك بيه.",
   "Prices come from the boutique. The price filter starts working once they are added.": "الأسعار بتيجي من البوتيك، وفلتر السعر هيشتغل أول ما تتضاف.", "Two sample pieces — nothing is charged.": "قطعتين تجريبيتين — مفيش أي مبلغ بيتحصّل",
-  "jacket": "جاكيت", "coat": "بالطو", "set": "طقم", "co-ord": "طقم", "corset": "كورسيه", "colour": "لون", "colours": "ألوان", "Save": "احفظي", "All colours": "كل الألوان",
+  "jacket": "جاكيت", "Your name": "اسمك", "coat": "بالطو", "set": "طقم", "co-ord": "طقم", "corset": "كورسيه", "colour": "لون", "colours": "ألوان", "Save": "احفظي", "All colours": "كل الألوان",
   "top": "توب", "blazer": "بليزر", "dress": "فستان", "jeans": "بنطلون", "knit": "تريكو", "look": "لوك"
 };
 window.DIVINE_AR_RULES = [
@@ -1503,7 +1503,7 @@ window.DIVINE_AR_RULES = [
         '</div>'+
         '<div>'+
           colourHtml + sizeHtml +
-          '<div class="item-price">'+(p.price!=null?money(p.price):"Price on request")+'</div>'+
+          '<div class="item-price">'+((p.price!=null&&p.price>0)?money(p.price):T("Price on request"))+'</div>'+
           (stockOf(p.id) ? '<span class="stocktag">'+esc(stockOf(p.id))+'</span>' : '')+
           '<p class="hint" style="margin-bottom:14px">Your order is confirmed by the boutique before anything is charged. No card details are taken here.</p>'+
           '<button class="btn solid block" id="itemAdd">Add to bag</button>'+
@@ -1626,7 +1626,7 @@ window.DIVINE_AR_RULES = [
       '<div class="steps-ind"><b>'+T("1 Details &amp; payment")+'</b><i>'+T("2 Confirmation")+'</i></div>'+
       summaryRows()+
       '<form id="orderForm">'+
-        '<div class="field"><label>'+T("Full name")+'</label><input name="name" required autocomplete="name" placeholder="'+T("Demo Customer")+'"></div>'+
+        '<div class="field"><label>'+T("Full name")+'</label><input name="name" required autocomplete="name" placeholder="'+T("Your name")+'"></div>'+
         '<div class="field"><label>'+T("Mobile (WhatsApp)")+'</label><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="'+T("01xxxxxxxxx")+'"></div>'+
         '<div class="field"><label>'+T("City / governorate")+'</label><select name="city" required style="width:100%;background:#161616;border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:12px;font-size:14px;font-family:inherit">'+
           '<option value="">'+T("Choose a governorate")+'</option>'+GOVS.map(function(g){ return '<option value="'+g+'">'+esc(tv(g))+'</option>'; }).join("")+'</select></div>'+
