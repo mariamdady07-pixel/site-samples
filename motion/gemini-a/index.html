@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DIVINE | The Rail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wine: #5c1f2e;
+            --gold: #c9a86a;
+            --cream: #f7f2ea;
+            --ease: cubic-bezier(0.23, 1, 0.32, 1);
+            --sway-speed: 3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--cream);
+            color: var(--wine);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Branding */
+        header {
+            position: absolute;
+            top: 40px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            font-size: 1.2rem;
+            margin: 0;
+            color: var(--wine);
+        }
+
+        .subtitle {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.6;
+            margin-top: 8px;
+        }
+
+        /* Perspective Container */
+        #viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            perspective: 1200px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* The Rail System */
+        #rail-container {
+            position: absolute;
+            height: 400px;
+            display: flex;
+            align-items: flex-start;
+            padding: 0 50vw;
+            will-change: transform;
+            cursor: grab;
+            transition: filter 0.6s var(--ease), opacity 0.6s var(--ease);
+        }
+
+        #rail-container.dimmed {
+            filter: blur(4px) brightness(0.8);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* The Wire */
+        .wire {
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Product Item */
+        .product-item {
+            position: relative;
+            width: 180px;
+            margin: 0 15px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: top center;
+            z-index: 2;
+        }
+
+        .hanger {
+            width: 40px;
+            height: 20px;
+            border: 1.5px solid #888;
+            border-bottom: none;
+            border-radius: 20px 20px 0 0;
+            margin-bottom: -2px;
+            position: relative;
+            transition: transform 0.8s var(--ease);
+        }
+
+        .hanger::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            border: 1.5px solid #888;
+            border-bottom: none;
+            border-right: none;
+            border-radius: 50% 0 0 0;
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .product-image-wrap {
+            width: 160px;
+            aspect-ratio: 3/4;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 2px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.6s var(--ease);
+            will-change: transform;
+            animation: sway var(--sway-speed) ease-in-out infinite alternate;
+        }
+
+        .product-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(-1.5deg); }
+            100% { transform: rotate(1.5deg); }
+        }
+
+        @keyframes swing-hanger {
+            0% { transform: rotate(0); }
+            20% { transform: rotate(15deg); }
+            40% { transform: rotate(-12deg); }
+            60% { transform: rotate(8deg); }
+            80% { transform: rotate(-4deg); }
+            100% { transform: rotate(0); }
+        }
+
+        .swinging {
+            animation: swing-hanger 1.2s var(--ease);
+        }
+
+        /* Lifted State */
+        .product-item.lifted .product-image-wrap {
+            position: fixed;
+            z-index: 100;
+            animation: none;
+            box-shadow: 0 20px 50px rgba(92, 31, 46, 0.15), 0 0 20px rgba(201, 168, 106, 0.2);
+        }
+
+        /* Product Panel */
+        #product-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--cream);
+            padding: 40px 30px;
+            transform: translateY(100%);
+            transition: transform 0.6s var(--ease);
+            z-index: 110;
+            border-top: 1px solid rgba(201, 168, 106, 0.3);
+            text-align: center;
+        }
+
+        #product-panel.active {
+            transform: translateY(0);
+        }
+
+        .panel-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .panel-price {
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .colorways {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .color-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 8px;
+            display: block;
+            opacity: 0.6;
+        }
+
+        .add-btn {
+            background: var(--wine);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            width: 100%;
+            max-width: 300px;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--wine);
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 450px) {
+            .product-image-wrap { width: 140px; }
+            .product-item { width: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>DIVINE</h1>
+    <div class="subtitle">Spring / Summer Collection</div>
+</header>
+
+<div id="viewport">
+    <div id="rail-container">
+        <!-- SVG for the sagging wire -->
+        <svg class="wire" preserveAspectRatio="none">
+            <path id="wire-path" d="" stroke="#888" stroke-width="1" fill="none" />
+        </svg>
+        
+        <!-- Products will be injected here -->
+    </div>
+</div>
+
+<div id="product-panel">
+    <button class="close-btn" onclick="closeProduct()">&times;</button>
+    <div class="panel-title" id="p-name">Product Name</div>
+    <div class="panel-price">Price on request</div>
+    <div style="font-size: 0.85rem; font-style: italic; margin-bottom: 25px; opacity: 0.8;">
+        A study in movement and silhouette.
+    </div>
+    <div class="colorways" id="p-colors"></div>
+    <button class="add-btn">Add to Bag</button>
+</div>
+
+<script>
+    const products = [
+        { name: "Statement Wrap Jacket", img: "https://images.clothes.com/images/737877e8-e568-450a-8692-0b2f34789885/image.png", colors: ["Ebony", "Plum", "Sand"] },
+        { name: "Tweed Set", img: "https://images.clothes.com/images/30349479-7f3b-4886-b4ca-598075306871/image.png", colors: ["Midnight", "Noir"] },
+        { name: "Bow-Tie Tweed Dress", img: "https://images.clothes.com/images/22378875-9e6b-4e14-9982-f0bc08e33f3e/image.png", colors: ["Champagne", "Ivory"] },
+        { name: "Gold-Button Leather Co-ord", img: "https://images.clothes.com/images/3a17e005-7798-4688-a734-d92e62eb8688/image.png", colors: ["Onyx", "Burnt Gold"] },
+        { name: "Cropped Collar Jacket", img: "https://images.clothes.com/images/e7e813f8-5807-4e00-a93c-2321287e076a/image.png", colors: ["Slate", "Charcoal", "Indigo"] },
+        { name: "Sequin Fur-Trim Set", img: "https://images.clothes.com/images/6df438a2-2598-4903-8208-a511ecf605f6/image.png", colors: ["Bordeaux", "Espresso"] },
+        { name: "Chinese Buttoned Top", img: "https://images.clothes.com/images/a55ef30e-e77a-426b-9512-074092408c02/image.png", colors: ["Wine", "Merlot"] },
+        { name: "Two-Tone Set", img: "https://images.clothes.com/images/03b9f485-6d04-43c3-b459-009804e8d384/image.png", colors: ["Sunset", "Ochre"] }
+    ];
+
+    const rail = document.getElementById('rail-container');
+    const panel = document.getElementById('product-panel');
+    let currentLiftedItem = null;
+    let startX = 0;
+    let currentX = 0;
+    let isDragging = false;
+    let dragOffset = 0;
+
+    // Initialize Rail
+    function init() {
+        products.forEach((p, i) => {
+            const item = document.createElement('div');
+            item.className = 'product-item';
+            item.innerHTML = `
+                <div class="hanger"></div>
+                <div class="product-image-wrap" onclick="liftProduct(this, ${i})">
+                    <img src="${p.img}" alt="${p.name}">
+                </div>
+            `;
+            rail.appendChild(item);
+        });
+        updateWire();
+    }
+
+    // Sagging Wire Logic
+    function updateWire() {
+        const path = document.getElementById('wire-path');
+        const w = rail.scrollWidth;
+        // Simple quadratic curve for the sag
+        path.setAttribute('d', `M 0 40 Q ${w/2} 120 ${w} 40`);
+    }
+
+    // Interaction: Dragging
+    window.addEventListener('mousedown', e => { isDragging = true; startX = e.pageX - dragOffset; rail.style.cursor = 'grabbing'; });
+    window.addEventListener('mousemove', e => {
+        if (!isDragging || currentLiftedItem) return;
+        dragOffset = e.pageX - startX;
+        rail.style.transform = `translateX(${dragOffset}px)`;
+    });
+    window.addEventListener('mouseup', () => { isDragging = false; rail.style.cursor = 'grab'; });
+
+    // Touch support
+    window.addEventListener('touchstart', e => { isDragging = true; startX = e.touches[0].pageX - dragOffset; });
+    window.addEventListener('touchmove', e => {
+        if (!isDragging || currentLiftedItem) return;
+        dragOffset = e.touches[0].pageX - startX;
+        rail.style.transform = `translateX(${dragOffset}px)`;
+    });
+    window.addEventListener('touchend', () => { isDragging = false; });
+
+    // Interaction: Lift
+    function liftProduct(el, index) {
+        if (currentLiftedItem) return;
+
+        const rect = el.getBoundingClientRect();
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2 - 100;
+
+        const translateX = centerX - (rect.left + rect.width / 2);
+        const translateY = centerY - (rect.top + rect.height / 2);
+
+        const itemWrap = el;
+        const parentItem = el.parentElement;
+        const hanger = parentItem.querySelector('.hanger');
+
+        currentLiftedItem = {
+            el: itemWrap,
+            parent: parentItem,
+            hanger: hanger,
+            originalTransform: getComputedStyle(itemWrap).transform
+        };
+
+        // UI Changes
+        rail.classList.add('dimmed');
+        hanger.classList.add('swinging');
+        
+        // Lift with Z-Depth
+        itemWrap.style.transition = 'transform 0.8s var(--ease), box-shadow 0.8s var(--ease)';
+        itemWrap.style.transform = `translate3d(${translateX}px, ${translateY}px, 400px)`;
+        
+        // Update Panel
+        document.getElementById('p-name').innerText = products[index].name;
+        const colorsHtml = products[index].colors.map(c => `
+            <div>
+                <div class="color-dot" style="background: ${getColorCode(c)}"></div>
+                <span class="color-label">${c}</span>
+            </div>
+        `).join('');
+        document.getElementById('p-colors').innerHTML = colorsHtml;
+        
+        setTimeout(() => panel.classList.add('active'), 100);
+    }
+
+    function closeProduct() {
+        if (!currentLiftedItem) return;
+
+        panel.classList.remove('active');
+        rail.classList.remove('dimmed');
+        
+        currentLiftedItem.el.style.transform = `translate3d(0, 0, 0)`;
+        
+        setTimeout(() => {
+            currentLiftedItem.hanger.classList.remove('swinging');
+            currentLiftedItem.el.style.transition = '';
+            currentLiftedItem = null;
+        }, 600);
+    }
+
+    function getColorCode(name) {
+        const map = {
+            'Ebony': '#1a1a1a', 'Plum': '#4a2c40', 'Sand': '#d2b48c',
+            'Midnight': '#191970', 'Noir': '#000', 'Champagne': '#f7e7ce',
+            'Ivory': '#fffff0', 'Onyx': '#353839', 'Burnt Gold': '#aa823a',
+            'Slate': '#708090', 'Charcoal': '#36454f', 'Indigo': '#4b0082',
+            'Bordeaux': '#4c1c24', 'Espresso': '#3d2b1f', 'Wine': '#5c1f2e',
+            'Merlot': '#722f37', 'Sunset': '#ff4e50', 'Ochre': '#cc7722'
+        };
+        return map[name] || '#ccc';
+    }
+
+    window.addEventListener('keydown', e => { if(e.key === 'Escape') closeProduct(); });
+
+    init();
+</script>
+</body>
+</html>
