@@ -1757,10 +1757,9 @@ window.DIVINE_AR_RULES = [
       "image": [ (p.images && p.images[0]) || (p.colours && p.colours[0] && p.colours[0].images[0]) || "" ],
       "brand": {"@type":"Brand","name":"Divine"},
       "category": p.type,
-      "sku": p.id,
-      "offers": {"@type":"Offer","priceCurrency":"EGP","price": (p.price==null?0:p.price),
-        "availability":"https://schema.org/InStock","url": SITE + "#item/" + p.id,
-        "seller":{"@type":"Organization","name":"Divine"}}
+      "sku": p.id
+      /* no offers block: this is a sample with a 0 EGP placeholder price, and a zero
+         price marked InStock would publish a claim the boutique never made. */
     });
     document.head.appendChild(ld);
   }
