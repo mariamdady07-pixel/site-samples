@@ -1,0 +1,505 @@
+{
+  "updated": "2026-12-29",
+  "brand": "Divine",
+  "products": [
+    {
+      "id": "p01",
+      "name": "Statement Wrap Jacket",
+      "type": "jacket",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p01.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhTVkJOIfzy/",
+      "colours": [],
+      "isNew": true,
+      "description": "Statement wrap jacket with a wide belt, styled with zebra-print wide-leg trousers.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p02",
+      "name": "Fur & Leather Coat",
+      "type": "coat",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p02.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhQ3JckoSIU/",
+      "colours": [],
+      "isNew": true,
+      "description": "Fur-collar coat with a leather finish, built for the cold evenings.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p03",
+      "name": "Fringe Corset",
+      "type": "corset",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p03.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhBSGm6Idsm/",
+      "colours": [],
+      "isNew": true,
+      "description": "Brown corset with a fringed hem — a statement piece on its own.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p04",
+      "name": "Tweed Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p04.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhLf04Onlh8/",
+      "colours": [
+        {
+          "name": "Navy",
+          "images": [
+            "c-p04-1.jpg",
+            "c-p04-2.jpg"
+          ]
+        },
+        {
+          "name": "Burgundy",
+          "images": [
+            "c-p04-3.jpg",
+            "c-p04-4.jpg"
+          ]
+        },
+        {
+          "name": "All colours",
+          "images": [
+            "c-p04-6.jpg"
+          ]
+        }
+      ],
+      "isNew": true,
+      "description": "Tweed set with gold buttons, cut close to the body.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p05",
+      "name": "Bow Blouse",
+      "type": "top",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p05.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhJI0C_novi/",
+      "colours": [],
+      "isNew": true,
+      "description": "White blouse with an oversized bow at the neck.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p06",
+      "name": "Leather Biker Jacket",
+      "type": "jacket",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p06.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DgemMcIDSC2/",
+      "colours": [],
+      "isNew": true,
+      "description": "Leather biker jacket with gold hardware, worn open or closed.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p07",
+      "name": "Oversized Blazer",
+      "type": "blazer",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p07.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhQHCISod38/",
+      "colours": [],
+      "isNew": false,
+      "description": "Oversized blazer in black, sharp shoulders and a long line.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p08",
+      "name": "Desert Look",
+      "type": "look",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p08.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhDPEo3IfIq/",
+      "colours": [],
+      "isNew": false,
+      "description": "Desert look shot on location — styled by the house.",
+      "sizes": []
+    },
+    {
+      "id": "p09",
+      "name": "Leather Co-ord",
+      "type": "co-ord",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p09.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhBnjbMoXne/",
+      "colours": [],
+      "isNew": false,
+      "description": "Leather co-ord with gold buttons: jacket and matching skirt.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p10",
+      "name": "Sequin Evening Dress",
+      "type": "dress",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p10.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhIoVpinmSl/",
+      "colours": [],
+      "isNew": false,
+      "description": "Sequin evening dress with an off-shoulder neckline, made for the season.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p11",
+      "name": "Fur Trim Coat",
+      "type": "coat",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p11.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhOJdhPocH2/",
+      "colours": [],
+      "isNew": false,
+      "description": "Coat with a fur trim collar and a belted waist.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p12",
+      "name": "Upgraded Jeans",
+      "type": "jeans",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p12.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DgPwM2AOScK/",
+      "colours": [],
+      "isNew": false,
+      "description": "Straight jeans with a clean finish, styled with a knit.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p13",
+      "name": "Chinese Buttoned Top",
+      "type": "top",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p13.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/Df19bgqDjoP/",
+      "colours": [
+        {
+          "name": "Burgundy",
+          "images": [
+            "c-p13-1.jpg",
+            "c-p13-2.jpg",
+            "c-p13-4.jpg",
+            "c-p13-6.jpg"
+          ]
+        },
+        {
+          "name": "Black",
+          "images": [
+            "c-p13-3.jpg"
+          ]
+        },
+        {
+          "name": "All colours",
+          "images": [
+            "c-p13-5.jpg"
+          ]
+        }
+      ],
+      "isNew": false,
+      "description": "Chinese-buttoned top with a high collar, cut close to the body.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p14",
+      "name": "Animal-Print Leather Jacket",
+      "type": "jacket",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p14.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DfrwI6MDp3d/",
+      "colours": [
+        {
+          "name": "Red",
+          "images": [
+            "c-p14-1.jpg",
+            "c-p14-2.jpg",
+            "c-p14-6.jpg"
+          ]
+        },
+        {
+          "name": "Brown",
+          "images": [
+            "c-p14-3.jpg"
+          ]
+        },
+        {
+          "name": "Black",
+          "images": [
+            "c-p14-4.jpg"
+          ]
+        },
+        {
+          "name": "Beige",
+          "images": [
+            "c-p14-5.jpg"
+          ]
+        }
+      ],
+      "isNew": false,
+      "description": "Animal-print textured leather jacket with a belted waist.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p15",
+      "name": "Statement Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p15.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DfkJkIEDnoL/",
+      "colours": [],
+      "isNew": false,
+      "description": "Statement set in red, cut as one look.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p16",
+      "name": "Full Fit Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p16.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/Dey2AVfjlls/",
+      "colours": [],
+      "isNew": false,
+      "description": "Full fit set — top and trousers styled together.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p17",
+      "name": "The Combo Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p17.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DexdXl_DGjb/",
+      "colours": [],
+      "isNew": false,
+      "description": "The combo: two pieces designed to be worn together.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p18",
+      "name": "Winter Knit Set",
+      "type": "knit",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p18.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/Dew4-NxOlBz/",
+      "colours": [],
+      "isNew": false,
+      "description": "Winter knit set in a soft neutral.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p19",
+      "name": "Volume Sleeve Top",
+      "type": "top",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p19.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/Ddgqi4AjEuA/",
+      "colours": [],
+      "isNew": false,
+      "description": "Top with a volume sleeve and a soft neckline.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p20",
+      "name": "Two-Tone Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p20.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DdOhB9EDiIz/",
+      "colours": [
+        {
+          "name": "Orange",
+          "images": [
+            "c-p20-1.jpg",
+            "c-p20-2.jpg"
+          ]
+        },
+        {
+          "name": "Blue",
+          "images": [
+            "c-p20-3.jpg"
+          ]
+        }
+      ],
+      "isNew": false,
+      "description": "Two-tone striped set with a fitted waistcoat.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    }
+  ]
+}
