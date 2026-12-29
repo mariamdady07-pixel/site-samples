@@ -1,0 +1,286 @@
+{
+  "updated": "2026-12-29",
+  "brand": "Divine",
+  "products": [
+    {
+      "id": "p01",
+      "name": "Statement Wrap Jacket",
+      "type": "jacket",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p01.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhTVkJOIfzy/",
+      "colours": null,
+      "isNew": true
+    },
+    {
+      "id": "p02",
+      "name": "Fur & Leather Coat",
+      "type": "coat",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p02.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhQ3JckoSIU/",
+      "colours": null,
+      "isNew": true
+    },
+    {
+      "id": "p03",
+      "name": "Fringe Corset",
+      "type": "corset",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p03.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhBSGm6Idsm/",
+      "colours": null,
+      "isNew": true
+    },
+    {
+      "id": "p04",
+      "name": "Tweed Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p04.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhLf04Onlh8/",
+      "colours": 4,
+      "isNew": true
+    },
+    {
+      "id": "p05",
+      "name": "Bow Blouse",
+      "type": "top",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p05.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhJI0C_novi/",
+      "colours": null,
+      "isNew": true
+    },
+    {
+      "id": "p06",
+      "name": "Leather Biker Jacket",
+      "type": "jacket",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p06.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DgemMcIDSC2/",
+      "colours": null,
+      "isNew": true
+    },
+    {
+      "id": "p07",
+      "name": "Oversized Blazer",
+      "type": "blazer",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p07.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhQHCISod38/",
+      "colours": null,
+      "isNew": false
+    },
+    {
+      "id": "p08",
+      "name": "Desert Look",
+      "type": "look",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p08.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhDPEo3IfIq/",
+      "colours": null,
+      "isNew": false
+    },
+    {
+      "id": "p09",
+      "name": "Leather Co-ord",
+      "type": "co-ord",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p09.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhBnjbMoXne/",
+      "colours": null,
+      "isNew": false
+    },
+    {
+      "id": "p10",
+      "name": "Sequin Evening Dress",
+      "type": "dress",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p10.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhIoVpinmSl/",
+      "colours": 4,
+      "isNew": false
+    },
+    {
+      "id": "p11",
+      "name": "Fur Trim Coat",
+      "type": "coat",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p11.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DhOJdhPocH2/",
+      "colours": null,
+      "isNew": false
+    },
+    {
+      "id": "p12",
+      "name": "Upgraded Jeans",
+      "type": "jeans",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p12.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DgPwM2AOScK/",
+      "colours": 2,
+      "isNew": false
+    },
+    {
+      "id": "p13",
+      "name": "Chinese Buttoned Top",
+      "type": "top",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p13.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/Df19bgqDjoP/",
+      "colours": 3,
+      "isNew": false
+    },
+    {
+      "id": "p14",
+      "name": "Animal-Print Leather Jacket",
+      "type": "jacket",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p14.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DfrwI6MDp3d/",
+      "colours": 4,
+      "isNew": false
+    },
+    {
+      "id": "p15",
+      "name": "Statement Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p15.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DfkJkIEDnoL/",
+      "colours": null,
+      "isNew": false
+    },
+    {
+      "id": "p16",
+      "name": "Full Fit Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p16.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/Dey2AVfjlls/",
+      "colours": null,
+      "isNew": false
+    },
+    {
+      "id": "p17",
+      "name": "The Combo Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p17.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DexdXl_DGjb/",
+      "colours": null,
+      "isNew": false
+    },
+    {
+      "id": "p18",
+      "name": "Winter Knit Set",
+      "type": "knit",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p18.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/Dew4-NxOlBz/",
+      "colours": null,
+      "isNew": false
+    },
+    {
+      "id": "p19",
+      "name": "Volume Sleeve Top",
+      "type": "top",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p19.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/Ddgqi4AjEuA/",
+      "colours": null,
+      "isNew": false
+    },
+    {
+      "id": "p20",
+      "name": "Two-Tone Set",
+      "type": "set",
+      "price": 0,
+      "currency": "EGP",
+      "images": [
+        "p20.jpg"
+      ],
+      "available": true,
+      "source": "https://www.instagram.com/divineboutique.eg/p/DdOhB9EDiIz/",
+      "colours": 2,
+      "isNew": false
+    }
+  ]
+}
