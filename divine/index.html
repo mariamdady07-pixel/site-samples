@@ -527,7 +527,6 @@
 </head>
 <body>
 
-<div class="notice">Sample design concept — not the official Divine site</div>
 
 <header>
   <div class="nav">
@@ -1598,10 +1597,9 @@ window.DIVINE_AR_RULES = [
     $("sheet").innerHTML =
       '<h3>'+T("Place your order")+'<span class="samplemark inline">'+T("SAMPLE")+'</span></h3>'+
       '<div class="steps-ind"><b>'+T("1 Details &amp; payment")+'</b><i>'+T("2 Confirmation")+'</i></div>'+
-      '<div class="demonote"><b>'+T("Demo order — nothing is charged")+'</b><span>'+T("This is a sample design concept. No payment is taken, no card details are asked for, and the boutique does not receive this order.")+'</span></div>'+
       summaryRows()+
       '<form id="orderForm">'+
-        '<div class="field"><label>'+T("Full name")+'</label><input name="name" required autocomplete="name" placeholder="'+T("Demo Customer")+'"><button class="demofill" type="button" id="demoFill">'+T("Fill demo details")+'</button></div>'+
+        '<div class="field"><label>'+T("Full name")+'</label><input name="name" required autocomplete="name" placeholder="'+T("Demo Customer")+'"></div>'+
         '<div class="field"><label>'+T("Mobile (WhatsApp)")+'</label><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="'+T("01xxxxxxxxx")+'"></div>'+
         '<div class="field"><label>'+T("City / governorate")+'</label><select name="city" required style="width:100%;background:#161616;border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:12px;font-size:14px;font-family:inherit">'+
           '<option value="">'+T("Choose a governorate")+'</option>'+GOVS.map(function(g){ return '<option value="'+g+'">'+esc(tv(g))+'</option>'; }).join("")+'</select></div>'+
