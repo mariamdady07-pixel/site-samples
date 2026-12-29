@@ -97,12 +97,12 @@ h1{font-size:26px;line-height:1.15;margin:10px 2px 4px;font-weight:700;letter-sp
 .stage.walking .shadow{animation:walksh 2.4s cubic-bezier(.4,0,.3,1) both}
 @keyframes walk{
   0%{transform:translate3d(0,0,0) scale(1)}
-  9%{transform:translate3d(0,-5px,0) scale(1.012)}
-  19%{transform:translate3d(0,0,0) scale(1.028)}
-  30%{transform:translate3d(0,-5px,0) scale(1.042)}
-  41%{transform:translate3d(0,0,0) scale(1.058)}
-  56%{transform:translate3d(0,0,0) scale(1.058)}
-  68%{transform:translate3d(0,-4px,0) scale(1.032)}
+  9%{transform:translate3d(-2px,-5px,0) scale(1.014)}
+  19%{transform:translate3d(0,0,0) scale(1.03)}
+  30%{transform:translate3d(2px,-5px,0) scale(1.046)}
+  41%{transform:translate3d(0,0,0) scale(1.06)}
+  56%{transform:translate3d(0,0,0) scale(1.06)}
+  68%{transform:translate3d(2px,-4px,0) scale(1.034)}
   82%{transform:translate3d(0,0,0) scale(1.012)}
   100%{transform:translate3d(0,0,0) scale(1)}
 }
@@ -113,6 +113,8 @@ h1{font-size:26px;line-height:1.15;margin:10px 2px 4px;font-weight:700;letter-sp
   100%{transform:translateX(-50%) scale(1);opacity:1}
 }
 
+.tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+  opacity:.40;background:#efe6df;transition:background-color .8s ease}
 .dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:7px;z-index:2}
 .dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55);
   box-shadow:0 0 0 1px rgba(0,0,0,.06);transition:background .25s,transform .25s}
@@ -186,6 +188,7 @@ body[data-item="p14"]{--accent:#7d1f1c}
     <div class="viewer" id="viewer">
       <div class="frames" id="frames"></div>
       <div class="shadow"></div>
+      <div class="tint" id="tint"></div>
       <div class="dots" id="dots">
         <i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
       </div>
@@ -304,6 +307,8 @@ body[data-item="p14"]{--accent:#7d1f1c}
       h.classList.toggle("dim",ITEMS[i].id!==id);
     });
     buildFrames(it);
+    var tint=document.getElementById("tint");
+    if(tint)tint.style.background=it.wash[1];
     $("#mName").textContent=it.ar;
     $("#mCols").innerHTML=it.cols.map(function(c,i){
       return '<i class="chip" style="background:'+c+'"></i>';
@@ -326,6 +331,7 @@ body[data-item="p14"]{--accent:#7d1f1c}
   var dragging=false,lastX=0,lastT=0,moved=0;
   function down(e){
     if(!cur)return;
+    stopWalk();
     dragging=true;moved=0;vel=0;lastX=e.clientX;lastT=performance.now();
     if(raf){cancelAnimationFrame(raf);raf=null;}
     grabhint.classList.add("off");
@@ -377,9 +383,20 @@ body[data-item="p14"]{--accent:#7d1f1c}
   /* ---------- walk / spin ---------- */
   function walk(){
     stopWalk();
+    // she always walks facing you: turn to the nearest front view first
+    var base=Math.round(angle/360)*360,from=angle,t0=performance.now();
+    var dur=Math.max(200,Math.min(620,Math.abs(base-angle)*4.5));
+    (function pre(now){
+      var k=Math.min((now-t0)/dur,1),e=1-Math.pow(1-k,3);
+      apply(from+(base-from)*e);
+      if(k<1){requestAnimationFrame(pre);}
+      else{runWalk(base);}
+    })(performance.now());
+  }
+  function runWalk(base){
     stage.classList.add("walking");
     // a slight turn while she walks, so it reads as a body, not a zoom
-    var t0=performance.now(),base=angle;
+    var t0=performance.now();
     (function step(now){
       var t=Math.min((now-t0)/2400,1);
       apply(base+Math.sin(t*Math.PI*2)*11*(1-t*0.4));
@@ -403,6 +420,7 @@ body[data-item="p14"]{--accent:#7d1f1c}
       else{angle=start;apply(start);}
     })(performance.now());
   }
+  window.__mv={set:function(a){apply(a)},get:function(){return angle}};
   $("#walkBtn").addEventListener("click",walk);
   $("#spinBtn").addEventListener("click",spin);
 
