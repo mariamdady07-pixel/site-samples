@@ -1,8 +1,8 @@
 /* Divine — service worker
    Caches the shell and the catalogue so the shop opens fast on a weak connection
    and still shows the pieces offline. Bump CACHE when the site changes. */
-var CACHE = "divine-v3";
-var SHELL = ["./", "./index.html", "./config.js", "./products.json", "./branddata.json",
+var CACHE = "divine-v4";
+var SHELL = ["./", "./index.html", "./scope.html", "./config.js", "./products.json", "./branddata.json",
              "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function(e){

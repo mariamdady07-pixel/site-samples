@@ -251,6 +251,14 @@
   .imgph{min-height:0}
   .samplemark{display:inline-block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,106,.55);border-radius:999px;padding:4px 9px;margin-bottom:12px}
   .samplemark.inline{margin:0 0 0 10px;padding:2px 7px;font-size:8px;vertical-align:middle}
+  /* demo notice inside the order step: unmistakable, before the submit button */
+  .demonote{display:block;border:1px solid rgba(201,168,106,.55);background:rgba(201,168,106,.09);border-radius:8px;padding:12px 14px;margin:0 0 16px}
+  .demonote b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#e7c98d;margin-bottom:6px}
+  .demonote span{display:block;font-size:12px;line-height:1.65;color:var(--cream-dim)}
+  .demofill{margin-top:8px;background:none;border:1px solid var(--line);color:var(--cream-dim);border-radius:999px;padding:7px 12px;font-size:11px;font-family:inherit;cursor:pointer}
+  .demofill:hover{border-color:rgba(201,168,106,.55);color:var(--cream)}
+  /* mixed Arabic/English: keep each line's own direction so names and numbers never jump */
+  h1,h2,h3,.nm,.oi b,.oi span,.srow span,.item-head p,.rev b,.brandline,.demonote span{unicode-bidi:plaintext}
   .oref{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
   .oitem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
   .oitem img{width:64px;height:80px;object-fit:cover;background:#191919}
@@ -613,6 +621,7 @@
         <li><a href="#shipping" data-info="shipping">Shipping</a></li>
         <li><a href="#returns" data-info="returns">Returns &amp; exchange</a></li>
         <li><a href="#track">Track an order</a></li>
+        <li><a href="scope.html">What you get</a></li>
         <li><a href="#contact">Contact us</a></li>
       </ul>
     </div>
@@ -655,7 +664,8 @@
 
 <div class="toast" id="toast"></div>
 
-<script id="data-fallback">window.DIVINE_PRODUCTS={"updated":"2026-12-29","brand":"Divine","products":[{"id":"p01","name":"Statement Wrap Jacket","type":"jacket","price":0,"currency":"EGP","images":["p01.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhTVkJOIfzy/","colours":[],"isNew":true,"description":"Statement wrap jacket with a wide belt, styled with zebra-print wide-leg trousers.","sizes":["S","M","L","XL"],"styling":{"image":"c-p13-4.webp","pieces":["p01","p13"]}},{"id":"p02","name":"Fur & Leather Coat","type":"coat","price":0,"currency":"EGP","images":["p02.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhQ3JckoSIU/","colours":[],"isNew":true,"description":"Fur-collar coat with a leather finish, built for the cold evenings.","sizes":["S","M","L","XL"]},{"id":"p03","name":"Fringe Corset","type":"corset","price":0,"currency":"EGP","images":["p03.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhBSGm6Idsm/","colours":[],"isNew":true,"description":"Brown corset with a fringed hem — a statement piece on its own.","sizes":["S","M","L","XL"]},{"id":"p04","name":"Tweed Set","type":"set","price":0,"currency":"EGP","images":["p04.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhLf04Onlh8/","colours":[{"name":"Navy","images":["c-p04-1.webp","c-p04-2.webp"]},{"name":"Burgundy","images":["c-p04-3.webp","c-p04-4.webp"]},{"name":"All colours","images":["c-p04-6.webp"]}],"isNew":true,"description":"Tweed set with gold buttons, cut close to the body.","sizes":["S","M","L","XL"]},{"id":"p05","name":"Bow Blouse","type":"top","price":0,"currency":"EGP","images":["p05.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhJI0C_novi/","colours":[],"isNew":true,"description":"White blouse with an oversized bow at the neck.","sizes":["S","M","L","XL"]},{"id":"p06","name":"Leather Biker Jacket","type":"jacket","price":0,"currency":"EGP","images":["p06.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DgemMcIDSC2/","colours":[],"isNew":true,"description":"Leather biker jacket with gold hardware, worn open or closed.","sizes":["S","M","L","XL"]},{"id":"p07","name":"Oversized Blazer","type":"blazer","price":0,"currency":"EGP","images":["p07.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhQHCISod38/","colours":[],"isNew":false,"description":"Oversized blazer in black, sharp shoulders and a long line.","sizes":["S","M","L","XL"]},{"id":"p08","name":"Desert Look","type":"look","price":0,"currency":"EGP","images":["p08.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhDPEo3IfIq/","colours":[],"isNew":false,"description":"Desert look shot on location — styled by the house.","sizes":[]},{"id":"p09","name":"Leather Co-ord","type":"co-ord","price":0,"currency":"EGP","images":["p09.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhBnjbMoXne/","colours":[],"isNew":false,"description":"Leather co-ord with gold buttons: jacket and matching skirt.","sizes":["S","M","L","XL"]},{"id":"p10","name":"Sequin Evening Dress","type":"dress","price":0,"currency":"EGP","images":["p10.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhIoVpinmSl/","colours":[],"isNew":false,"description":"Sequin evening dress with an off-shoulder neckline, made for the season.","sizes":["S","M","L","XL"]},{"id":"p11","name":"Fur Trim Coat","type":"coat","price":0,"currency":"EGP","images":["p11.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhOJdhPocH2/","colours":[],"isNew":false,"description":"Coat with a fur trim collar and a belted waist.","sizes":["S","M","L","XL"]},{"id":"p12","name":"Upgraded Jeans","type":"jeans","price":0,"currency":"EGP","images":["p12.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DgPwM2AOScK/","colours":[],"isNew":false,"description":"Straight jeans with a clean finish, styled with a knit.","sizes":["S","M","L","XL"]},{"id":"p13","name":"Chinese Buttoned Top","type":"top","price":0,"currency":"EGP","images":["p13.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Df19bgqDjoP/","colours":[{"name":"Burgundy","images":["c-p13-1.webp","c-p13-2.webp","c-p13-4.webp","c-p13-6.webp"]},{"name":"Black","images":["c-p13-3.webp"]},{"name":"All colours","images":["c-p13-5.webp"]}],"isNew":false,"description":"Chinese-buttoned top with a high collar, cut close to the body.","sizes":["S","M","L","XL"],"styling":{"image":"c-p13-4.webp","pieces":["p13","p01"]}},{"id":"p14","name":"Animal-Print Leather Jacket","type":"jacket","price":0,"currency":"EGP","images":["p14.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DfrwI6MDp3d/","colours":[{"name":"Red","images":["c-p14-1.webp","c-p14-2.webp","c-p14-6.webp"]},{"name":"Brown","images":["c-p14-3.webp"]},{"name":"Black","images":["c-p14-4.webp"]},{"name":"Beige","images":["c-p14-5.webp"]}],"isNew":false,"description":"Animal-print textured leather jacket with a belted waist.","sizes":["S","M","L","XL"]},{"id":"p15","name":"Statement Set","type":"set","price":0,"currency":"EGP","images":["p15.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DfkJkIEDnoL/","colours":[],"isNew":false,"description":"Statement set in red, cut as one look.","sizes":["S","M","L","XL"]},{"id":"p16","name":"Full Fit Set","type":"set","price":0,"currency":"EGP","images":["p16.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Dey2AVfjlls/","colours":[],"isNew":false,"description":"Full fit set — top and trousers styled together.","sizes":["S","M","L","XL"]},{"id":"p17","name":"The Combo Set","type":"set","price":0,"currency":"EGP","images":["p17.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DexdXl_DGjb/","colours":[],"isNew":false,"description":"The combo: two pieces designed to be worn together.","sizes":["S","M","L","XL"]},{"id":"p18","name":"Winter Knit Set","type":"knit","price":0,"currency":"EGP","images":["p18.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Dew4-NxOlBz/","colours":[],"isNew":false,"description":"Winter knit set in a soft neutral.","sizes":["S","M","L","XL"]},{"id":"p19","name":"Volume Sleeve Top","type":"top","price":0,"currency":"EGP","images":["p19.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Ddgqi4AjEuA/","colours":[],"isNew":false,"description":"Top with a volume sleeve and a soft neckline.","sizes":["S","M","L","XL"]},{"id":"p20","name":"Two-Tone Set","type":"set","price":0,"currency":"EGP","images":["p20.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DdOhB9EDiIz/","colours":[{"name":"Orange","images":["c-p20-1.webp","c-p20-2.webp"]},{"name":"Blue","images":["c-p20-3.webp"]}],"isNew":false,"description":"Two-tone striped set with a fitted waistcoat.","sizes":["S","M","L","XL"]}]};window.DIVINE_BRAND={"_readme":"Everything the boutique fills in later lives here. Nothing in this file is invented by the site.","sizeGuide":{"tops":{},"bottoms":{},"outerwear":{}},"model":{},"shipping":{"rates":{}},"stock":{},"discounts":{},"reviews":{},"orders":{"_note":"Where a placed order goes. Fill whatsapp and sheetEndpoint and every order is recorded and can be sent in one tap. Leave sheetEndpoint empty and the order still completes: the confirmation offers WhatsApp instead.","whatsapp":"201000000000","_whatsapp_note":"PLACEHOLDER — replace with the boutique's WhatsApp number, country code first, digits only, no + or spaces (an Egyptian mobile looks like 201012345678).","sheetEndpoint":"","_sheet_note":"PLACEHOLDER — paste the Google Apps Script web-app URL here (Deploy > New deployment > Web app > Anyone). The script appends each order as a row. Empty means orders are not recorded in a sheet."},"policy":{"shipping":"","returns":"","_note":"Optional extra wording for the Shipping and Returns drawers. Empty keeps the built-in sample wording."}};</script>
+<script id="data-fallback">window.DIVINE_PRODUCTS={"updated":"2026-12-29","brand":"Divine","products":[{"id":"p01","name":"Statement Wrap Jacket","type":"jacket","price":0,"currency":"EGP","images":["p01.webp","p01-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhTVkJOIfzy/","colours":[{"name":"Burgundy","images":[]},{"name":"Brown","images":[]},{"name":"Black","images":[]}],"isNew":true,"description":"Statement wrap jacket with a wide belt, styled with zebra-print wide-leg trousers. The second photo shows the three colourways on the rail.","descriptionAr":"جاكيت راب بيلف وبحزام عريض، منسّق مع بنطلون واسع بطبع الحمار الوحشي. الصورة التانية بتوضّح التلات ألوان على الاستاند.","sizes":[]},{"id":"p02","name":"Fur & Leather Coat","type":"coat","price":0,"currency":"EGP","images":["p02.webp","p02-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhQ3JckoSIU/","colours":[],"isNew":true,"description":"Fur-collar coat with a leather finish, built for the cold evenings. The rail photo shows the colourways the boutique hung.","descriptionAr":"بالطو بياقة فرو وتشطيب جلد، معمول لليالي الشتا. صورة الاستاند بتوضّح الألوان اللي البوتيك عارضها.","sizes":[]},{"id":"p03","name":"Fringe Corset","type":"corset","price":0,"currency":"EGP","images":["p03.webp","p03-2.webp","p03-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhBSGm6Idsm/","colours":[{"name":"Brown","images":["p03.webp"]},{"name":"Burgundy","images":["p03-2.webp"]},{"name":"Black","images":["p03-3.webp"]}],"isNew":true,"description":"Strapless corset with a fringed hem, worn with jeans or wide trousers.","descriptionAr":"كورسيه بدون حمالات بطرف مهدّب، يتلبس مع جينز أو بنطلون واسع.","sizes":[]},{"id":"p04","name":"Tweed Set","type":"set","price":0,"currency":"EGP","images":["p04.webp","p04-2.webp","p04-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhLf04Onlh8/","colours":[{"name":"Navy","images":["p04.webp"]},{"name":"Brown","images":["p04-2.webp"]},{"name":"Burgundy","images":["p04-3.webp"]},{"name":"Black","images":[]}],"isNew":true,"description":"Tweed set with gold buttons, cut close to the body: jacket and mini skirt. The boutique lists it in navy, brown, burgundy and black.","descriptionAr":"طقم تويد بأزرار دهبي وقصة قريبة من الجسم: جاكيت وجيبة قصيرة. البوتيك بيقول إنه متوفر بكحلي وبني ونبيتي وأسود.","sizes":[]},{"id":"p05","name":"Bow-Tie Tweed Dress","type":"dress","price":0,"currency":"EGP","images":["p05.webp","p05-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhJI0C_novi/","colours":[{"name":"Cream","images":[]},{"name":"Black","images":[]}],"isNew":true,"description":"Tweed mini dress with a large bow at the neck and a pleated hem. The rail photo shows it in cream and black.","descriptionAr":"فستان تويد ميني بفيونكة كبيرة على الرقبة وطرف بليسيه. صورة الاستاند بتوضّحه بالكريمي والأسود.","sizes":[]},{"id":"p06","name":"Gold-Button Leather Co-ord","type":"co-ord","price":0,"currency":"EGP","images":["p06.webp","p06-2.webp","p06-3.webp","p06-4.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DgemMcIDSC2/","colours":[{"name":"Black","images":["p06.webp"]},{"name":"Cream","images":["p06-2.webp","p06-3.webp"]},{"name":"Olive","images":["p06-4.webp"]}],"isNew":true,"description":"Leather co-ord with statement gold buttons: jacket and wide trousers.","descriptionAr":"طقم جلد بأزرار دهبية لافتة: جاكيت وبنطلون واسع.","sizes":[]},{"id":"p07","name":"Cropped Collar Jacket","type":"jacket","price":0,"currency":"EGP","images":["p07.webp","p07-2.webp","p07-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhQHCISod38/","colours":[{"name":"Navy","images":["p07.webp"]},{"name":"Brown","images":["p07-2.webp"]},{"name":"Burgundy","images":["p07-3.webp"]}],"isNew":false,"description":"Cropped jacket with a wide collar, cut to sit at the waist.","descriptionAr":"جاكيت قصة قصيرة بياقة عريضة، بيقف على الوسط.","sizes":[]},{"id":"p08","name":"Shirt, Jacket & Belt Look","type":"set","price":0,"currency":"EGP","images":["p08.webp","p08-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhDPEo3IfIq/","colours":[{"name":"Brown","images":["p08.webp"]},{"name":"Burgundy","images":["p08-2.webp"]}],"isNew":false,"description":"Shirt, jacket and belt in one look — the checked shirt and the belt come with the jacket.","descriptionAr":"قميص وجاكيت وحزام في لوك واحد — القميص المخطط والحزام بييجوا مع الجاكيت.","sizes":[]},{"id":"p09","name":"Leather Co-ord","type":"co-ord","price":0,"currency":"EGP","images":["p09.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhBnjbMoXne/","colours":[],"isNew":false,"description":"Leather co-ord with gold buttons: jacket and matching skirt.","sizes":[],"descriptionAr":"طقم جلد بأزرار دهبية: جاكيت وجيبة متطابقين."},{"id":"p10","name":"Sequin Fur-Trim Set","type":"set","price":0,"currency":"EGP","images":["p10.webp","p10-2.webp","p10-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhIoVpinmSl/","colours":[{"name":"Burgundy","images":["p10.webp"]},{"name":"Black","images":["p10-2.webp"]},{"name":"White","images":[]}],"isNew":false,"description":"Sequin set with fur trim at the cuffs and hem: jacket and mini skirt. The rail photo shows burgundy, black and white.","descriptionAr":"طقم سيكوين بحواف فرو على الأكمام والطرف: جاكيت وجيبة قصيرة. صورة الاستاند بتوضّح النبيتي والأسود والأبيض.","sizes":[]},{"id":"p11","name":"Fur Trim Coat","type":"coat","price":0,"currency":"EGP","images":["p11.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhOJdhPocH2/","colours":[],"isNew":false,"description":"Coat with a fur trim collar and a belted waist.","sizes":[],"descriptionAr":"بالطو بياقة فرو وحزام على الوسط."},{"id":"p12","name":"Upgraded Jeans","type":"jeans","price":0,"currency":"EGP","images":["p12.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DgPwM2AOScK/","colours":[],"isNew":false,"description":"Straight jeans with a clean finish, styled with a knit.","sizes":[],"descriptionAr":"جينز مستقيم بتشطيب نضيف، منسّق مع تريكو."},{"id":"p13","name":"Chinese Buttoned Top","type":"top","price":0,"currency":"EGP","images":["p13.webp","p13-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Df19bgqDjoP/","colours":[{"name":"Burgundy","images":["p13.webp"]},{"name":"Black","images":["p13-2.webp"]},{"name":"White","images":[]}],"isNew":false,"description":"Chinese-buttoned top with a high collar, cut close to the body. The boutique lists it in black, burgundy and white.","descriptionAr":"توب بأزرار صينية وياقة عالية، قصة قريبة من الجسم. البوتيك بيقول إنه متوفر بأسود ونبيتي وأبيض.","sizes":[]},{"id":"p14","name":"Animal-Print Leather Jacket","type":"jacket","price":0,"currency":"EGP","images":["p14.webp","p14-2.webp","p14-3.webp","p14-4.webp","p14-5.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DfrwI6MDp3d/","colours":[{"name":"Red","images":["p14.webp","p14-5.webp"]},{"name":"Brown","images":["p14-2.webp"]},{"name":"Black","images":["p14-3.webp"]},{"name":"Beige","images":["p14-4.webp"]}],"isNew":false,"description":"Animal-print textured leather jacket with a belted waist, in the four colours the boutique posted.","descriptionAr":"جاكيت جلد بطبع حيواني وحزام على الوسط، بالأربع ألوان اللي البوتيك نزّلهم.","sizes":[]},{"id":"p15","name":"Statement Set","type":"set","price":0,"currency":"EGP","images":["p15.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DfkJkIEDnoL/","colours":[],"isNew":false,"description":"Statement set in red, cut as one look.","sizes":[],"descriptionAr":"طقم أحمر بلون واحد، متقصّ كـ لوك كامل."},{"id":"p16","name":"Full Fit Set","type":"set","price":0,"currency":"EGP","images":["p16.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Dey2AVfjlls/","colours":[],"isNew":false,"description":"Full fit set — top and trousers styled together.","sizes":[],"descriptionAr":"طقم كامل — توب وبنطلون منسّقين مع بعض."},{"id":"p17","name":"The Combo Set","type":"set","price":0,"currency":"EGP","images":["p17.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DexdXl_DGjb/","colours":[],"isNew":false,"description":"The combo: two pieces designed to be worn together.","sizes":[],"descriptionAr":"الكومبو: قطعتين معمولين يتلبسوا مع بعض."},{"id":"p18","name":"Winter Knit Set","type":"knit","price":0,"currency":"EGP","images":["p18.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Dew4-NxOlBz/","colours":[],"isNew":false,"description":"Winter knit set in a soft neutral.","sizes":[],"descriptionAr":"طقم تريكو شتوي بلون محايد ناعم."},{"id":"p19","name":"Volume Sleeve Top","type":"top","price":0,"currency":"EGP","images":["p19.webp","p19-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Ddgqi4AjEuA/","colours":[{"name":"Beige","images":["p19.webp"]},{"name":"Terracotta","images":["p19-2.webp"]}],"isNew":false,"description":"Top with a volume sleeve, a soft draped neckline and a high collar.","descriptionAr":"توب بأكمام منفوخة ورقبة ناعمة وياقة عالية.","sizes":[]},{"id":"p20","name":"Two-Tone Set","type":"set","price":0,"currency":"EGP","images":["p20.webp","p20-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DdOhB9EDiIz/","colours":[{"name":"Orange","images":["p20.webp"]},{"name":"Blue","images":["p20-2.webp"]}],"isNew":false,"description":"Two-tone striped set with a fitted waistcoat: waistcoat and wide trousers.","descriptionAr":"طقم مخطط بلونين مع فيست ضيّق على الوسط: فيست وبنطلون واسع.","sizes":[]}]};
+window.DIVINE_BRAND={"_readme":"Everything the boutique fills in later lives here. Nothing in this file is invented by the site.","sizeGuide":{"tops":{},"bottoms":{},"outerwear":{}},"model":{},"shipping":{"rates":{}},"stock":{},"discounts":{},"reviews":{},"orders":{"_note":"Where a placed order goes. Fill whatsapp and sheetEndpoint and every order is recorded and can be sent in one tap. Leave sheetEndpoint empty and the order still completes: the confirmation offers WhatsApp instead.","whatsapp":"201000000000","_whatsapp_note":"PLACEHOLDER — replace with the boutique's WhatsApp number, country code first, digits only, no + or spaces (an Egyptian mobile looks like 201012345678).","sheetEndpoint":"","_sheet_note":"PLACEHOLDER — paste the Google Apps Script web-app URL here (Deploy > New deployment > Web app > Anyone). The script appends each order as a row. Empty means orders are not recorded in a sheet."},"policy":{"shipping":"","returns":"","_note":"Optional extra wording for the Shipping and Returns drawers. Empty keeps the built-in sample wording."}};</script>
 <script src="config.js"></script>
 <!-- ===== PIXELS — switch on by pasting the IDs in config.js (pixels.meta / pixels.tiktok) =====
      Both IDs are empty, so no pixel script loads and no event leaves the page.
@@ -761,7 +771,7 @@ window.DIVINE_AR = {
   "Estimated per governorate — confirmed by the boutique": "تقديري حسب المحافظة — البوتيك يأكده",
   "Remove": "شيل",
   /* checkout */
-  "Place your order": "أكملي طلبك", "1 Details & payment": "١ البيانات والدفع", "2 Confirmation": "٢ التأكيد",
+  "Place your order": "أكملي طلبك", "1 Details & payment": "1 البيانات والدفع", "2 Confirmation": "2 التأكيد",
   "Full name": "الاسم بالكامل", "Mobile (WhatsApp)": "الموبايل (واتساب)", "City / governorate": "المحافظة",
   "Shipping": "الشحن", "Calculated by the boutique": "البوتيك بيحسبه", "Discount code": "كود الخصم",
   "Enter code": "اكتبي الكود", "Apply": "تطبيق", "Address": "العنوان", "Notes": "ملاحظات",
@@ -852,6 +862,14 @@ window.DIVINE_AR = {
   "Enter a code first.": "اكتبي الكود الأول.",
   "Code applied": "الكود اتطبق",
   "That code isn't recognised. The boutique hasn't published discount codes yet.": "الكود مش معروف. البوتيك لسه منشرش أكواد خصم.",
+  "Demo order — nothing is charged": "طلب تجريبي — مفيش أي مبلغ بيتحصّل",
+  "This is a sample design concept. No payment is taken, no card details are asked for, and the boutique does not receive this order.": "ده نموذج تصميم تجريبي. مفيش أي دفع ولا بيانات كارت، والبوتيك مش هيوصله الطلب ده.",
+  "Fill demo details": "املأي بيانات تجريبية",
+  "Demo Customer": "عميل تجريبي",
+  "Demo details filled — nothing is sent": "اتملت بيانات تجريبية — مفيش أي حاجة بتتبعت",
+  "Shipping to": "الشحن لـ",
+  "set by governorate": "بيتحدد بالمحافظة",
+  "What you get": "إيه اللي بتاخديه",
   "jacket": "جاكيت", "coat": "بالطو", "set": "طقم", "co-ord": "طقم", "corset": "كورسيه",
   "top": "توب", "blazer": "بليزر", "dress": "فستان", "jeans": "بنطلون", "knit": "تريكو", "look": "لوك"
 };
@@ -903,6 +921,19 @@ window.DIVINE_AR_RULES = [
     return v;
   }
   function T(v){ return LANG === "ar" ? tr(v) : v; }
+  /* Stored values (colour names, governorates) get their own map so the Arabic page
+     never shows "RED" or "Cairo" in English. Stored values stay English in the data. */
+  var VALUE_AR = {
+    "Navy":"كحلي","Burgundy":"نبيتي","Black":"أسود","Brown":"بني","Red":"أحمر","Beige":"بيج",
+    "Cream":"كريمي","White":"أبيض","Orange":"برتقالي","Blue":"أزرق","Terracotta":"طيني","Olive":"زيتي",
+    "Alexandria":"الإسكندرية","Cairo":"القاهرة","Giza":"الجيزة","Qalyubia":"القليوبية","Port Said":"بورسعيد",
+    "Suez":"السويس","Ismailia":"الإسماعيلية","Damietta":"دمياط","Dakahlia":"الدقهلية","Sharqia":"الشرقية",
+    "Gharbia":"الغربية","Menoufia":"المنوفية","Monufia":"منوفية","Beheira":"البحيرة","Kafr El Sheikh":"كفر الشيخ",
+    "Fayoum":"الفيوم","Beni Suef":"بني سويف","Minya":"المنيا","Asyut":"أسيوط","Sohag":"سوهاج","Qena":"قنا",
+    "Luxor":"الأقصر","Aswan":"أسوان","Red Sea":"البحر الأحمر","New Valley":"الوادي الجديد","Matrouh":"مطروح",
+    "North Sinai":"شمال سيناء","South Sinai":"جنوب سيناء"
+  };
+  function tv(v){ return (LANG === "ar" && v && VALUE_AR[v]) ? VALUE_AR[v] : v; }
   function translateTree(root){
     if(!root) return;
     if(root.nodeType === 3){
@@ -1008,7 +1039,7 @@ window.DIVINE_AR_RULES = [
   var myReviews = {};
   try { myReviews = JSON.parse(localStorage.getItem("divine_reviews") || "{}") || {}; } catch(e){ myReviews = {}; }
   var $ = function(id){ return document.getElementById(id); };
-  function money(n){ return n==null ? "—" : n.toLocaleString("en-US") + " " + cur; }
+  function money(n){ return n==null ? "—" : n.toLocaleString("en-US") + " " + (LANG==="ar" ? "ج.م" : cur); }
   /* ---- stock badge slot: driven only by branddata.json -> stock[productId] ---- */
   function stockOf(id){
     var st = (BD.stock || {})[id];
@@ -1027,13 +1058,13 @@ window.DIVINE_AR_RULES = [
   }
   function shipBlock(){
     var rate = bagGov ? rateFor(bagGov) : null;
-    var note = (bagGov && rate != null) ? ("Shipping to " + esc(bagGov))
+    var note = (bagGov && rate != null) ? ("Shipping to " + esc(tv(bagGov)))
       : "Estimated per governorate — confirmed by the boutique";
     return '<div class="shipblock">'+
       '<div class="shiphead"><span>Delivery</span><em class="infotag">Estimate</em></div>'+
-      '<select id="bagGov" aria-label="Delivery governorate"><option value="">Choose a governorate</option>'+
-        GOVS.map(function(g){ return '<option value="'+g+'"'+(g===bagGov?' selected':'')+'>'+g+'</option>'; }).join("")+'</select>'+
-      '<div class="shiprow"><span>'+note+'</span><b>'+(rate != null ? money(rate) : "—")+'</b></div>'+
+      '<select id="bagGov" aria-label="Delivery governorate"><option value="">'+T("Choose a governorate")+'</option>'+
+        GOVS.map(function(g){ return '<option value="'+g+'"'+(g===bagGov?' selected':'')+'>'+esc(tv(g))+'</option>'; }).join("")+'</select>'+
+      '<div class="shiprow"><span>'+note+'</span><b>'+(rate != null ? money(rate) : T("Confirmed by the boutique"))+'</b></div>'+
     '</div>';
   }
   /* ---- local stats (no third party) + pixel hooks ---- */
@@ -1105,7 +1136,7 @@ window.DIVINE_AR_RULES = [
         '<a class="brandline" href="#item/'+p.id+'">DIVINE · '+p.type+'</a>'+
         '<h3><a href="#item/'+p.id+'">'+esc(p.name)+'</a></h3>'+
         '<div class="priceline"><span>'+price+'</span>'+colours+'</div>'+
-        '<div class="sizesline">Sizes <b>'+((p.sizes&&p.sizes.length)? p.sizes.join(" · ") : "on request")+'</b></div>'+
+        '<div class="sizesline">'+T("Sizes")+' <b>'+((p.sizes&&p.sizes.length)? p.sizes.join(" · ") : T("on request"))+'</b></div>'+
         (stockOf(p.id) ? '<span class="stocktag">'+esc(stockOf(p.id))+'</span>' : '')+
         '<button class="addlink" data-add="'+p.id+'">Add to bag</button>'+
       '</div></article>';
@@ -1208,7 +1239,7 @@ window.DIVINE_AR_RULES = [
     } else {
       $("cartBody").innerHTML = keys.map(function(k){
         var it = cart[k], p = find(it.id); if(!p) return "";
-        var meta = [p.type]; if(it.colour) meta.push(it.colour); if(it.size) meta.push("Size "+it.size);
+        var meta = [T(p.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
         return '<div class="line"><img src="'+imgOf(p)+'" alt="">'+
           '<div class="info"><b>'+esc(p.name)+'</b><span>'+esc(meta.join(" · "))+'</span>'+
           '<div class="qty"><button data-dec="'+k+'">−</button><span>'+it.qty+'</span><button data-inc="'+k+'">+</button></div></div>'+
@@ -1330,10 +1361,10 @@ window.DIVINE_AR_RULES = [
     var main = photos[itemState.img] || photos[0] || imgOf(p);
     var related = products.filter(function(x){ return x.id!==p.id && (x.type===p.type || inCat(x, "all")); }).slice(0,4);
     var colourHtml = (p.colours && p.colours.length) ? (
-      '<span class="opt-label">Colour'+(p.colours[itemState.colour]? ' · '+esc(p.colours[itemState.colour].name):'')+'</span><div class="swatches">'+
+      '<span class="opt-label">'+T("Colour")+(p.colours[itemState.colour]? ' · '+esc(tv(p.colours[itemState.colour].name)):'')+'</span><div class="swatches">'+
       p.colours.map(function(c,i){
-        var thumb=(c.images&&c.images[0])||"";
-        return '<button class="sw'+(i===itemState.colour?' on':'')+'" data-col="'+i+'"><i style="background-image:url('+thumb+')"></i>'+esc(c.name)+'</button>';
+        var thumb=(c.images&&c.images[0])||"", sw=SWATCH[c.name]||"#8a7a5f";
+        return '<button class="sw'+(i===itemState.colour?' on':'')+'" data-col="'+i+'"><i style="'+(thumb?('background-image:url('+thumb+');background-size:cover'):('background:'+sw))+'"></i>'+esc(tv(c.name))+'</button>';
       }).join("")+'</div>') : "";
     var sizeHtml = (!p.sizes || !p.sizes.length) ? ('<div class="sizerow"><span class="opt-label" style="margin:0">'+esc(T("Size"))+'</span></div><p class="hint" style="margin:0 0 14px">'+esc(T("Sizes confirmed by the boutique for this piece."))+'</p>') : (
       '<div class="sizerow"><span class="opt-label" style="margin:0">Size</span>'+
@@ -1342,7 +1373,7 @@ window.DIVINE_AR_RULES = [
     $("itemPage").innerHTML =
       '<a class="backlink" href="#">← Back to the shop</a>'+
       '<div class="item-head"><span class="brandline">DIVINE · '+p.type+'</span><h1>'+esc(p.name)+'</h1>'+
-      '<p>'+esc(p.description||"")+'</p></div>'+
+      '<p>'+esc((LANG==="ar" && p.descriptionAr) ? p.descriptionAr : (p.description||""))+'</p></div>'+
       '<div class="item-grid">'+
         '<div><div class="gal-main">'+(main
           ? '<img id="galMain" src="'+main+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'
@@ -1397,7 +1428,7 @@ window.DIVINE_AR_RULES = [
       drawItem(p);
     };
     var bar = $("stickyBar");
-    bar.innerHTML = '<div class="nm">'+esc(p.name)+'<span>'+esc((p.colours&&p.colours[itemState.colour])?p.colours[itemState.colour].name:"")+(itemState.size?' · '+itemState.size:'')+'</span></div>'+
+    bar.innerHTML = '<div class="nm">'+esc(p.name)+'<span>'+esc(tv((p.colours&&p.colours[itemState.colour])?p.colours[itemState.colour].name:""))+(itemState.size?' · '+itemState.size:'')+'</span></div>'+
       '<button class="btn solid" id="stickyAdd">Add to bag</button>';
     $("stickyAdd").onclick = function(){ add(p.id, (p.colours&&p.colours.length)?p.colours[itemState.colour].name:"", (p.sizes&&p.sizes.length)?itemState.size:""); openCart(); };
     bar.className = "stickybar";
@@ -1453,7 +1484,7 @@ window.DIVINE_AR_RULES = [
     var n=0, rows=Object.keys(cart).map(function(k){
       var it=cart[k], p=find(it.id); if(!p) return "";
       n+=it.qty;
-      var meta=[p.type]; if(it.colour) meta.push(it.colour); if(it.size) meta.push("Size "+it.size);
+      var meta=[T(p.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
       return '<div class="srow"><span>'+esc(p.name)+' <i>×'+it.qty+' · '+esc(meta.join(", "))+'</i></span><b>'+(p.price!=null?money(p.price*it.qty):"—")+'</b></div>';
     }).join("");
     return '<div class="summary">'+rows+'<div class="srow stotal"><span>'+n+' piece'+(n===1?'':'s')+'</span><b>'+money(total())+'</b></div></div>';
@@ -1466,12 +1497,13 @@ window.DIVINE_AR_RULES = [
     $("sheet").innerHTML =
       '<h3>'+T("Place your order")+'<span class="samplemark inline">'+T("SAMPLE")+'</span></h3>'+
       '<div class="steps-ind"><b>'+T("1 Details &amp; payment")+'</b><i>'+T("2 Confirmation")+'</i></div>'+
+      '<div class="demonote"><b>'+T("Demo order — nothing is charged")+'</b><span>'+T("This is a sample design concept. No payment is taken, no card details are asked for, and the boutique does not receive this order.")+'</span></div>'+
       summaryRows()+
       '<form id="orderForm">'+
-        '<div class="field"><label>Full name</label><input name="name" required autocomplete="name"></div>'+
-        '<div class="field"><label>Mobile (WhatsApp)</label><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>'+
-        '<div class="field"><label>City / governorate</label><select name="city" required style="width:100%;background:#161616;border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:12px;font-size:14px;font-family:inherit">'+
-          '<option value="">Choose a governorate</option>'+GOVS.map(function(g){ return '<option value="'+g+'">'+g+'</option>'; }).join("")+'</select></div>'+
+        '<div class="field"><label>'+T("Full name")+'</label><input name="name" required autocomplete="name" placeholder="'+T("Demo Customer")+'"><button class="demofill" type="button" id="demoFill">'+T("Fill demo details")+'</button></div>'+
+        '<div class="field"><label>'+T("Mobile (WhatsApp)")+'</label><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="'+T("01xxxxxxxxx")+'"></div>'+
+        '<div class="field"><label>'+T("City / governorate")+'</label><select name="city" required style="width:100%;background:#161616;border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:12px;font-size:14px;font-family:inherit">'+
+          '<option value="">'+T("Choose a governorate")+'</option>'+GOVS.map(function(g){ return '<option value="'+g+'">'+esc(tv(g))+'</option>'; }).join("")+'</select></div>'+
         '<div class="field" id="shipBox"><label>Shipping</label><div class="srow" style="padding:0"><span id="shipLabel">Calculated by the boutique</span><b id="shipVal">Confirmed by the boutique</b></div></div>'+
         '<div class="field"><label>Discount code</label><div style="display:flex;gap:8px"><input name="code" placeholder="Enter code" autocomplete="off" style="flex:1"><button class="btn ghost" type="button" id="applyCode" style="padding:12px 14px;font-size:10px">Apply</button></div><p class="hint" id="codeMsg" style="margin:6px 0 0"></p></div>'+
         '<div class="field"><label>Address</label><textarea name="address" rows="2"></textarea></div>'+
@@ -1486,12 +1518,22 @@ window.DIVINE_AR_RULES = [
       '</form>';
     $("modal").className = "modal on";
     $("cancelModal").onclick = closeCart;
+    var df = $("demoFill");
+    if(df) df.onclick = function(){
+      var f = document.getElementById("orderForm");
+      if(!f) return;
+      f.querySelector('input[name="name"]').value = "Demo Customer";
+      f.querySelector('input[name="phone"]').value = "01000000000";
+      var cs = f.querySelector('select[name="city"]'); if(cs){ cs.value = "Alexandria"; if(cs.onchange) cs.onchange(); }
+      var ad = f.querySelector('textarea[name="address"]'); if(ad) ad.value = "Sample address — demo only";
+      toast(T("Demo details filled — nothing is sent"));
+    };
     var discount = 0, discountLabel = "";
     var citySel = document.querySelector('select[name="city"]');
     citySel.onchange = function(){
       var g = citySel.value, rate = (BD.shipping && BD.shipping.rates) ? BD.shipping.rates[g] : null;
-      if(rate != null){ $("shipLabel").textContent = "Shipping to " + g; $("shipVal").textContent = money(rate); }
-      else { $("shipLabel").textContent = g ? ("Shipping to " + g + " — set by governorate") : "Shipping — set by governorate"; $("shipVal").textContent = "Confirmed by the boutique"; }
+      if(rate != null){ $("shipLabel").textContent = T("Shipping to") + " " + tv(g); $("shipVal").textContent = money(rate); }
+      else { $("shipLabel").textContent = g ? (T("Shipping to") + " " + tv(g) + " — " + T("set by governorate")) : T("Shipping — set by governorate"); $("shipVal").textContent = T("Confirmed by the boutique"); }
     };
     $("applyCode").onclick = function(){
       var code = (document.querySelector('input[name="code"]').value || "").trim().toUpperCase();
@@ -1576,7 +1618,7 @@ window.DIVINE_AR_RULES = [
     try{ var all=JSON.parse(localStorage.getItem("divine_orders")||"[]"); order=all.filter(function(o){return o.number===num;})[0]; }catch(e){}
     if(!order){ location.hash=""; return; }
     var items = order.items.map(function(it){
-      var meta=[T(it.type)]; if(it.colour) meta.push(T(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
+      var meta=[T(it.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
       return '<div class="oitem"><img src="'+it.image+'" alt=""><div class="oi"><b>'+esc(it.name)+'</b><span>'+esc(meta.join(" · "))+'</span><span>Qty '+it.qty+' · '+(it.price!=null?money(it.price*it.qty):"—")+'</span></div></div>';
     }).join("");
     $("orderPage").innerHTML =
@@ -1593,7 +1635,7 @@ window.DIVINE_AR_RULES = [
         '<div class="srow payrow"><span>'+T("Payment")+'</span><b>'+
           (order.payment==="cod" ? T("Cash on delivery — agreed with the boutique on confirmation")
                                  : esc(T(order.paymentLabel||order.payment)))+'</b></div>'+
-        '<p class="hint">'+T("Delivering to")+': '+esc(order.customer.name)+' · '+esc(order.customer.phone)+' · '+esc(order.customer.city)+'</p>'+
+        '<p class="hint">'+T("Delivering to")+': '+esc(order.customer.name)+' · '+esc(order.customer.phone)+' · '+esc(tv(order.customer.city))+'</p>'+
         '<div class="actions"><a class="btn ghost" href="shipping.html">'+T("Shipping")+'</a><a class="btn ghost" href="returns.html">'+T("Returns")+'</a></div>'+
         '<p class="hint" style="margin-top:14px">'+T("Shipping is quoted to your governorate before you pay, and exchange is arranged with the boutique on the same thread.")+'</p>'+
         '<p class="hint">'+(String(((BD.orders||{}).sheetEndpoint)||"").trim()
