@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>DIVINE — Item 01</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:#08090b;height:100%}
+  body{font-family:"SF Arabic","Geeza Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color:#ecebe6;
+       overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
+  .grid{position:fixed;inset:0;
+    background-image:linear-gradient(rgba(236,235,230,.045) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(236,235,230,.045) 1px,transparent 1px);
+    background-size:44px 44px;mask-image:radial-gradient(70% 60% at 50% 45%,#000 0%,transparent 78%)}
+  .glow{position:fixed;left:50%;top:46%;width:86vw;height:86vw;margin:-43vw 0 0 -43vw;border-radius:50%;
+        background:radial-gradient(circle,rgba(120,150,255,.16) 0%,rgba(120,150,255,.05) 42%,transparent 70%);
+        filter:blur(6px);pointer-events:none}
+  header{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;
+         padding:calc(env(safe-area-inset-top) + 16px) 18px 0;font-family:ui-monospace,Menlo,monospace;
+         font-size:9.5px;letter-spacing:.2em;text-transform:uppercase}
+  header .b{font-family:"SF Arabic",system-ui,sans-serif;font-size:12px;letter-spacing:.34em;font-weight:700}
+  header .r{opacity:.45}
+  #stage{position:fixed;inset:0;display:grid;place-items:center;perspective:1100px;perspective-origin:50% 46%}
+  #item{position:relative;width:74vw;max-width:330px;transform-style:preserve-3d;will-change:transform}
+  #item img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 40px rgba(0,0,0,.6))}
+  #shadow{position:absolute;left:50%;bottom:-6%;width:70%;height:22px;margin-left:-35%;border-radius:50%;
+          background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 70%);filter:blur(7px);z-index:-1}
+  .call{position:fixed;z-index:4;display:flex;align-items:center;gap:8px;font-family:ui-monospace,Menlo,monospace;
+        font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#cfd3e0;opacity:0;transform:translateY(8px)}
+  .call i{display:block;width:38px;height:1px;background:linear-gradient(90deg,rgba(207,211,224,.65),rgba(207,211,224,.08))}
+  .call b{font-weight:400;opacity:.55}
+  #c1{top:33%;left:8%}
+  #c2{top:52%;right:6%;flex-direction:row-reverse;text-align:left}
+  #c3{top:68%;left:10%}
+  footer{position:fixed;inset:auto 0 0 0;z-index:5;padding:0 18px calc(env(safe-area-inset-bottom) + 16px)}
+  .row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+  .nm{font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .meta{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.16em;opacity:.45;margin-top:6px}
+  .buy{min-height:46px;padding:0 20px;border:0;border-radius:99px;background:#ecebe6;color:#08090b;
+       font:inherit;font-size:13px;font-weight:700}
+  .hint{font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:.18em;opacity:.35;margin-top:14px;text-align:center}
+  #code{position:fixed;left:14px;right:14px;bottom:104px;z-index:8;display:none;background:#101216;
+        border:1px solid rgba(236,235,230,.1);border-radius:14px;padding:12px 14px;
+        font-family:ui-monospace,Menlo,monospace;font-size:10px;line-height:1.6;direction:ltr;text-align:left;
+        color:#cfd3e0;white-space:pre-wrap}
+  #code.on{display:block}
+  #codeb{position:static;border:1px solid rgba(236,235,230,.18);
+         background:transparent;color:#ecebe6;border-radius:99px;height:26px;padding:0 10px;
+         font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:.14em}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="glow" id="glow"></div>
+<header><div class="b">DIVINE</div><button id="codeb" type="button">CODE</button><div class="r">SS26 / ITEM 01</div></header>
+
+<div id="stage">
+  <div id="item">
+    <div id="shadow"></div>
+    <img src="assets/r-p14.webp" alt="جاكيت جلد">
+  </div>
+</div>
+
+<div class="call" id="c1"><i></i><span>جلد طبيعي <b>/ 1.2mm</b></span></div>
+<div class="call" id="c2"><span>قصّة واسعة <b>/ oversize</b></span><i></i></div>
+<div class="call" id="c3"><i></i><span>مبطّن <b>/ winter</b></span></div>
+
+<footer>
+  <div class="row">
+    <div><div class="nm">جاكيت جلد أنيمال</div><div class="meta">ITEM 01 — LEATHER / BLACK</div></div>
+    <button class="buy" type="button">أضيفي</button>
+  </div>
+  <div class="hint">اسحبي القطعة يمين وشمال</div>
+</footer>
+<div id="code"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* the motion from the reference pin: one garment treated like a 3D object on a
+     technical stage - it sways, you can spin it with your finger, and it springs
+     back to centre. Callouts land one after another. */
+  var SWAY_DEG=10, SWAY_MS=7000;        // idle turntable sway
+  var DRAG_K=0.34, LIMIT=45;            // finger -> degrees
+  var STIFF=90, DAMP=14;                // spring back to 0
+  var CALL_MS=520, CALL_STAGGER=140, CALL_START=320;
+
+  var item=document.getElementById('item'), glow=document.getElementById('glow'),
+      shadow=document.getElementById('shadow');
+  var rot=0, vel=0, dragging=false, sx=0, base=0, raf=0, idle=true, t0=performance.now();
+
+  function draw(){
+    var sway = idle ? Math.sin((performance.now()-t0)/SWAY_MS*Math.PI*2)*SWAY_DEG : 0;
+    var r = rot + sway;
+    item.style.transform='rotateY('+r.toFixed(2)+'deg) rotateZ('+(r*0.05).toFixed(2)+'deg) translateZ(0)';
+    glow.style.opacity=String(0.75+Math.abs(r)/LIMIT*0.35);
+    shadow.style.transform='translateX('+(r*0.55).toFixed(1)+'px) scaleX('+(1-Math.abs(r)/260).toFixed(3)+')';
+  }
+  function loop(){
+    if(!dragging){
+      var a=-STIFF*rot-DAMP*vel;      // spring to 0, one soft overshoot
+      vel+=a*0.016; rot+=vel*0.016;
+      if(Math.abs(rot)<0.05 && Math.abs(vel)<0.6){ rot=0; vel=0; idle=true; draw(); raf=0; return; }
+    }
+    draw();
+    raf=requestAnimationFrame(loop);
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+
+  addEventListener('pointerdown',function(e){
+    dragging=true; idle=false; sx=e.clientX; base=rot; vel=0;
+    try{document.body.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    rot=Math.max(-LIMIT,Math.min(LIMIT,base+(e.clientX-sx)*DRAG_K));
+    draw();
+  });
+  function up(){ if(!dragging) return; dragging=false; kick(); }
+  addEventListener('pointerup',up);
+  addEventListener('pointercancel',up);
+
+  // callouts land one by one, then stay
+  ['c1','c2','c3'].forEach(function(id,k){
+    var el=document.getElementById(id);
+    setTimeout(function(){
+      el.style.transition='opacity 520ms cubic-bezier(.22,1,.36,1),transform 520ms cubic-bezier(.22,1,.36,1)';
+      el.style.opacity='1'; el.style.transform='translateY(0)';
+    }, CALL_START+k*CALL_STAGGER);
+  });
+
+  document.getElementById('codeb').addEventListener('click',function(){
+    document.getElementById('code').classList.toggle('on');
+  });
+  document.getElementById('code').textContent=
+    '/* item turntable */\n'+
+    'idle:  rotateY = sin(t / 7000ms * 2pi) * 10deg\n'+
+    '       rotateZ = rotateY * 0.05\n'+
+    'drag:  rotateY = clamp((x - startX) * 0.34, -45, 45)\n'+
+    'release: a = -90*rot - 14*vel   // spring, ~900ms, one soft overshoot\n'+
+    'shadow: translateX(rot*0.55) scaleX(1 - |rot|/260)\n'+
+    'callouts: opacity 0->1 + translateY 8->0, 520ms cubic-bezier(.22,1,.36,1),\n'+
+    '          stagger 140ms from 320ms';
+
+  draw();
+})();
+</script>
+</body>
+</html>
