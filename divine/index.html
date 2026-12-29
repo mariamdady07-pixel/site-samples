@@ -164,6 +164,8 @@
   .orderbox{background:#141414;border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;color:var(--cream-dim);max-height:200px;overflow:auto}
   .sheet .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
   .sheet .actions .btn{flex:1;min-width:150px}
+  .order-card .actions{display:flex;gap:8px;margin-top:12px}
+  .order-card .actions .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px;font-size:10px;letter-spacing:.08em}
   .hint{font-size:11.5px;color:#8f887d;line-height:1.6;margin-top:10px}
   .brandline{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
   .colours{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
@@ -599,8 +601,8 @@
         '<div class="ototal"><span>Total</span><b>'+money(order.total)+'</b></div>'+
         '<p class="hint" style="margin-top:14px">Paid by: '+esc(order.paymentLabel||order.payment)+'. Nothing is charged on this site — the boutique confirms price and shipping.</p>'+
         '<p class="hint">Delivering to: '+esc(order.customer.name)+' · '+esc(order.customer.phone)+' · '+esc(order.customer.city)+'</p>'+
-        '<div class="actions"><a class="btn ghost" href="shipping.html">Shipping</a><a class="btn ghost" href="returns.html">Returns &amp; exchange</a></div>'+
-        '<div class="actions"><a class="btn solid" href="'+IG+'" target="_blank" rel="noopener">Send to the boutique</a><a class="btn ghost" href="#">Keep shopping</a></div>'+
+        '<div class="actions"><a class="btn ghost" href="shipping.html">Shipping</a><a class="btn ghost" href="returns.html">Returns</a></div>'+
+        '<div class="actions"><a class="btn solid" href="'+IG+'" target="_blank" rel="noopener">Send to boutique</a><a class="btn ghost" href="#">Keep shopping</a></div>'+
       '</div>';
     $("home").className="off"; $("itemPage").className="page"; $("orderPage").className="page on";
     window.scrollTo(0,0);
