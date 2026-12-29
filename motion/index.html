@@ -24,7 +24,8 @@ body[data-item="p14"]{color:#2d1512}
 .wash{position:fixed;inset:-10% -10% -10% -10%;z-index:0;pointer-events:none;
   transition:opacity .9s cubic-bezier(.22,.61,.36,1);will-change:opacity}
 .wash::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(60% 40% at 50% 0%,rgba(255,255,255,.55),transparent 70%);}
+  background:radial-gradient(60% 40% at 50% 0%,rgba(255,255,255,.55),transparent 70%),
+             rgba(255,255,255,.20);}
 #washA{opacity:1}
 #washB{opacity:0}
 
@@ -70,7 +71,7 @@ h1{font-size:26px;line-height:1.15;margin:10px 2px 4px;font-weight:700;letter-sp
 .hang.on{animation-play-state:paused;transform:translateY(3px) scale(1.06);z-index:3}
 .hang.on img{filter:drop-shadow(0 14px 16px rgba(60,35,25,.24))}
 .hang.on::after{opacity:1}
-.hang.dim{opacity:.42;filter:saturate(.7)}
+.hang.dim{opacity:.52;filter:saturate(.85)}
 .hang.dim:active{opacity:.6}
 @keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
 
