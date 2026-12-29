@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Divine — الاستاند · نموذج حركة</title>
+<title>Divine — الشماعة · نموذج حركة</title>
 <meta name="theme-color" content="#f3e6e2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%236d1f33'/></svg>">
 <style>
@@ -121,13 +121,10 @@ h1{font-size:26px;line-height:1.15;margin:10px 2px 4px;font-weight:700;letter-sp
   box-shadow:0 0 0 1px rgba(0,0,0,.06);transition:background .25s,transform .25s}
 .dot.on{background:#fff;transform:scale(1.35)}
 
-.grabhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  pointer-events:none;transition:opacity .4s ease}
-.grabhint span{font-size:12px;padding:8px 14px;border-radius:99px;color:#fff;
-  background:rgba(25,15,15,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-  animation:breathe 2.6s ease-in-out infinite}
-.grabhint.off{opacity:0}
-@keyframes breathe{0%,100%{opacity:.75;transform:scale(.99)}50%{opacity:1;transform:scale(1.02)}}
+.grabhint{margin:12px 0 0;text-align:center;overflow:hidden;max-height:34px;
+  transition:opacity .45s ease,max-height .45s ease}
+.grabhint span{font-size:12px;opacity:.6;letter-spacing:.01em}
+.grabhint.off{opacity:0;max-height:0;margin-top:0}
 
 /* ---------- meta ---------- */
 .meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:16px 4px 0}
@@ -161,7 +158,6 @@ body[data-item="p14"]{--accent:#7d1f1c}
 @media (prefers-reduced-motion:reduce){
   .hang{animation:none}
   .stage.walking .frames,.stage.walking .shadow{animation:none}
-  .grabhint span{animation:none}
 }
 </style>
 </head>
@@ -176,7 +172,7 @@ body[data-item="p14"]{--accent:#7d1f1c}
     <div class="tag">نموذج حركة · تجريبي</div>
   </header>
 
-  <h1>الاستاند</h1>
+  <h1>الشماعة</h1>
   <p class="sub">دوسي على أي قطعة — تشوفيها على الموديل، وتلف بإيدك.</p>
 
   <div class="rack">
@@ -193,8 +189,8 @@ body[data-item="p14"]{--accent:#7d1f1c}
       <div class="dots" id="dots">
         <i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
       </div>
-      <div class="grabhint" id="grabhint"><span>اسحبي يمين وشمال</span></div>
     </div>
+    <div class="grabhint" id="grabhint"><span>اسحبي يمين وشمال — الموديل بيلف</span></div>
 
     <div class="meta">
       <div>
