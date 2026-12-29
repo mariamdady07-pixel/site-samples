@@ -278,7 +278,7 @@ body[data-item="p14"]{--accent:#7d1f1c}
     for(i=0;i<layers.length;i++){
       w=Math.cos((layers[i].a-a)*Math.PI/180);
       if(w<0)w=0;
-      w=Math.pow(w,1.15);
+      w=Math.pow(w,1.7);
       ws.push(w);sum+=w;
     }
     for(i=0;i<layers.length;i++){
@@ -399,7 +399,7 @@ body[data-item="p14"]{--accent:#7d1f1c}
     var t0=performance.now();
     (function step(now){
       var t=Math.min((now-t0)/2400,1);
-      apply(base+Math.sin(t*Math.PI*2)*11*(1-t*0.4));
+      apply(base+Math.sin(t*Math.PI*2)*6*(1-t*0.4));
       if(t<1&&stage.classList.contains("walking"))requestAnimationFrame(step);
     })(t0);
     walkTimer=setTimeout(stopWalk,2450);
