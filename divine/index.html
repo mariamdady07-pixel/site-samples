@@ -244,6 +244,8 @@
   .related h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,4vw,30px);margin:44px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
   .order-card{border:1px solid var(--line);padding:20px;background:#111}
   .order-card h1{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6vw,36px);margin:0 0 6px}
+  .nophoto,.imgph{display:flex;align-items:center;justify-content:center;background:#141414;border:1px dashed rgba(239,233,223,.28);color:var(--cream-dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;min-height:220px;padding:18px;text-align:center}
+  .imgph{min-height:0}
   .samplemark{display:inline-block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,106,.55);border-radius:999px;padding:4px 9px;margin-bottom:12px}
   .samplemark.inline{margin:0 0 0 10px;padding:2px 7px;font-size:8px;vertical-align:middle}
   .oref{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
@@ -789,7 +791,7 @@ window.DIVINE_AR = {
   "Questions? Message the boutique": "عندك سؤال؟ كلّمي البوتيك",
   "Your order is confirmed by the boutique before anything is charged. No card details are taken here.": "طلبك بيتأكد من البوتيك قبل أي دفع. مفيش بيانات كارت بتتاخد هنا.",
   /* --- bag, checkout and confirmation: strings that render after load --- */
-  "SAMPLE": "تجريبي", "Discount": "الخصم", "Size": "مقاس",
+  "SAMPLE": "تجريبي", "Photo coming from the boutique": "الصورة بتيجي من البوتيك", "Discount": "الخصم", "Size": "مقاس",
   "Load sample bag": "حمّلي شنطة تجريبية",
   "Two sample pieces, 0 EGP — nothing is charged.": "قطعتين تجريبيتين، ٠ جنيه — مفيش أي مبلغ بيتحصّل.",
   "Remove": "شيل",
@@ -919,6 +921,14 @@ window.DIVINE_AR_RULES = [
       for(var a in el.__enAttr){ el.setAttribute(a, el.__enAttr[a]); }
     }
   }
+  document.addEventListener("error", function(e){
+    var t = e.target;
+    if(!t || t.tagName !== "IMG" || t.__ph) return;
+    t.__ph = 1;
+    t.classList.add("imgph");
+    t.setAttribute("alt", T("Photo coming from the boutique"));
+    t.removeAttribute("src");
+  }, true);
   var mo = null;
   function watchDom(){
     if(LANG !== "ar" || mo || !window.MutationObserver) return;
@@ -1049,9 +1059,21 @@ window.DIVINE_AR_RULES = [
   function inCat(p, cat){ if(cat==="all") return true; var c=CATS.filter(function(x){return x.id===cat;})[0]; return c ? c.types.indexOf(p.type)>=0 : true; }
 
   var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 7a4 4 0 0 1 7 3.7C19 15.6 12 20 12 20z"/></svg>';
+  function firstPhoto(q){
+    var a = (q && q.images) || [];
+    for(var i=0;i<a.length;i++){ if(a[i]) return a[i]; }
+    var cs = (q && q.colours) || [];
+    for(var c=0;c<cs.length;c++){ var im=(cs[c].images||[]); for(var k=0;k<im.length;k++){ if(im[k]) return im[k]; } }
+    return "";
+  }
+  function brandPhoto(){
+    for(var i=0;i<products.length;i++){ var f=firstPhoto(products[i]); if(f) return f; }
+    return "";
+  }
+  function imgOf(q){ return firstPhoto(q) || brandPhoto(); }
   function card(p){
     var price = p.price!=null ? money(p.price)+'<em class="sptag">Sample price</em>' : "Price on request";
-    var img = (p.images && p.images[0]) || (p.colours && p.colours[0] && p.colours[0].images[0]) || "";
+    var img = imgOf(p);
     var colours = (p.colours && p.colours.length) ? '<span class="colours">'+p.colours.length+' colour'+(p.colours.length>1?'s':'')+'</span>' : '';
     return '<article class="card rv in">'+
       '<a class="ph" href="#item/'+p.id+'"><img src="'+img+'" alt="'+esc(p.name)+'" loading="lazy" width="640" height="800">'+
@@ -1166,7 +1188,7 @@ window.DIVINE_AR_RULES = [
       $("cartBody").innerHTML = keys.map(function(k){
         var it = cart[k], p = find(it.id); if(!p) return "";
         var meta = [p.type]; if(it.colour) meta.push(it.colour); if(it.size) meta.push("Size "+it.size);
-        return '<div class="line"><img src="'+((p.images&&p.images[0])||"")+'" alt="">'+
+        return '<div class="line"><img src="'+imgOf(p)+'" alt="">'+
           '<div class="info"><b>'+esc(p.name)+'</b><span>'+esc(meta.join(" · "))+'</span>'+
           '<div class="qty"><button data-dec="'+k+'">−</button><span>'+it.qty+'</span><button data-inc="'+k+'">+</button></div></div>'+
           '<button class="rm" data-rm="'+k+'">Remove</button></div>';
@@ -1283,7 +1305,8 @@ window.DIVINE_AR_RULES = [
   }
   function drawItem(p){
     var photos = photosFor(p);
-    var main = photos[itemState.img] || photos[0] || "";
+    if(!photos.length) photos = [imgOf(p)];
+    var main = photos[itemState.img] || photos[0] || imgOf(p);
     var related = products.filter(function(x){ return x.id!==p.id && (x.type===p.type || inCat(x, "all")); }).slice(0,4);
     var colourHtml = (p.colours && p.colours.length) ? (
       '<span class="opt-label">Colour'+(p.colours[itemState.colour]? ' · '+esc(p.colours[itemState.colour].name):'')+'</span><div class="swatches">'+
@@ -1300,7 +1323,9 @@ window.DIVINE_AR_RULES = [
       '<div class="item-head"><span class="brandline">DIVINE · '+p.type+'</span><h1>'+esc(p.name)+'</h1>'+
       '<p>'+esc(p.description||"")+'</p></div>'+
       '<div class="item-grid">'+
-        '<div><div class="gal-main"><img id="galMain" src="'+main+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"></div>'+
+        '<div><div class="gal-main">'+(main
+          ? '<img id="galMain" src="'+main+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'
+          : '<div class="nophoto" id="galMain"><span>'+esc(T("Photo coming from the boutique"))+'</span></div>')+'</div>'+
           (photos.length>1?'<div class="thumbs">'+photos.map(function(src,i){ return '<button class="'+(i===itemState.img?'on':'')+'" data-img="'+i+'"><img src="'+src+'" alt=""></button>'; }).join("")+'</div>':'')+
         '</div>'+
         '<div>'+
@@ -1319,7 +1344,7 @@ window.DIVINE_AR_RULES = [
         if(!st || !st.image) return '';
         var pieces = (st.pieces||[]).map(function(id){
           var q = find(id); if(!q) return '';
-          var im = (q.images && q.images[0]) || (q.colours && q.colours[0] && q.colours[0].images[0]) || '';
+          var im = imgOf(q);
           return '<a class="sp" href="#item/'+q.id+'"><img src="'+im+'" alt="'+esc(q.name)+'"><span><b>'+esc(q.name)+'</b><span>'+q.type+' · '+money(q.price)+'</span></span></a>';
         }).join("");
         return '<div class="styling"><h2>Styled by the house</h2><div class="sub">Shot by Divine — tap a piece to open it</div>'+
