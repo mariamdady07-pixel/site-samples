@@ -983,7 +983,7 @@ window.DIVINE_AR = {
 window.DIVINE_AR_RULES = [
   [/^(\d+) pieces?$/i, "$1 قطعة"],
   [/^(\d+) of (\d+)$/i, "$1 من $2"],
-  [/^(\d+) colour(s)?$/i, "$1 لون"],
+  [/^(\d+) colour(s)?$/i, "$1 ألوان"],
   [/^DIVINE · (.+)$/, function(m){ var t={"jacket":"جاكيت","coat":"بالطو","set":"طقم","co-ord":"طقم","corset":"كورسيه","top":"توب","blazer":"بليزر","dress":"فستان","jeans":"بنطلون","knit":"تريكو","look":"لوك"}; return "Divine · " + (t[m[1]] || m[1]); }],
   [/^Shipping to (.+)$/, "الشحن لـ $1"],
   [/^Delivering to: (.+)$/, "التوصيل لـ: $1"],
