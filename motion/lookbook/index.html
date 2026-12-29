@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Divine — The Line</title>
+<meta name="description" content="The Divine line: six looks standing in depth on the runway. Drag or scroll and the next look walks to the front.">
+<meta name="theme-color" content="#f7f2ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%235c1f2e'/><text x='16' y='23' font-family='Georgia,serif' font-size='18' fill='%23c9a86a' text-anchor='middle'>D</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--u:min(calc(100vw/1600),calc(100vh/900));--ink:#141414;--wine:#5c1f2e;--gold:#c9a86a;--paper:#f7f2ea;--deep:#e8dccd;--mid:#8f887d;--line:#e3d6c4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper)}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+.serif{font-family:"Playfair Display",Georgia,serif;font-weight:400}
+.wide{letter-spacing:.18em;text-transform:uppercase}
+.page{height:100svh;min-height:480px;display:grid;grid-template-rows:auto 1fr;background:var(--paper)}
+
+/* ---------- header ---------- */
+header{position:relative;z-index:6;background:var(--paper);padding:calc(18*var(--u)) calc(44*var(--u)) calc(14*var(--u))}
+.r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{font-family:"Playfair Display",Georgia,serif;font-size:calc(17*var(--u));letter-spacing:.34em;color:var(--wine)}
+.brand span{display:inline-block;padding-right:.34em}
+.tabs{display:flex;gap:calc(40*var(--u));font-size:calc(9.5*var(--u));letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+.tabs a{transition:color .25s}
+.tabs a:hover,.tabs .on{color:var(--ink)}
+.acct{justify-self:end;display:flex;align-items:center;gap:calc(20*var(--u));font-size:calc(9.5*var(--u));letter-spacing:.16em;text-transform:uppercase;color:var(--mid)}
+.acct a:hover{color:var(--ink)}
+.acct svg{width:calc(16*var(--u));height:calc(16*var(--u));fill:none;stroke:currentColor;stroke-width:1.4;display:block}
+
+/* ---------- stage ---------- */
+main{position:relative;display:grid;grid-template-columns:1fr calc(370*var(--u));min-height:0}
+.stage{position:relative;overflow:hidden;min-width:0;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:
+    radial-gradient(125% 85% at 74% -10%,#fdf9f3 0%,#f6ede1 42%,#eadfce 100%),
+    var(--paper)}
+.floor{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(228,214,196,.95) 0%,rgba(236,225,210,.45) 14%,transparent 30%)}
+.stage:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,rgba(247,242,234,.97) 0%,rgba(247,242,234,.62) 13%,rgba(247,242,234,.2) 30%,transparent 50%)}
+.stage:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(120,86,60,.10) 100%)}
+.line{position:absolute;inset:0;z-index:1}
+.lk{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter,opacity;cursor:none}
+.lk .frame{position:absolute;inset:0;overflow:hidden;border-radius:2px;background:#fbf6ee;padding:calc(6*var(--u));
+  border:calc(1*var(--u)) solid rgba(201,168,106,.55);
+  box-shadow:0 calc(26*var(--u)) calc(58*var(--u)) calc(-16*var(--u)) rgba(72,38,42,.45),0 0 0 calc(1*var(--u)) rgba(255,255,255,.5) inset}
+.lk img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
+.lk:after{content:"";position:absolute;left:5%;right:5%;bottom:-2.2%;height:3%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(74,44,48,.26),transparent)}
+.lk .cap{position:absolute;left:calc(6*var(--u));right:calc(6*var(--u));bottom:calc(6*var(--u));
+  padding:calc(46*var(--u)) calc(16*var(--u)) calc(15*var(--u));
+  background:linear-gradient(transparent,rgba(22,14,16,.35) 34%,rgba(22,14,16,.86));
+  color:#faf5ec;opacity:0;border-radius:0 0 1px 1px}
+.lk .cap i{display:block;font-style:normal;font-size:calc(8*var(--u));letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.lk .cap h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:calc(16*var(--u));line-height:1.25;margin-top:calc(5*var(--u))}
+
+.intro{position:absolute;z-index:4;left:calc(44*var(--u));top:calc(34*var(--u));width:calc(340*var(--u));pointer-events:none}
+.intro h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:calc(23*var(--u));line-height:1.2;letter-spacing:.02em;color:var(--wine)}
+.intro h2 em{font-style:italic;color:var(--ink)}
+.intro p{margin-top:calc(12*var(--u));font-size:calc(12.5*var(--u));line-height:1.7;color:var(--mid);max-width:calc(300*var(--u))}
+.tag{position:absolute;z-index:4;left:calc(44*var(--u));bottom:calc(40*var(--u))}
+.look{display:flex;align-items:baseline;gap:.45em;font-size:calc(26*var(--u));line-height:calc(34*var(--u));letter-spacing:.1em;
+  font-family:"Playfair Display",Georgia,serif;pointer-events:none;color:var(--ink)}
+.look .lb{font-family:Inter,sans-serif;font-size:calc(8.5*var(--u));letter-spacing:.28em;text-transform:uppercase;color:var(--mid)}
+.win{height:calc(34*var(--u));overflow:hidden;display:block}
+.roll{display:block;will-change:transform}
+.roll b{display:block;font-weight:400;height:calc(34*var(--u))}
+.look .tot{font-family:Inter,sans-serif;font-size:calc(9*var(--u));letter-spacing:.18em;color:var(--mid)}
+.shop{display:inline-block;margin-top:calc(12*var(--u));font-size:calc(9*var(--u));letter-spacing:.2em;text-transform:uppercase;
+  color:var(--wine);padding-bottom:calc(4*var(--u));border-bottom:1px solid rgba(92,31,46,.45)}
+.shop:hover{border-color:var(--wine)}
+.ring{position:absolute;z-index:5;left:0;top:0;width:calc(44*var(--u));height:calc(44*var(--u));
+  margin:calc(-22*var(--u)) 0 0 calc(-22*var(--u));border:calc(1.5*var(--u)) solid var(--wine);border-radius:99px;
+  pointer-events:none;opacity:0;transition:width .22s cubic-bezier(.2,.8,.2,1),height .22s cubic-bezier(.2,.8,.2,1),margin .22s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.ring.show{opacity:.85}
+.ring.drag{width:calc(80*var(--u));height:calc(32*var(--u));margin:calc(-16*var(--u)) 0 0 calc(-40*var(--u))}
+
+/* ---------- rail ---------- */
+.rail{position:relative;overflow:hidden;background:#f3ece1;border-left:calc(1*var(--u)) solid rgba(201,168,106,.35);min-height:0}
+.card{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;
+  padding:calc(16*var(--u)) calc(20*var(--u)) calc(16*var(--u));will-change:transform;background:#f3ece1}
+.card.alt{background:#fbf6ee}
+.fav{position:absolute;right:calc(20*var(--u));top:calc(20*var(--u));width:calc(20*var(--u));height:calc(20*var(--u));z-index:2;color:var(--wine);opacity:.55}
+.fav svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;transition:fill .2s,opacity .2s}
+.fav:hover{opacity:1}
+.fav[aria-pressed=true]{opacity:1}
+.fav[aria-pressed=true] svg{fill:#c9a86a;stroke:#a98545}
+.shot{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#efe4d5}
+.shot img{height:100%;width:auto;max-width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%;display:block}
+.meta{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:calc(10*var(--u))}
+.meta h3{font-weight:400;font-size:calc(8.5*var(--u));letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
+.meta span{display:block;grid-column:1;margin-top:calc(5*var(--u));font-size:calc(11*var(--u));color:var(--mid);letter-spacing:.02em}
+.meta i{font-style:normal}
+.add{grid-column:2;grid-row:1/3;width:calc(24*var(--u));height:calc(24*var(--u));position:relative;transition:transform .2s;color:var(--wine)}
+.add:before,.add:after{content:"";position:absolute;left:50%;top:50%;width:calc(13*var(--u));height:1px;margin:-.5px 0 0 calc(-6.5*var(--u));background:currentColor}
+.add:after{transform:rotate(90deg)}
+.add:hover{transform:rotate(90deg)}
+
+.wait{position:fixed;inset:0;z-index:9;background:var(--paper);transition:opacity .6s;pointer-events:none}
+.wait.gone{opacity:0}
+button:focus-visible,a:focus-visible,.stage:focus-visible{outline:1.5px solid var(--wine);outline-offset:3px}
+
+/* ---------- phone ---------- */
+@media (max-width:820px){
+  :root{--u:1px}
+  header{padding:13px 16px 11px}
+  .r1{grid-template-columns:1fr auto}
+  .tabs,.acct .hide-s{display:none}
+  .brand{font-size:14px;letter-spacing:.3em}
+  .acct{gap:12px;font-size:9px}
+  main{grid-template-columns:1fr;grid-template-rows:1fr 136px}
+  .stage{cursor:auto}.lk{cursor:auto}.ring{display:none}
+  .stage:before{background:linear-gradient(0deg,rgba(232,220,205,.92) 0%,rgba(236,225,210,.4) 10%,transparent 22%),
+                          linear-gradient(90deg,rgba(247,242,234,.9) 0%,transparent 22%)}
+  .intro{left:16px;top:14px;width:calc(100% - 32px)}
+  .intro h2{font-size:15px}
+  .intro p{display:none}
+  .lk .frame{border-width:1px;box-shadow:0 16px 32px -10px rgba(72,38,42,.45)}
+  .lk .cap{padding:22px 11px 10px}
+  .lk .cap i{font-size:7px}
+  .lk .cap h3{font-size:13px;margin-top:3px}
+  .tag{left:16px;bottom:14px}
+  .look{font-size:20px;line-height:26px;gap:.4em}
+  .look .lb{font-size:7.5px}
+  .win{height:26px}.roll b{height:26px}
+  .look .tot{font-size:8px}
+  .shop{margin-top:7px;font-size:8px;padding-bottom:3px}
+  .rail{border-left:0;border-top:1px solid rgba(201,168,106,.4)}
+  .card{width:118px;height:100%;padding:8px}
+  .card .fav{right:8px;top:8px;width:14px;height:14px}
+  .meta{margin-top:6px}
+  .meta h3{font-size:7px;letter-spacing:.12em}
+  .meta span{font-size:8px;margin-top:2px}
+  .meta .cw{display:none}
+  .card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .add{width:16px;height:16px}
+  .add:before,.add:after{width:9px;margin-left:-4.5px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="r1">
+      <a class="brand" href="../../divine/" aria-label="Divine">DIVINE<span></span></a>
+      <nav class="tabs wide" aria-label="Sections">
+        <a class="on" href="#" aria-current="page">The Line</a>
+        <a href="../../divine/">Boutique</a>
+        <a href="https://www.instagram.com/divineboutique.eg/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <div class="acct wide">
+        <a class="hide-s" href="https://www.instagram.com/divineboutique.eg/" target="_blank" rel="noopener">Ask</a>
+        <a href="../../divine/#bag" aria-label="Bag">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        </a>
+        <a href="../../divine/#bag">Bag (<span id="cart">0</span>)</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="stage" id="stage" tabindex="0" aria-label="The Divine line. Drag, scroll or use the arrow keys to walk the looks.">
+      <div class="floor"></div>
+      <div class="line" id="line"></div>
+      <div class="intro">
+        <h2 class="serif">New Season, <em>the line</em></h2>
+        <p>Six looks from the Divine rail, photographed as they hang. Small runs, cut close to the body. Sizes and price on request.</p>
+      </div>
+      <div class="tag">
+        <div class="look" aria-live="polite">
+          <span class="lb">Look</span>
+          <span class="win"><span class="roll" id="roll"></span></span>
+          <span class="tot">/ 06</span>
+        </div>
+        <a class="shop" href="../../divine/">Shop the look</a>
+      </div>
+      <div class="ring" id="ring" aria-hidden="true"></div>
+    </section>
+    <aside class="rail" id="rail" aria-label="Pieces in the line"></aside>
+  </main>
+</div>
+<div class="wait" id="wait"></div>
+<script>
+/* ---- the real Divine pieces, photographed on the rail ---- */
+const IMG = '../../divine/';
+const LOOKS = [
+  {f:'p01.webp', name:'Statement Wrap Jacket', col:'3 colourways'},
+  {f:'p04.webp', name:'Tweed Set',             col:'4 colourways'},
+  {f:'p05.webp', name:'Bow-Tie Tweed Dress',   col:'2 colourways'},
+  {f:'p06.webp', name:'Gold-Button Leather Co-ord', col:'3 colourways'},
+  {f:'p10.webp', name:'Sequin Fur-Trim Set',   col:'3 colourways'},
+  {f:'p20.webp', name:'Two-Tone Set',          col:'2 colourways'}
+];
+const N = LOOKS.length, FIRST = 1;
+let AR = .68;
+
+/* depth stops, d = -1 (leaving behind the rail) .. 5 (arriving out of the haze) */
+const D = {
+  wide: {KX:[1.52,.722,.492,.344,.234,.150,.085], KF:[1.12,.900,.784,.708,.653,.618,.590],
+         KH:[1.14,.830,.572,.434,.333,.257,.190], KB:[0,0,1.5,4,8,12,17], KO:[1,1,1,1,.86,.5,0]},
+  phone:{KX:[1.82,.585,.300,.160,.070,.000,-.070], KF:[1.04,.880,.800,.740,.690,.650,.610],
+         KH:[1.02,.780,.500,.360,.270,.210,.160], KB:[0,0,1.2,3.2,6.5,10.5,15], KO:[1,1,1,1,.88,.55,0]}
+};
+const KC = [0,1,.34,0,0,0,0];   /* caption opacity per depth */
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stage = $('stage'), rail = $('rail'), ring = $('ring'), roll = $('roll'), line = $('line');
+const wrap = (x,n) => ((x % n) + n) % n;
+const clamp = (x,a,b) => Math.min(b, Math.max(a, x));
+const pad2 = n => String(n).padStart(2,'0');
+
+/* the looks standing in the line */
+const looks = LOOKS.map((L,i) => {
+  const e = document.createElement('article');
+  e.className = 'lk'; e.dataset.i = i;
+  e.innerHTML = '<div class="frame"><img src="'+IMG+L.f+'" alt="'+L.name+'" loading="eager" decoding="async"></div>' +
+    '<div class="cap"><i>Look '+pad2(i+1)+'</i><h3>'+L.name+'</h3></div>';
+  line.append(e);
+  return {e, cap:e.querySelector('.cap'), f:'', o:'', c:''};
+});
+
+/* the rail of pieces, one per look */
+const cards = LOOKS.map((L,i) => {
+  const e = document.createElement('article');
+  e.className = 'card' + (i%2 ? ' alt' : '');
+  e.innerHTML = '<button class="fav" aria-pressed="false" aria-label="Save the '+L.name+'">' +
+      '<svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.5 9c0 6-8.5 11-8.5 11Z"/></svg></button>' +
+    '<span class="shot"><img src="'+IMG+L.f+'" alt="'+L.name+'" loading="lazy" decoding="async"></span>' +
+    '<div class="meta"><h3>'+L.name+'</h3><span><i class="cw">'+L.col+' · </i>Price on request</span>' +
+    '<button class="add" aria-label="Add the '+L.name+' to the bag"></button></div>';
+  rail.append(e);
+  return e;
+});
+for (let i = 0; i <= N; i++) {
+  const b = document.createElement('b');
+  b.textContent = pad2(FIRST + (i % N));
+  roll.append(b);
+}
+let cart = 0;
+rail.addEventListener('click', e => {
+  const f = e.target.closest('.fav');
+  if (f) f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true');
+  if (e.target.closest('.add')) $('cart').textContent = ++cart;
+});
+
+/* ---- sizing ---- */
+let W = 0, H = 0, base = 0, cardS = 0, phone = false, dirty = true, p = 0, target = 0, last = 0;
+function size(){
+  W = stage.clientWidth; H = stage.clientHeight;
+  phone = innerWidth <= 820;
+  AR = phone ? .60 : .68;
+  base = H * 1.15;
+  looks.forEach(m => { m.e.style.height = base + 'px'; m.e.style.width = (base*AR) + 'px'; });
+  cardS = phone ? 118 : rail.clientHeight / 3;
+  cards.forEach(c => c.style.height = phone ? '100%' : cardS + 'px');
+  dirty = true;
+}
+addEventListener('resize', size, {passive:true});
+
+/* ---- paint ---- */
+function paint(){
+  const T = phone ? D.phone : D.wide;
+  looks.forEach((m,i) => {
+    let d = wrap(i - p, N); if (d > N - 1) d -= N;
+    const k = clamp(d + 1, 0, 6), a = Math.floor(k), b = Math.min(6, a + 1), t = k - a;
+    const mix = A => A[a] + (A[b] - A[a]) * t;
+    const h = mix(T.KH) * H, s = h / base, w = h * AR;
+    const x = mix(T.KX) * W - w / 2, y = mix(T.KF) * H - h;
+    m.e.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+    const f = mix(T.KB) / s, fs = f < .2 ? 'none' : 'blur(' + f.toFixed(1) + 'px)', o = mix(T.KO).toFixed(3);
+    if (fs !== m.f) { m.f = fs; m.e.style.filter = fs; }
+    if (o !== m.o) { m.o = o; m.e.style.opacity = o; }
+    const c = mix(KC).toFixed(2);
+    if (c !== m.c) { m.c = c; m.cap.style.opacity = c; }
+    m.e.style.zIndex = 100 - Math.round(d * 10);
+  });
+  const all = cardS * N;
+  cards.forEach((c,i) => {
+    let o = wrap(i*cardS - p*cardS, all);
+    if (o > all - cardS) o -= all;
+    c.style.transform = phone ? 'translate3d(' + o.toFixed(1) + 'px,0,0)' : 'translate3d(0,' + o.toFixed(1) + 'px,0)';
+  });
+  roll.style.transform = 'translate3d(0,' + (-wrap(p, N) * roll.firstChild.offsetHeight).toFixed(1) + 'px,0)';
+}
+
+/* ---- the loop ---- */
+let mx = 0, my = 0, cx = 0, cy = 0, down = false, sx = 0, st = 0, moved = 0, wheelT = 0;
+function frame(now){
+  const dt = Math.min(50, now - last) || 16; last = now;
+  const was = p;
+  if (calm) p = target; else p += (target - p) * (1 - Math.exp(-dt * .0072));
+  if (Math.abs(target - p) < .0004) p = target;
+  if (p !== was || dirty) { dirty = false; paint(); }
+  cx += (mx - cx) * .32; cy += (my - cy) * .32;
+  ring.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+  requestAnimationFrame(frame);
+}
+const PULL = () => Math.max(140, W * .22);
+
+stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ring.classList.add('show'); });
+stage.addEventListener('pointerleave', () => ring.classList.remove('show'));
+stage.addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect();
+  mx = e.clientX - r.left; my = e.clientY - r.top;
+  if (!down) return;
+  const dx = e.clientX - sx;
+  moved = Math.max(moved, Math.abs(dx));
+  target = st + dx / PULL();
+});
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('a')) return;
+  down = true; sx = e.clientX; st = target; moved = 0;
+  stage.setPointerCapture(e.pointerId); ring.classList.add('drag');
+});
+function release(e){
+  if (!down) return;
+  down = false; ring.classList.remove('drag');
+  if (moved < 6) {
+    const hit = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && x.classList.contains('lk'));
+    if (hit) {
+      let d = Math.round(wrap(+hit.dataset.i - target, N));
+      if (d > 0 && d < N) target = Math.round(target) + d;
+    }
+  } else target = Math.round(target);
+}
+stage.addEventListener('pointerup', release);
+stage.addEventListener('pointercancel', release);
+stage.addEventListener('wheel', e => {
+  e.preventDefault();
+  target += clamp(e.deltaY + e.deltaX, -120, 120) / 420;
+  clearTimeout(wheelT);
+  wheelT = setTimeout(() => { target = Math.round(target); }, 150);
+}, {passive:false});
+addEventListener('keydown', e => {
+  if (['ArrowRight','ArrowDown'].includes(e.key)) { e.preventDefault(); target = Math.round(target) + 1; }
+  if (['ArrowLeft','ArrowUp'].includes(e.key)) { e.preventDefault(); target = Math.round(target) - 1; }
+});
+
+/* ---- start ---- */
+size(); paint(); requestAnimationFrame(frame);
+(function(){ const m = /look-(\d+)/.exec(location.hash); if (m) { const i = clamp(+m[1]-1, 0, N-1); p = target = i; paint(); } })();
+const show = () => { size(); paint(); $('wait').classList.add('gone'); };
+setTimeout(show, 900);
+Promise.all(LOOKS.slice(0,3).map(L => { const i = new Image(); i.src = IMG + L.f; return i.decode().catch(()=>{}); }))
+  .then(() => document.fonts.ready)
+  .then(show);
+</script>
+</body>
+</html>
