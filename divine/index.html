@@ -1332,7 +1332,7 @@ window.DIVINE_AR_RULES = [
       $("fRange").oninput = function(){ F.max = +this.value; $("fRangeVal").textContent = this.value + " " + cur; };
     } else {
       $("fPrice").innerHTML = '<input class="frange" type="range" min="0" max="100" value="100" disabled>'+
-        '<div class="frlab"><span>0 '+cur+'</span><span>—</span></div>'+
+        '<div class="frlab"><span>—</span><span>—</span></div>'+
         '<p class="fnote">'+T("Prices come from the boutique. The price filter starts working once they are added.")+'</p>';
     }
   }
