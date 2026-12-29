@@ -977,6 +977,7 @@ window.DIVINE_AR = {
   "Price on request": "السعر من البوتيك",
   "Sample price — prices come from the boutique. Nothing on this page is a price you pay.": "سعر تجريبي — الأسعار بتيجي من البوتيك. مفيش سعر على الصفحة دي بتدفعيه.",
   "Keep this reference — it is how the boutique finds your order.": "احتفظي بالرقم ده — البوتيك بيلاقي طلبك بيه.",
+  "Prices come from the boutique. The price filter starts working once they are added.": "الأسعار بتيجي من البوتيك، وفلتر السعر هيشتغل أول ما تتضاف.", "Two sample pieces — nothing is charged.": "قطعتين تجريبيتين — مفيش أي مبلغ بيتحصّل",
   "jacket": "جاكيت", "coat": "بالطو", "set": "طقم", "co-ord": "طقم", "corset": "كورسيه", "colour": "لون", "colours": "ألوان", "Save": "احفظي", "All colours": "كل الألوان",
   "top": "توب", "blazer": "بليزر", "dress": "فستان", "jeans": "بنطلون", "knit": "تريكو", "look": "لوك"
 };
@@ -1332,7 +1333,7 @@ window.DIVINE_AR_RULES = [
     } else {
       $("fPrice").innerHTML = '<input class="frange" type="range" min="0" max="100" value="100" disabled>'+
         '<div class="frlab"><span>0 '+cur+'</span><span>—</span></div>'+
-        '<p class="fnote">The boutique has not sent prices yet, so every piece sits at 0 '+cur+'. The range filter starts working the moment real prices are added.</p>';
+        '<p class="fnote">'+T("Prices come from the boutique. The price filter starts working once they are added.")+'</p>';
     }
   }
 
@@ -1355,7 +1356,7 @@ window.DIVINE_AR_RULES = [
     if(!keys.length){
       $("cartBody").innerHTML = '<p class="empty">Your bag is empty. Add a piece from the shop, or load a sample bag to try the whole flow.</p>'+
         '<div class="emptybox"><button class="btn solid block" id="loadSample" type="button">Load sample bag</button>'+
-        '<p class="hint">Two sample pieces, 0 EGP — nothing is charged.</p></div>';
+        '<p class="hint">'+T("Two sample pieces — nothing is charged.")+'</p></div>';
     } else {
       $("cartBody").innerHTML = keys.map(function(k){
         var it = cart[k], p = find(it.id); if(!p) return "";
