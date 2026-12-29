@@ -295,14 +295,14 @@ let mx = 0, my = 0, cx = 0, cy = 0, down = false, sx = 0, st = 0, moved = 0, whe
 function frame(now){
   const dt = Math.min(50, now - last) || 16; last = now;
   const was = p;
-  if (calm) p = target; else p += (target - p) * (1 - Math.exp(-dt * .0072));
-  if (Math.abs(target - p) < .0004) p = target;
+  if (calm || down) p = target; else p += (target - p) * (1 - Math.exp(-dt * .019));
+  if (Math.abs(target - p) < .001) p = target;
   if (p !== was || dirty) { dirty = false; paint(); }
   cx += (mx - cx) * .32; cy += (my - cy) * .32;
   ring.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
   requestAnimationFrame(frame);
 }
-const PULL = () => Math.max(140, W * .22);
+const PULL = () => Math.max(120, W * .19);
 
 stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ring.classList.add('show'); });
 stage.addEventListener('pointerleave', () => ring.classList.remove('show'));
@@ -336,7 +336,7 @@ stage.addEventListener('wheel', e => {
   e.preventDefault();
   target += clamp(e.deltaY + e.deltaX, -120, 120) / 420;
   clearTimeout(wheelT);
-  wheelT = setTimeout(() => { target = Math.round(target); }, 150);
+  wheelT = setTimeout(() => { target = Math.round(target); }, 90);
 }, {passive:false});
 addEventListener('keydown', e => {
   if (['ArrowRight','ArrowDown'].includes(e.key)) { e.preventDefault(); target = Math.round(target) + 1; }
