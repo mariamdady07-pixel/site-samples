@@ -80,13 +80,15 @@
         {
           "name": "Navy",
           "images": [
-            "c-p04-1.jpg"
+            "c-p04-1.jpg",
+            "c-p04-2.jpg"
           ]
         },
         {
           "name": "Burgundy",
           "images": [
-            "c-p04-3.jpg"
+            "c-p04-3.jpg",
+            "c-p04-4.jpg"
           ]
         },
         {
@@ -284,7 +286,9 @@
           "name": "Burgundy",
           "images": [
             "c-p13-1.jpg",
-            "c-p13-4.jpg"
+            "c-p13-2.jpg",
+            "c-p13-4.jpg",
+            "c-p13-6.jpg"
           ]
         },
         {
@@ -324,7 +328,9 @@
         {
           "name": "Red",
           "images": [
-            "c-p14-1.jpg"
+            "c-p14-1.jpg",
+            "c-p14-2.jpg",
+            "c-p14-6.jpg"
           ]
         },
         {
@@ -475,7 +481,8 @@
         {
           "name": "Orange",
           "images": [
-            "c-p20-1.jpg"
+            "c-p20-1.jpg",
+            "c-p20-2.jpg"
           ]
         },
         {
