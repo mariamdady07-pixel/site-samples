@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#f4f1ec">
+<title>ديفاين — الشماعة</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:#f4f1ec}
+  body{font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+       color:#1b1a18;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+  #stage{position:fixed;inset:0;overflow:hidden;
+         background:radial-gradient(120% 70% at 50% 8%,#fbf9f6 0%,#f4f1ec 45%,#eae5dd 100%)}
+  #rail{position:absolute;left:-4%;width:108%;top:0;height:auto;pointer-events:none;overflow:visible}
+  .piece{position:absolute;left:0;top:0;transform-origin:50% 0;will-change:transform;transform-style:preserve-3d}
+  .piece img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;
+             filter:drop-shadow(0 10px 14px rgba(70,55,42,.15))}
+  .piece .sh{position:absolute;inset:0;pointer-events:none}
+
+  header{position:fixed;inset:0 0 auto 0;z-index:5;padding:calc(env(safe-area-inset-top) + 16px) 18px 0;
+         display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+  .brand{font-size:12px;letter-spacing:.34em;font-weight:600;opacity:.7}
+  .hint{font-size:11px;line-height:1.6;opacity:.45;max-width:44%}
+
+  #head{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);z-index:5;text-align:center;
+        font-size:25px;font-weight:700;letter-spacing:-.01em;opacity:.9;pointer-events:none}
+  #cap{position:fixed;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 96px);z-index:5;text-align:center;
+       opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  #cap.on{opacity:1;transform:none}
+  #cap .n{font-size:16px;font-weight:600;letter-spacing:.01em}
+  #cap .m{font-size:11px;opacity:.5;margin-top:5px;letter-spacing:.08em}
+
+  #bar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:6;
+       background:#1b1a18;color:#f6f2ec;border-radius:20px;padding:14px 16px;
+       display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -16px rgba(30,22,16,.5)}
+  #bar .t{flex:1;min-width:0}
+  #bar .k{font-size:10px;letter-spacing:.18em;opacity:.5;margin-bottom:4px}
+  #bar .n{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #bar button{flex:none;border:0;background:#f6f2ec;color:#1b1a18;border-radius:99px;padding:11px 16px;
+              font:inherit;font-size:12.5px;font-weight:700}
+  #bar button:active{transform:scale(.96)}
+</style>
+</head>
+<body>
+<div id="stage"><svg id="wire" style="position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible"><path id="wirep" fill="none" stroke="#8d8578" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+
+<header>
+  <div class="brand">DIVINE</div>
+  <div class="hint">اسحبي الشماعة يمين وشمال<br>ودوسي على أي قطعة</div>
+</header>
+
+<div id="head">الشماعة</div>
+<div id="cap"><div class="n" id="cn">—</div><div class="m">ديفاين</div></div>
+
+<div id="bar">
+  <div class="t"><div class="k">القطعة</div><div class="n" id="bn">—</div></div>
+  <button type="button">أضيفي للسلة</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PIECES = [
+    {id:"p01", name:"معطف لف",              img:"assets/r-p01.webp"},
+    {id:"p02", name:"معطف فرو وجلد",        img:"assets/r-p02.webp"},
+    {id:"p03", name:"كورسيه بشراشيب",       img:"assets/r-p03.webp"},
+    {id:"p04", name:"طقم تويد",             img:"assets/r-p04.webp"},
+    {id:"p05", name:"فستان تويد",           img:"assets/r-p05.webp"},
+    {id:"p06", name:"طقم جلد بأزرار دهبي",  img:"assets/r-p06.webp"},
+    {id:"p07", name:"جاكيت كولّار قصير",    img:"assets/r-p07.webp"},
+    {id:"p08", name:"لوك قميص وجاكيت",      img:"assets/r-p08.webp"},
+    {id:"p10", name:"طقم سيكوين بفرو",      img:"assets/r-p10.webp"},
+    {id:"p13", name:"توب بأزرار صينية",     img:"assets/r-p13.webp"},
+    {id:"p14", name:"جاكيت جلد أنيمال",     img:"assets/r-p14.webp"},
+    {id:"p19", name:"توب بأكمام منفوخة",    img:"assets/r-p19.webp"}
+  ];
+  var ROW = PIECES.concat(PIECES);
+  var N = ROW.length;
+
+  /* physics — the published rail build's numbers */
+  var SWING_MAX=4.4, SW_OMEGA=9.2, SW_ZETA=0.42, SW_GAIN=0.085, SW_DELAY=0.028;
+  var RAIL_OMEGA=7.6, BREEZE_A=112, BREEZE_W=1.3;
+
+  var G={};
+  function geom(){
+    var W=innerWidth,H=innerHeight;
+    G.W=W;G.H=H;
+    G.railY=0.205*H;         // the rail line
+    G.sag=0.042*H;           // the wire's dip in the middle
+    G.iw=0.118*W;            // garment width on the rail
+    G.ih=G.iw*(4/3);
+    G.gap=0.066*W;           // spacing between hooks
+    G.span=Math.ceil((W*0.62)/G.gap); // how many fit either side
+    G.bigH=0.42*H;           // the lifted piece
+  }
+
+  var stage=document.getElementById('stage');
+  var els=[],swings=[],svel=[];
+  ROW.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='piece'; d.dataset.i=i; d.style.visibility='hidden';
+    var im=document.createElement('img'); im.src=p.img; im.alt=p.name; im.decoding='async';
+    d.appendChild(im); stage.appendChild(d); els.push(d); swings.push(0); svel.push(0);
+  });
+
+  function layout(){
+    geom();
+    var d=document.getElementById('wirep');
+    var y0=G.railY, sag=G.sag, W=G.W;
+    d.setAttribute('d','M -20 '+y0+' Q '+(W/2)+' '+(y0+2*sag)+' '+(W+20)+' '+y0);
+    document.getElementById('wire').setAttribute('height',String(y0+2*sag+6));
+    els.forEach(function(el){
+      el.style.width=G.iw+'px'; el.style.height=G.ih+'px';
+      el.style.marginLeft=(-G.iw/2)+'px';
+    });
+  }
+
+  /* ---- rail position in "piece" units; wraps endlessly ---- */
+  var pos=0, target=0, vel=0;
+  var clock=0, accHist=[], running=false, dragging=false;
+  var sel=-1, selAmt=0; // 0..1 lift of the selected piece
+
+  function wrap(u){ var h=N/2; u=((u%N)+N)%N; if(u>h)u-=N; return u; }
+
+  function paint(){
+    for(var k=0;k<els.length;k++){ els[k].style.visibility='hidden'; }
+    for(var i=0;i<els.length;i++){
+      var u=wrap(i-pos);
+      var el=els[i];
+      var x=u*G.gap;
+      var dist=Math.abs(x);
+      var vis=dist<G.W*0.60;
+      if(!vis){ if(el.style.visibility!=='hidden') el.style.visibility='hidden'; continue; }
+      if(el.style.visibility==='hidden') el.style.visibility='';
+      // the wire sags: pieces ride a shallow arc
+      var arc=G.sag*(1-Math.cos(Math.PI*Math.min(1,dist/(G.W*0.55))));
+      var y=G.railY+arc;
+      var sw=SWING_MAX*Math.tanh(swings[i]/SWING_MAX);
+      // how "lifted" this piece is (only the selected one)
+      var lift=(sel===i)?selAmt:0;
+      var sc=1+lift*((G.bigH/G.ih)-1);
+      var ty=y+lift*(G.H*0.40-G.railY-arc);
+      el.style.transform='translate3d('+(G.W/2+x).toFixed(2)+'px,'+ty.toFixed(2)+'px,0) '+
+                         'scale('+sc.toFixed(3)+') rotate('+sw.toFixed(3)+'deg)';
+      el.style.opacity=String(0.42+0.58*Math.max(0,1-dist/(G.W*0.60)));
+      el.style.zIndex=String(100-Math.round(dist)+ (lift>0.4?200:0));
+    }
+  }
+
+  function advance(dt){
+    dt=Math.min(dt,0.05);
+    var steps=Math.max(1,Math.ceil(dt/(1/240))), h=dt/steps;
+    for(var s=0;s<steps;s++){
+      clock+=h;
+      var prev=vel;
+      var acc=RAIL_OMEGA*RAIL_OMEGA*(target-pos)-2*RAIL_OMEGA*vel;
+      vel+=acc*h; pos+=vel*h;
+      if(pos>N){pos-=N;target-=N;} if(pos<-N){pos+=N;target+=N;}
+      var a=(vel-prev)/h;
+      accHist.push({t:clock,a:a}); if(accHist.length>2400) accHist.splice(0,600);
+      for(var i=0;i<N;i++){
+        var u=wrap(i-pos);
+        var drive=accAt(clock-Math.max(0,Math.abs(u))*SW_DELAY);
+        var breeze=BREEZE_A*Math.sin(clock*BREEZE_W+i*0.7)+BREEZE_A*0.3*Math.sin(clock*2.1+i*1.9);
+        var sa=-SW_OMEGA*SW_OMEGA*(swings[i]+SW_GAIN*drive)-2*SW_ZETA*SW_OMEGA*svel[i]+breeze;
+        svel[i]+=sa*h; swings[i]+=svel[i]*h;
+      }
+      // the lift eases in
+      var want=(sel>=0)?1:0;
+      selAmt+= (want-selAmt)*Math.min(1,h*7);
+    }
+  }
+  function accAt(t){ for(var k=accHist.length-1;k>=0;k--){ if(accHist[k].t<=t) return accHist[k].a; } return 0; }
+
+  var last=0;
+  function loop(now){
+    requestAnimationFrame(loop);
+    if(!last) last=now;
+    var dt=(now-last)/1000; last=now;
+    try{ advance(dt); paint(); }catch(e){}
+  }
+
+  /* interaction */
+  var capEl=document.getElementById('cap'), cn=document.getElementById('cn'), bn=document.getElementById('bn');
+  function pick(i){
+    sel=i; var p=PIECES[i%PIECES.length];
+    cn.textContent=p.name; bn.textContent=p.name;
+    capEl.classList.add('on');
+    if(i>=0){ // centre it
+      var u=wrap(i-pos); target=pos+u;
+    }
+  }
+  function clear(){ sel=-1; capEl.classList.remove('on'); }
+
+  var sx=0,sy=0,st=0,spos=0,moved=0;
+  stage.addEventListener('pointerdown',function(e){
+    dragging=true;sx=e.clientX;sy=e.clientY;st=Date.now();spos=target;moved=0;
+    try{stage.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    var dx=e.clientX-sx, dy=e.clientY-sy;
+    moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+    if(Math.abs(dx)>5){ target=spos+dx/G.gap; }
+  });
+  function up(e){
+    if(!dragging)return; dragging=false;
+    if(moved<9 && Date.now()-st<400){
+      var el=document.elementFromPoint(e.clientX,e.clientY);
+      var pc=el&&el.closest?el.closest('.piece'):null;
+      if(pc){ var i=parseInt(pc.dataset.i,10); if(i===sel) clear(); else pick(i); }
+      else clear();
+    } else {
+      target=Math.round(target); // snap a hook to centre
+      sel=-1; capEl.classList.remove('on');
+    }
+  }
+  stage.addEventListener('pointerup',up);
+  stage.addEventListener('pointercancel',up);
+  stage.addEventListener('wheel',function(e){
+    target+= (e.deltaY||e.deltaX)/90; e.preventDefault();
+  },{passive:false});
+
+  var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(layout,120);});
+  layout();
+  requestAnimationFrame(loop);
+  // a first nudge so the rail is alive on load
+  setTimeout(function(){ pos=-0.6; vel=1.4; target=0; },80);
+})();
+</script>
+</body>
+</html>
