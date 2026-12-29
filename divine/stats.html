@@ -95,8 +95,8 @@ function render(){
     '<div class="tiles">' + tiles.map(function(t){
       return '<div class="tile"><span>'+t[0]+'</span><b>'+t[1]+'</b></div>';
     }).join("") + '</div>'+
-    '<p class="muted">Orders per page view: '+conv+'% · counters started '+(s.since ? new Date(s.since).toLocaleString() : "—")+
-      ' · last activity '+(s.last ? new Date(s.last).toLocaleString() : "—")+'</p>'+
+    '<p class="muted">Orders per page view: '+conv+'% · counters started '+(s.since ? new Date(s.since).toLocaleString("en-GB") : "—")+
+      ' · last activity '+(s.last ? new Date(s.last).toLocaleString("en-GB") : "—")+'</p>'+
     '<div class="panel"><h2>Most-viewed pieces</h2>'+
       (top.length ? '<table><tr><th>Piece</th><th>Views</th></tr>'+top.map(function(t){
         return '<tr><td>'+(NAMES[t.id] || t.id)+'<div class="bar" style="width:'+Math.round(t.n/max*100)+'%"></div></td><td>'+t.n+'</td></tr>';
@@ -104,7 +104,7 @@ function render(){
     '</div>'+
     '<div class="panel"><h2>Last orders on this device</h2>'+
       (last.length ? '<table><tr><th>Reference</th><th>Total</th><th>Governorate</th><th>When</th></tr>'+last.map(function(o){
-        return '<tr><td>'+o.number+'</td><td>'+o.total+' EGP</td><td>'+((o.customer&&o.customer.city)||"—")+'</td><td>'+new Date(o.at).toLocaleString()+'</td></tr>';
+        return '<tr><td>'+o.number+'</td><td>'+o.total+' EGP</td><td>'+((o.customer&&o.customer.city)||"—")+'</td><td>'+new Date(o.at).toLocaleString("en-GB")+'</td></tr>';
       }).join("")+'</table>' : '<div class="empty" style="margin-top:10px">No orders placed on this device yet. The order itself still reaches the boutique on WhatsApp — this list is only this browser\'s copy.</div>')+
     '</div>';
 }

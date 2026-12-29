@@ -190,6 +190,7 @@
   .hint{font-size:11.5px;color:#8f887d;line-height:1.6;margin-top:10px}
   .brandline{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
   .colours{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+  .gridnote{max-width:1280px;margin:0 auto 16px;padding:0 22px;font-size:11.5px;line-height:1.6;color:var(--cream-dim)}
   .priceline{display:flex;flex-direction:column;gap:2px}
   .priceline span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
   .addlink{margin-top:6px;background:transparent;border:0;border-bottom:1px solid rgba(239,233,223,.35);color:var(--cream);
@@ -515,6 +516,7 @@
     <button class="fbtn" id="openFilters"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M6 12h12M10 18h4"/></svg> Filter <i id="fcount"></i></button>
     <span class="fcount" id="shopCount2"></span>
   </div>
+  <p class="gridnote">Sample price — every piece is 0 EGP on this sample. The boutique sets the real price for each piece.</p>
   <div class="grid" id="grid"></div>
 
   <div class="benefits rv">
@@ -740,8 +742,8 @@ window.DIVINE_AR = {
   "The boutique confirms": "البوتيك يأكد", "They confirm the total, shipping and delivery date with you before anything is charged, then it ships or you collect from a boutique.": "بيأكدوا معاكي الإجمالي والشحن وميعاد التسليم قبل أي دفع، وبعدين بيتبعت أو تستلمي من الفرع.",
   /* contact */
   "Visit & Contact": "زورينا أو كلّمينا", "Two boutiques": "فرعين",
-  "El Ekbal": "الإقبال", "Reach us": "أرقامنا", "25 El Ekbal St.": "٢٥ شارع الإقبال",
-  "next to McDonald’s": "جنب ماكدونالدز", "15 Mostafa Kamel St.": "١٥ شارع مصطفى كامل",
+  "El Ekbal": "الإقبال", "Reach us": "أرقامنا", "25 El Ekbal St.": "25 شارع الإقبال",
+  "next to McDonald’s": "جنب ماكدونالدز", "15 Mostafa Kamel St.": "15 شارع مصطفى كامل",
   /* going live */
   "Going live": "لما الموقع يشتغل",
   "This is a working design concept. The interface and the buying flow are ready to hand over. Going live means connecting the catalogue to the boutique's stock, and setting up the confirmation and payment channel with the boutique — the design and the pages stay as they are.": "ده نموذج تصميم شغّال. الواجهة ومسار الشراء جاهزين للتسليم. التشغيل معناه ربط الكتالوج بمخزون البوتيك، وتجهيز قناة التأكيد والدفع مع البوتيك — أما التصميم والصفحات فبتفضل زي ما هي.",
@@ -764,7 +766,7 @@ window.DIVINE_AR = {
   "Your bag": "شنطتك", "Total": "الإجمالي", "Continue to order": "كمّلي الطلب",
   "Your bag is empty. Add a piece from the shop, or load a sample bag to try the whole flow.": "شنطتك فاضية. ضيفي قطعة من المتجر، أو حمّلي شنطة تجريبية لتجربة المسار كله.",
   "Load sample bag": "حمّلي شنطة تجريبية",
-  "Two sample pieces, 0 EGP — nothing is charged.": "قطعتين تجريبيتين، ٠ جنيه — مفيش أي مبلغ بيتحصّل.",
+  "Two sample pieces, 0 EGP — nothing is charged.": "قطعتين تجريبيتين، 0 جنيه — مفيش أي مبلغ بيتحصّل.",
   "You build the bag here, send the summary, and the boutique confirms the total, shipping and delivery date before anything is charged.": "إنتي بتجمّعي الشنطة هنا، وتبعتي الملخّص، والبوتيك يأكد الإجمالي والشحن وميعاد التسليم قبل أي دفع.",
   "Approx. with delivery": "تقريبًا مع التوصيل", "Estimate": "تقديري",
   "Choose a governorate": "اختاري المحافظة",
@@ -824,7 +826,7 @@ window.DIVINE_AR = {
   "One confirmation channel agreed with the boutique: WhatsApp, or an order sheet that logs every order.": "قناة تأكيد واحدة متفق عليها مع البوتيك: واتساب، أو شيت طلبات بيسجّل كل طلب.",
   "Arabic and English wording reviewed with the boutique before launch, with both languages kept in step.": "الصياغة بالعربي والإنجليزي بتتراجع مع البوتيك قبل الإطلاق، والنسختين بيمشوا مع بعض.", "Photo coming from the boutique": "الصورة بتيجي من البوتيك", "Discount": "الخصم", "Size": "مقاس",
   "Load sample bag": "حمّلي شنطة تجريبية",
-  "Two sample pieces, 0 EGP — nothing is charged.": "قطعتين تجريبيتين، ٠ جنيه — مفيش أي مبلغ بيتحصّل.",
+  "Two sample pieces, 0 EGP — nothing is charged.": "قطعتين تجريبيتين، 0 جنيه — مفيش أي مبلغ بيتحصّل.",
   "Remove": "شيل",
   "Total": "الإجمالي",
   "Delivery": "التوصيل",
@@ -834,8 +836,8 @@ window.DIVINE_AR = {
   "Estimated per governorate — confirmed by the boutique": "التقدير لكل محافظة — البوتيك بيأكده",
   "Delivering to": "التوصيل لـ",
   "Place your order": "أكملي طلبك",
-  "1 Details & payment": "١ البيانات والدفع",
-  "2 Confirmation": "٢ التأكيد",
+  "1 Details & payment": "1 البيانات والدفع",
+  "2 Confirmation": "2 التأكيد",
   "Full name": "الاسم بالكامل",
   "Mobile (WhatsApp)": "الموبايل (واتساب)",
   "City / governorate": "المحافظة",
@@ -870,6 +872,14 @@ window.DIVINE_AR = {
   "Shipping to": "الشحن لـ",
   "set by governorate": "بيتحدد بالمحافظة",
   "What you get": "إيه اللي بتاخديه",
+  "To be confirmed by the boutique": "الإجمالي بيتأكد من البوتيك",
+  "Order saved": "الطلب اتحفظ",
+  "WhatsApp opens with the whole order written out — reference, pieces, colours and your delivery details. If you don't press send there, the boutique doesn't have it yet.": "واتساب بيفتح وفيه الطلب كله مكتوب — الرقم والقطع والألوان وبيانات التوصيل. لو ما ضغطتيش إرسال هناك، البوتيك لسه ما استلمهوش.",
+  "Quote this reference when you message the boutique.": "اذكري الرقم ده لما تكلمي البوتيك.",
+  "The boutique has not received it yet. Copy it and send it to them.": "البوتيك لسه ما استلمهوش. انسخي الطلب وابعتيه ليهم.",
+  "WhatsApp opened with your order. If you didn't press send, the boutique doesn't have it yet.": "واتساب اتفتح وفيه طلبك. لو ما ضغطتيش إرسال، البوتيك لسه ما استلمهوش.",
+  "Price on request": "السعر من البوتيك",
+  "Sample price — every piece is 0 EGP on this sample. The boutique sets the real price for each piece.": "سعر تجريبي — كل قطعة 0 جنيه في النموذج ده. السعر الحقيقي البوتيك هو اللي بيحدده لكل قطعة.",
   "Keep this reference — it is how the boutique finds your order.": "احتفظي بالرقم ده — البوتيك بيلاقي طلبك بيه.",
   "jacket": "جاكيت", "coat": "بالطو", "set": "طقم", "co-ord": "طقم", "corset": "كورسيه",
   "top": "توب", "blazer": "بليزر", "dress": "فستان", "jeans": "بنطلون", "knit": "تريكو", "look": "لوك"
@@ -1080,7 +1090,7 @@ window.DIVINE_AR_RULES = [
     }catch(e){}
   }
   function divineTrack(name, data, id){
-    stat(name === "ViewContent" ? "item_view" : name === "AddToCart" ? "add_to_bag" : name === "InitiateCheckout" ? "begin_checkout" : name === "Purchase" ? "order" : name, id);
+    stat(name === "ViewContent" ? "item_view" : name === "AddToCart" ? "add_to_bag" : name === "InitiateCheckout" ? "begin_checkout" : (name === "Purchase" || name === "OrderRequest") ? "order" : name, id);
     try{
       var PIXEL = {ViewContent:1, AddToCart:1, InitiateCheckout:1};
       if(PIXEL[name]){
@@ -1092,7 +1102,11 @@ window.DIVINE_AR_RULES = [
   function find(id){ for(var i=0;i<products.length;i++){ if(products[i].id===id) return products[i]; } return null; }
   function save(){ try{ localStorage.setItem("divine_cart_v2", JSON.stringify(cart)); }catch(e){} }
   function count(){ var n=0; for(var k in cart){ n += cart[k].qty; } return n; }
-  function total(){ var t=0; for(var k in cart){ var p=find(cart[k].id); if(p && p.price!=null) t += p.price*cart[k].qty; } return t; }
+  /* A 0 EGP price is a placeholder, not a price. If any line has no real price the total is
+     unknown, and the site says so rather than printing a number the boutique never set. */
+  function total(){ var t=0, unknown=false; for(var k in cart){ var p=find(cart[k].id); if(p && p.price!=null && p.price>0) t += p.price*cart[k].qty; else unknown=true; } return unknown ? null : t; }
+  function totalText(){ var t=total(); return t==null ? T("To be confirmed by the boutique") : money(t); }
+  function clearBag(){ cart={}; save(); renderCart(); }
   function toast(m){ var t=$("toast"); t.textContent=m; t.className="toast on"; setTimeout(function(){ t.className="toast"; },1800); }
   function esc(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
   function fallbackCopy(txt, done){
@@ -1128,7 +1142,9 @@ window.DIVINE_AR_RULES = [
   }
   function imgOf(q){ return firstPhoto(q) || brandPhoto(); }
   function card(p){
-    var price = p.price!=null ? money(p.price)+'<em class="sptag">Sample price</em>' : "Price on request";
+    /* the boutique has not given prices, so the card never shows 0 EGP: one note above the
+       grid says the prices are sample, and every card says price on request. */
+    var price = (p.price!=null && p.price>0) ? money(p.price)+'<em class="sptag">Sample price</em>' : T("Price on request");
     var img = imgOf(p);
     var colours = (p.colours && p.colours.length) ? '<span class="colours">'+p.colours.length+' colour'+(p.colours.length>1?'s':'')+'</span>' : '';
     return '<article class="card rv in">'+
@@ -1140,7 +1156,7 @@ window.DIVINE_AR_RULES = [
         '<a class="brandline" href="#item/'+p.id+'">DIVINE · '+p.type+'</a>'+
         '<h3><a href="#item/'+p.id+'">'+esc(p.name)+'</a></h3>'+
         '<div class="priceline"><span>'+price+'</span>'+colours+'</div>'+
-        '<div class="sizesline">'+T("Sizes")+' <b>'+((p.sizes&&p.sizes.length)? p.sizes.join(" · ") : T("on request"))+'</b></div>'+
+        ((p.sizes&&p.sizes.length) ? '<div class="sizesline">'+T("Sizes")+' <b>'+p.sizes.join(" · ")+'</b></div>' : '')+
         (stockOf(p.id) ? '<span class="stocktag">'+esc(stockOf(p.id))+'</span>' : '')+
         '<button class="addlink" data-add="'+p.id+'">Add to bag</button>'+
       '</div></article>';
@@ -1257,10 +1273,10 @@ window.DIVINE_AR_RULES = [
     }
     var t = total();
     $("totalLabel").textContent = "Total";
-    $("totalValue").textContent = n ? money(t) : T("No pieces yet");
+    $("totalValue").textContent = n ? (t==null ? T("To be confirmed by the boutique") : money(t)) : T("No pieces yet");
     var srate = bagGov ? rateFor(bagGov) : null;
     if($("approxRow")){
-      if(n && srate != null){ $("approxRow").style.display = "flex"; $("approxValue").textContent = money(t + srate); }
+      if(n && srate != null && t != null){ $("approxRow").style.display = "flex"; $("approxValue").textContent = money(t + srate); }
       else { $("approxRow").style.display = "none"; }
     }
     $("checkoutBtn").disabled = !n;
@@ -1469,7 +1485,12 @@ window.DIVINE_AR_RULES = [
   /* ---------- checkout ---------- */
   function orderNumber(){
     var d=new Date();
-    return "DV-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(Math.floor(Math.random()*9000)+1000);
+    var base = "DV-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+    var used = [];
+    try{ used = JSON.parse(localStorage.getItem("divine_orders")||"[]").map(function(o){ return o.number; }); }catch(e){}
+    var n;
+    do{ n = base + "-" + String(Math.floor(Math.random()*9000)+1000); } while(used.indexOf(n) >= 0);
+    return n;
   }
   function paymentMethods(){
     var pay = CFG.payment || {}; var m=[];
@@ -1491,7 +1512,7 @@ window.DIVINE_AR_RULES = [
       var meta=[T(p.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
       return '<div class="srow"><span>'+esc(p.name)+' <i>×'+it.qty+' · '+esc(meta.join(", "))+'</i></span><b>'+(p.price!=null?money(p.price*it.qty):"—")+'</b></div>';
     }).join("");
-    return '<div class="summary">'+rows+'<div class="srow stotal"><span>'+n+' piece'+(n===1?'':'s')+'</span><b>'+money(total())+'</b></div></div>';
+    return '<div class="summary">'+rows+'<div class="srow stotal"><span>'+n+' piece'+(n===1?'':'s')+'</span><b>'+totalText()+'</b></div></div>';
   }
   function openCheckout(){
     if(!count()) return;
@@ -1577,9 +1598,11 @@ window.DIVINE_AR_RULES = [
       try{ var all=JSON.parse(localStorage.getItem("divine_orders")||"[]"); all.push(order); localStorage.setItem("divine_orders", JSON.stringify(all)); saved = true; }catch(e){ saved = false; }
       if(!saved){ toast("This device blocked saving the order — your bag is kept, so nothing is lost. Try again."); return; }
       if(submitBtn){ submitBtn.disabled = true; }
-      order.sheet = postOrder(order);
-      divineTrack("OrderRequest", {value:order.total, num_items:items.reduce(function(a,b){return a+b.qty;},0), currency:cur, content_ids:items.map(function(i){return i.id;})});
-      cart={}; save(); renderCart(); closeCart();
+      order.sheet = postOrder(order) ? "dispatched" : "failed";
+      try{ var all2=JSON.parse(localStorage.getItem("divine_orders")||"[]"); for(var i2=0;i2<all2.length;i2++){ if(all2[i2].number===order.number) all2[i2].sheet = order.sheet; } localStorage.setItem("divine_orders", JSON.stringify(all2)); }catch(e){}
+      divineTrack("OrderRequest", {num_items:items.reduce(function(a,b){return a+b.qty;},0), currency:cur, content_ids:items.map(function(i){return i.id;})});
+      /* the bag is kept until the order has actually left the device: copied or sent. */
+      closeCart();
       location.hash = "order/"+num;
     };
   }
@@ -1593,7 +1616,7 @@ window.DIVINE_AR_RULES = [
       L.push(it.qty + " x " + it.name + (meta ? " — " + meta : "") + " — " + money((it.price||0) * it.qty));
     });
     L.push("");
-    L.push("Total " + money(order.total));
+    L.push("Total: " + (order.total==null ? "to be confirmed by the boutique" : money(order.total)));
     if(order.shipping != null) L.push("Shipping to " + order.customer.city + ": " + money(order.shipping));
     if(order.discount) L.push("Discount " + (order.discountLabel || "") + ": -" + money(order.discount));
     L.push("Payment: " + (order.paymentLabel || order.payment));
@@ -1634,31 +1657,32 @@ window.DIVINE_AR_RULES = [
     if(!order){ location.hash=""; return; }
     var items = order.items.map(function(it){
       var meta=[T(it.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
-      return '<div class="oitem"><img src="'+it.image+'" alt=""><div class="oi"><b>'+esc(it.name)+'</b><span>'+esc(meta.join(" · "))+'</span><span>Qty '+it.qty+' · '+(it.price!=null?money(it.price*it.qty):"—")+'</span></div></div>';
+      return '<div class="oitem"><img src="'+esc(it.image)+'" alt=""><div class="oi"><b>'+esc(it.name)+'</b><span>'+esc(meta.join(" · "))+'</span><span>Qty '+it.qty+' · '+(it.price!=null?money(it.price*it.qty):"—")+'</span></div></div>';
     }).join("");
     $("orderPage").innerHTML =
       '<a class="backlink" href="#">'+T("← Back to the shop")+'</a>'+
       '<div class="order-card">'+
         '<span class="samplemark">'+T("SAMPLE")+'</span>'+
-        '<h1>'+T("Order request sent")+'</h1>'+
+        '<h1>'+T("Order saved")+'</h1>'+
         '<div class="oref">'+T("Reference")+' '+esc(order.number)+'</div>'+
         '<p class="hint" style="margin-top:8px">'+T("The boutique will confirm the total, shipping and delivery date. Nothing has been paid.")+'</p>'+
         items+
         '<div class="srow"><span>'+T("Shipping")+'</span><b>'+(order.shipping!=null?money(order.shipping):T("Calculated by the boutique"))+'</b></div>'+
         (order.discount? '<div class="srow"><span>'+T("Discount")+' '+esc(order.discountLabel||"")+'</span><b>−'+money(order.discount)+'</b></div>':'')+
-        '<div class="ototal"><span>'+T("Total")+'</span><b>'+money(order.total)+'</b></div>'+
+        '<div class="ototal"><span>'+T("Total")+'</span><b>'+(order.total==null ? T("To be confirmed by the boutique") : money(order.total))+'</b></div>'+
         '<div class="srow payrow"><span>'+T("Payment")+'</span><b>'+
           (order.payment==="cod" ? T("Cash on delivery — agreed with the boutique on confirmation")
                                  : esc(T(order.paymentLabel||order.payment)))+'</b></div>'+
         '<p class="hint">'+T("Delivering to")+': '+esc(order.customer.name)+' · '+esc(order.customer.phone)+' · '+esc(tv(order.customer.city))+'</p>'+
         '<div class="actions"><a class="btn ghost" href="shipping.html">'+T("Shipping")+'</a><a class="btn ghost" href="returns.html">'+T("Returns")+'</a></div>'+
         '<p class="hint" style="margin-top:14px">'+T("Shipping is quoted to your governorate before you pay, and exchange is arranged with the boutique on the same thread.")+'</p>'+
-        '<p class="hint">'+T("Keep this reference — it is how the boutique finds your order.")+'</p>'+
+        '<p class="hint">'+T("Quote this reference when you message the boutique.")+'</p>'+
         (waLink(order)
           ? '<a class="btn solid block" id="waOrder" href="'+waLink(order)+'" target="_blank" rel="noopener" style="margin-top:4px">'+T("Send this order on WhatsApp")+'</a>'+
-            '<p class="hint" style="margin-top:8px">'+T("Opens WhatsApp with the whole order written out — reference, pieces, sizes, total and your delivery details. Press send there and the boutique has it.")+'</p>'
+            '<p class="hint" style="margin-top:8px">'+T("WhatsApp opens with the whole order written out — reference, pieces, colours and your delivery details. If you don't press send there, the boutique doesn't have it yet.")+'</p>'
           : '<button class="btn solid block" id="copyOrder" type="button">'+T("Copy the order for WhatsApp")+'</button>'+
-            '<p class="hint" style="margin-top:8px">'+T("The boutique's WhatsApp number is a slot to fill at handover — until then, copy the order and send it to them on Instagram.")+'</p>')+
+            '<p class="hint" id="orderState" style="margin-top:8px">'+T("The boutique has not received it yet. Copy it and send it to them.")+'</p>'+
+            '<p class="hint" style="margin-top:6px">'+T("The boutique's WhatsApp number is a slot to fill at handover — until then, copy the order and send it to them on Instagram.")+'</p>')+
         '<div class="actions"><a class="btn ghost" href="'+IG+'" target="_blank" rel="noopener">'+T("Message the boutique")+'</a>'+
           (waLink(order) ? '<button class="btn ghost" id="copyOrder" type="button">'+T("Copy the summary")+'</button>' : '')+'</div>'+
         '<div class="actions"><a class="btn ghost" href="#">'+T("Keep shopping")+'</a></div>'+
@@ -1742,7 +1766,8 @@ window.DIVINE_AR_RULES = [
     m.setAttribute("content", desc);
     var c = document.querySelector('link[rel="canonical"]');
     if(!c){ c = document.createElement("link"); c.setAttribute("rel","canonical"); document.head.appendChild(c); }
-    c.setAttribute("href", SITE);
+    /* the canonical is the page being looked at, not always the shop root */
+    c.setAttribute("href", SITE + (/^#item\//.test(location.hash || "") ? location.hash : ""));
   }
   function setProductSchema(p){
     var old = document.getElementById("productSchema");
@@ -1847,11 +1872,35 @@ window.DIVINE_AR_RULES = [
         $("grid").innerHTML = '<p class="empty">The catalogue is offline right now.</p>';
       }
     }
+    function getJSON(url, ms){
+      var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function(){ ctl.abort(); }, ms || 5000) : null;
+      var opts = {cache:"no-store"};
+      if(ctl) opts.signal = ctl.signal;
+      return fetch(url, opts).then(function(r){
+        if(timer) clearTimeout(timer);
+        if(!r.ok) throw new Error(url + " " + r.status);
+        return r.json();
+      }).then(function(d){
+        if(timer) clearTimeout(timer);
+        return d;
+      }).catch(function(err){
+        if(timer) clearTimeout(timer);
+        console.warn("[divine] could not load " + url + ":", err && err.message ? err.message : err);
+        throw err;
+      });
+    }
     var jobs = [];
     try{
-      jobs.push(fetch("products.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){ if(d && d.products) prod = d; }).catch(function(){}));
-      jobs.push(fetch("branddata.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){ if(d && typeof d === "object") brand = d; }).catch(function(){}));
-    }catch(e){}
+      jobs.push(getJSON("products.json", 5000).then(function(d){
+        var list = Array.isArray(d) ? d : (d && d.products);
+        if(Array.isArray(list)) prod = {products:list};
+      }).catch(function(){}));
+      jobs.push(getJSON("branddata.json", 5000).then(function(d){
+        var bd = Array.isArray(d) ? null : d;
+        if(bd && typeof bd === "object") brand = bd;
+      }).catch(function(){}));
+    }catch(e){ console.warn("[divine] data fetch could not start:", e); }
     if(!jobs.length){ ready(); return; }
     Promise.all(jobs).then(ready, ready);
   })();
