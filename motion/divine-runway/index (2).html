@@ -554,38 +554,37 @@
 </style>
 
 <style>
-/* her direction: framed hero, blurred next peek, no autonomous motion */
-.rw__hero{left:0!important;right:0!important;margin:0!important;transform:none!important;animation:dvFade .8s ease both}
-.rw__hero.is-on{z-index:5}
-.rw__figure{margin-left:auto!important;margin-right:auto!important;width:calc(100vw - 44px)!important;max-width:calc(100vw - 44px)!important;height:auto!important;transition:none!important}
+/* her direction: hero in a white frame, blurred next peek, template handles the glide */
+.rw__stage{--rw-hx:50%!important}
+.rw__hero{position:absolute}
+.rw__hero:not(.is-on){z-index:1!important}
+.rw__hero.is-on{z-index:9!important}
 .rw__model{filter:none!important}
 .rw__hero.is-on .rw__model{opacity:1!important;filter:none!important}
-.rw__hero.is-on .rw__figure{filter:none!important;opacity:1!important;transform:none!important}
-.rw__hero:not(.is-on) .rw__figure{filter:blur(6px) saturate(.9)!important;opacity:.6!important;transition:none!important}
-.rw__hero.dv-next .rw__figure{transform:translateX(96px) scale(.94)!important}
-.rw__hero.dv-prev .rw__figure{transform:translateX(-96px) scale(.94)!important}
+.rw__hero.is-on .rw__figure{filter:none!important;opacity:1!important}
+.rw__figure{transition:transform .5s cubic-bezier(.22,.8,.2,1),opacity .35s ease!important}
+.rw__hero.is-on .rw__figure{transform:none!important}
+.rw__hero.dv-prev:not(.is-on) .rw__figure{transform:translateX(-102%) scale(.96)!important}
+.rw__hero.dv-next:not(.is-on) .rw__figure{transform:translateX(102%) scale(.96)!important}
+.rw__hero:not(.is-on) .rw__figure{filter:blur(6px) saturate(.9)!important;opacity:.6!important}
 .rw__hero:not(.is-on) .rw__pins,.rw__hero:not(.is-on) .rw__zoom{opacity:0!important;visibility:hidden!important}
 .dv-swipe i{animation:none!important;opacity:.8}
-.dv-swipe{bottom:-6px!important;opacity:.55!important}
+.dv-swipe{bottom:8px!important;opacity:.55!important}
 .rw__add,.rw__cta,.rw__picker,.rw__bundle{display:none!important}
 img[data-model-image]{transition:none!important}
-@keyframes dvOpen{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes dvOpen{from{opacity:0}to{opacity:1}}
 @keyframes dvFade{from{opacity:0}to{opacity:1}}
-.rw__heroes{animation:dvOpen 1s cubic-bezier(.16,.84,.28,1) both}
+.rw__heroes{animation:dvOpen .9s ease both}
 @media (prefers-reduced-motion:reduce){.rw__heroes{animation:none!important}}
-/* location strip, motion restored, waits for the first drag */
-.dv-strip{border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4;overflow:hidden;background:#0d0d0d;margin-top:12px}
+
+/* location strip */
+.dv-strip{border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4;overflow:hidden;background:#0d0d0d;margin-top:10px}
 .dv-strip-track{display:flex;width:max-content;padding:11px 0;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:#d8cfc0;animation:dvStrip 26s linear infinite;animation-play-state:paused}
 .dv-strip.is-live .dv-strip-track{animation-play-state:running}
 .dv-strip-track span{display:inline-flex;align-items:center;white-space:nowrap;padding:0 22px}
 .dv-strip-track span:before{content:"◆";color:#c8a24a;font-size:7px;margin-right:22px}
 @keyframes dvStrip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.dv-strip-track{animation:none!important}}
-/* hero above the fold on first screen */
-.rw__head{padding:10px 20px 2px!important}
-.rw__title{font-size:24px!important;line-height:1.05!important}
-.rw__head p,.rw__head .rw__sub,.rw__head .rw__lede{font-size:12px!important;margin:2px 0 0!important;line-height:1.35!important}
-.rw__stage{height:560px!important;min-height:0!important;max-height:560px!important}
 </style>
 <link rel="preload" as="image" href="../../divine/p01.webp"><link rel="preload" as="image" href="../../divine/p04.webp"><link rel="preload" as="image" href="../../divine/p05.webp"><link rel="preload" as="image" href="../../divine/p06.webp"><link rel="preload" as="image" href="../../divine/p10.webp">
 </head><body><header class="site-header"><a href="./" class="brand" aria-label="Divine home" style="font-weight:600;letter-spacing:.28em;font-size:13px;text-decoration:none;color:inherit">DIVINE</a><nav aria-label="Main navigation"><a href="./" aria-current="page">Lookbook</a></nav><button id="open-bag" style="display:none" aria-hidden="true" tabindex="-1"></button></header><main><runway-section
@@ -2643,7 +2642,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
       heroes.forEach(function(h){var f=h.querySelector('.rw__figure'); if(!f) return;
         var r=f.getBoundingClientRect(); var d=Math.abs((r.x+r.width/2)-innerWidth/2);
         if(d<bd){bd=d;best=h;}});
-      if(best){ best.classList.add('is-on'); return; }
+      if(best){ heroes.forEach(function(h){ if(h!==best) h.classList.remove('is-on'); }); best.classList.add('is-on'); return; }
     }
     if(a===last) return;
     last=a;
@@ -2660,5 +2659,19 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
     var go=function(){strip.classList.add('is-live'); if(stage){stage.removeEventListener('pointerup',go); stage.removeEventListener('keyup',go);} };
     if(stage){stage.addEventListener('pointerup',go); stage.addEventListener('keyup',go);}}
 })();
+</script>
+<style id="dv-inset">
+.rw__stage{height:632px!important;max-height:632px!important}
+.rw__figure{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;height:auto!important;margin-left:auto!important;margin-right:auto!important}
+.rw__hero{bottom:42px!important}
+.rw__hero.dv-next:not(.is-on) .rw__figure{transform:translateX(99%) scale(.97)!important}
+.rw__hero.dv-prev:not(.is-on) .rw__figure{transform:translateX(-99%) scale(.97)!important}
+.rw__walk{bottom:34px!important}
+.dv-strip{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:1700!important;height:22px!important}
+</style>
+<script>
+(function(){function m(){try{var s=document.querySelector('.dv-strip'),g=document.querySelector('.rw__stage');if(s&&g&&s.parentElement!==g){g.appendChild(s);}}catch(e){}}
+if(document.readyState!=='loading')m();else document.addEventListener('DOMContentLoaded',m);
+setTimeout(m,1200);setTimeout(m,3000);})();
 </script>
 </body></html>
