@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#f4f1ec">
+<title>ديفاين — الشماعة (3D)</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:#f4f1ec}
+  body{font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+       color:#1b1a18;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+  #stage{position:fixed;inset:0;background:radial-gradient(120% 70% at 50% 8%,#fbf9f6 0%,#f4f1ec 45%,#eae5dd 100%)}
+  #stage canvas{display:block}
+  header{position:fixed;inset:0 0 auto 0;z-index:5;padding:calc(env(safe-area-inset-top) + 16px) 18px 0;
+         display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+  .brand{font-size:12px;letter-spacing:.34em;font-weight:600;opacity:.7}
+  .hint{font-size:11px;line-height:1.6;opacity:.45;max-width:44%}
+  #head{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);z-index:5;text-align:center;
+        font-size:25px;font-weight:700;letter-spacing:-.01em;opacity:.9;pointer-events:none}
+  #cap{position:fixed;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 96px);z-index:5;text-align:center;
+       opacity:0;pointer-events:none}
+  #cap .n{font-size:16px;font-weight:600}
+  #cap .m{font-size:11px;opacity:.5;margin-top:5px;letter-spacing:.08em}
+  #bar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:6;
+       background:#1b1a18;color:#f6f2ec;border-radius:20px;padding:14px 16px;
+       display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -16px rgba(30,22,16,.5)}
+  #bar .t{flex:1;min-width:0}
+  #bar .k{font-size:10px;letter-spacing:.18em;opacity:.5;margin-bottom:4px}
+  #bar .n{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #bar button{flex:none;border:0;background:#f6f2ec;color:#1b1a18;border-radius:99px;padding:11px 16px;
+              font:inherit;font-size:12.5px;font-weight:700}
+  #bar button:active{transform:scale(.96)}
+  #err{position:fixed;inset:auto 12px 90px 12px;z-index:9;font-size:11px;color:#8a3b2e;display:none}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<header><div class="brand">DIVINE</div>
+<div class="hint">اسحبي الشماعة يمين وشمال<br>ودوسي على أي قطعة</div></header>
+<div id="head">الشماعة</div>
+<div id="cap"><div class="n" id="cn">—</div><div class="m">ديفاين</div></div>
+<div id="bar"><div class="t"><div class="k">القطعة</div><div class="n" id="bn">—</div></div>
+<button type="button">أضيفي للسلة</button></div>
+<div id="err"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var PIECES=[
+ {id:"p01",name:"معطف لف",img:"assets/c-p01.webp"},
+ {id:"p02",name:"معطف فرو وجلد",img:"assets/c-p02.webp"},
+ {id:"p03",name:"كورسيه بشراشيب",img:"assets/c-p03.webp"},
+ {id:"p04",name:"طقم تويد",img:"assets/c-p04.webp"},
+ {id:"p05",name:"فستان تويد",img:"assets/c-p05.webp"},
+ {id:"p06",name:"طقم جلد بأزرار دهبي",img:"assets/c-p06.webp"},
+ {id:"p07",name:"جاكيت كولّار قصير",img:"assets/c-p07.webp"},
+ {id:"p08",name:"لوك قميص وجاكيت",img:"assets/c-p08.webp"},
+ {id:"p10",name:"طقم سيكوين بفرو",img:"assets/c-p10.webp"},
+ {id:"p13",name:"توب بأزرار صينية",img:"assets/c-p13.webp"},
+ {id:"p14",name:"جاكيت جلد أنيمال",img:"assets/c-p14.webp"},
+ {id:"p19",name:"توب بأكمام منفوخة",img:"assets/c-p19.webp"}
+];
+var CYCLE=PIECES.length, SLOTS=CYCLE*2;   // two copies so the seam stays off screen
+var SPACING=0.215, ARC=0.30, WIRE_Y=1.62, DIP=0.10, PH=0.60;
+var YAW=-0.62;
+
+var stage=document.getElementById('stage');
+var W=innerWidth, H=innerHeight;
+var renderer, scene, camera, group, meshes=[];
+try{
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+}catch(e){
+  document.getElementById('err').style.display='block';
+  document.getElementById('err').textContent='WebGL مش شغال على المتصفح ده';
+  return;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.setSize(W,H);
+stage.appendChild(renderer.domElement);
+
+scene=new THREE.Scene();
+camera=new THREE.PerspectiveCamera(50,W/H,0.1,60);
+camera.position.set(0,1.50,4.60);
+camera.lookAt(0,1.05,0);
+
+scene.add(new THREE.AmbientLight(0xffffff,1.0));
+var dl=new THREE.DirectionalLight(0xffffff,0.25); dl.position.set(-2,3,4); scene.add(dl);
+
+group=new THREE.Group(); scene.add(group);
+
+var loader=new THREE.TextureLoader();
+var CROSS=0.0;
+for(var s=0;s<SLOTS;s++){
+  var p=PIECES[s%CYCLE];
+  var geo=new THREE.PlaneGeometry(PH*0.75,PH);
+  var tex=loader.load(p.img);
+  tex.anisotropy=4; tex.minFilter=THREE.LinearFilter;
+  var mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide});
+  var m=new THREE.Mesh(geo,mat);
+  m.userData={slot:s,piece:p};
+  group.add(m); meshes.push(m);
+}
+
+/* the wire: a catenary-ish curve drawn as a thin tube */
+(function wire(){
+  var pts=[];
+  for(var x=-2.6;x<=2.6;x+=0.06) pts.push(new THREE.Vector3(x, wireY(x)+0.005, arcZ(x)));
+  var g=new THREE.BufferGeometry().setFromPoints(pts);
+  var mat=new THREE.LineBasicMaterial({color:0x3c3730});
+  scene.add(new THREE.Line(g,mat));
+  // hooks: a tiny sphere at each hanger so the hanger reads as hanging on the wire
+})();
+function arcZ(x){ return -ARC*Math.pow(x/2.2,2); }
+function wireY(x){ return WIRE_Y - DIP*(1-Math.pow(Math.min(1,Math.abs(x)/2.6),2)); }
+
+var pos=SLOTS/2, target=pos, vel=0;
+var selSlot=-1, selAmt=0;
+var dragging=false, sx=0, spos=0, moved=0, st=0;
+
+function pxPerUnit(){
+  var d=camera.position.z;
+  return W/(2*Math.tan(camera.fov*Math.PI/360)*d*(W/H));
+}
+function paint(){
+  for(var k=0;k<meshes.length;k++){
+    var m=meshes[k], s=m.userData.slot;
+    var d=s-pos;
+    d=d-SLOTS*Math.round(d/SLOTS);
+    var x=d*SPACING;
+    var isSel=(s===selSlot);
+    var lift=isSel?selAmt:0;
+    var z=arcZ(x)+lift*0.75;
+    var y=wireY(x)-PH/2*(1+lift*0.30)+lift*0.10;
+    var ang=YAW+Math.atan2(-2*ARC*x/(2.2*2.2),1);
+    m.position.set(x,y,z);
+    m.rotation.y=ang*(1-lift);
+    m.scale.setScalar(1+lift*0.42);
+    var edge=Math.max(0,1-Math.abs(x)/2.0);
+    m.visible=Math.abs(x)<2.4;
+    m.material.opacity=(0.86+0.14*edge)*(1-0.85*lift*0);
+    m.renderOrder=isSel?10:0;
+  }
+}
+function advance(dt){
+  var want=(selSlot>=0)?1:0;
+  selAmt+=(want-selAmt)*(1-Math.exp(-dt*4.6));
+  if(!dragging){
+    var om=5.0, ze=0.85;
+    var acc=om*om*(target-pos)-2*ze*om*vel;
+    vel+=acc*dt; pos+=vel*dt;
+  }
+}
+var last=0;
+function loop(t){
+  requestAnimationFrame(loop);
+  if(!last) last=t;
+  var dt=Math.min((t-last)/1000,0.05); last=t;
+  advance(dt); paint(); renderer.render(scene,camera);
+}
+
+/* interaction */
+var ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
+stage.addEventListener('pointerdown',function(e){
+  dragging=true; sx=e.clientX; spos=target; moved=0; st=Date.now();
+  try{stage.setPointerCapture(e.pointerId);}catch(_){}
+});
+stage.addEventListener('pointermove',function(e){
+  if(!dragging) return;
+  var dx=e.clientX-sx; moved=Math.max(moved,Math.abs(dx));
+  if(Math.abs(dx)>3){
+    target=spos-dx/(pxPerUnit()*SPACING);
+    pos=target; vel=0;
+  }
+});
+function up(e){
+  if(!dragging) return; dragging=false;
+  if(moved<9 && Date.now()-st<450){
+    ndc.x=(e.clientX/W)*2-1; ndc.y=-(e.clientY/H)*2+1;
+    ray.setFromCamera(ndc,camera);
+    var hit=ray.intersectObjects(meshes,false);
+    if(hit.length){
+      var m=hit[0].object, s=m.userData.slot;
+      if(s===selSlot){ clearSel(); } else { select(s); }
+    } else clearSel();
+  } else {
+    target=Math.round(target); vel=0;
+    if(selSlot>=0){ selSlot=-1; }
+  }
+}
+stage.addEventListener('pointerup',up);
+stage.addEventListener('pointercancel',up);
+stage.addEventListener('wheel',function(e){
+  target+=(e.deltaY||e.deltaX)/90; pos=target; e.preventDefault();
+},{passive:false});
+
+var capEl=document.getElementById('cap'), cn=document.getElementById('cn'), bn=document.getElementById('bn');
+function select(s){
+  selSlot=s;
+  var p=PIECES[s%CYCLE];
+  cn.textContent=p.name; bn.textContent=p.name;
+  capEl.style.transition='opacity .28s ease'; capEl.style.opacity='1';
+  var d=s-pos; d=d-SLOTS*Math.round(d/SLOTS);
+  target=pos+d; vel=0;
+}
+function clearSel(){
+  selSlot=-1; capEl.style.opacity='0';
+}
+
+addEventListener('resize',function(){
+  W=innerWidth; H=innerHeight;
+  camera.aspect=W/H; camera.updateProjectionMatrix();
+  renderer.setSize(W,H);
+});
+
+/* the row drifts a little on load so it reads as alive, then stops */
+setTimeout(function(){ pos=SLOTS/2-0.4; target=SLOTS/2; vel=0.6; },60);
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
