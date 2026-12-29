@@ -603,7 +603,7 @@
       <div class="fbrand">DIVINE</div>
       <p>An Alexandria house for statement pieces. Styled and shot in-house, sent across Egypt.</p>
       <div class="social">
-        <a id="igFoot" href="https://www.instagram.com/divineboutique.eg/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg></a>
+        <a id="igFoot" dir="ltr" href="https://www.instagram.com/divineboutique.eg/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg></a>
         <a href="https://maps.app.goo.gl/BWW4mVb2BhtRWBua7" target="_blank" rel="noopener" aria-label="Boutiques on the map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 1 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg></a>
       </div>
     </div>
@@ -633,7 +633,7 @@
       <ul>
         <li><a href="#house">The house</a></li>
         <li><a href="#contact">Boutiques</a></li>
-        <li><a id="igFoot2" href="https://www.instagram.com/divineboutique.eg/" target="_blank" rel="noopener">@divineboutique.eg</a></li>
+        <li><a id="igFoot2" dir="ltr" href="https://www.instagram.com/divineboutique.eg/" target="_blank" rel="noopener">@divineboutique.eg</a></li>
       </ul>
     </div>
   </div>
@@ -719,6 +719,11 @@ window.DIVINE_AR = {
   "The Shop": "المتجر", "Search pieces": "دوّري على قطعة", "Filter": "فلترة",
   "Newest": "الأحدث", "Price: low to high": "السعر: من الأقل للأعلى", "Price: high to low": "السعر: من الأعلى للأقل",
   "Piece or type": "قطعة أو نوع", "Category": "الفئة", "Size": "المقاس", "Colour": "اللون", "Price": "السعر", "Qty": "الكمية",
+  "More from the house": "كمان من البيت",
+  "Transfer to the boutique wallet, then send the order number.": "حوّلي على محفظة البوتيك، وبعدين ابعتي رقم الطلب.",
+  "Cash on delivery": "الدفع عند الاستلام",
+  "Pay the courier when the order arrives.": "بتدفعي للمندوب لما الطلب يوصل.",
+  "The boutique's WhatsApp number is a slot to fill at handover — until then, copy the order and send it to them on Instagram.": "رقم واتساب البوتيك بيتحط وقت التسليم — لحد ساعتها انسخي الطلب وابعتيه ليهم على إنستجرام.",
   "Clear all": "امسحي الكل", "Show results": "اعرضي النتايج",
   "All": "الكل", "Outerwear": "جاكيتات ومعاطف", "Sets": "أطقم", "Tops": "توبات", "Dresses": "فساتين",
   "Bottoms": "بناطيل", "Other": "تانية",
@@ -1009,6 +1014,8 @@ window.DIVINE_AR_RULES = [
   }
   function applyLang(next, push){
     LANG = next;
+    /* money() and the rendered labels read LANG, so re-render what is on screen */
+    try{ if(products && products.length){ renderGrid(); renderCart(); if($("itemPage") && $("itemPage").className.indexOf("on")>=0) route(); } }catch(e){}
     try{ localStorage.setItem("divine_lang", next); }catch(e){}
     var html = document.documentElement;
     html.setAttribute("lang", next === "ar" ? "ar" : "en");
@@ -1497,7 +1504,8 @@ window.DIVINE_AR_RULES = [
     var pay = CFG.payment || {}; var m=[];
     m.push({id:"card", label:(pay.card&&pay.card.label)||"Card (Visa / Mastercard)",
       note:(pay.enabled?"Pay securely on the gateway.":((pay.card&&pay.card.note)||"Coming soon — card payment is not live yet.")), usable:!!pay.enabled});
-    if(!pay.wallet || pay.wallet.enabled!==false) m.push({id:"wallet", label:(pay.wallet&&pay.wallet.label)||"E-wallet (Vodafone Cash / InstaPay)", note:"Transfer to the boutique wallet, then send the order number.", usable:true});
+    var walletReady = !!(pay.wallet && (pay.wallet.vodafoneCash || pay.wallet.instapay));
+    if((!pay.wallet || pay.wallet.enabled!==false) && walletReady) m.push({id:"wallet", label:(pay.wallet&&pay.wallet.label)||"E-wallet (Vodafone Cash / InstaPay)", note:"Transfer to the boutique wallet, then send the order number.", usable:true});
     if(!pay.cod || pay.cod.enabled!==false) m.push({id:"cod", label:(pay.cod&&pay.cod.label)||"Cash on delivery", note:"Pay the courier when the order arrives.", usable:true});
     return m;
   }
@@ -1535,8 +1543,8 @@ window.DIVINE_AR_RULES = [
         '<div class="field"><label>Address</label><textarea name="address" rows="2"></textarea></div>'+
         '<div class="field"><label>Notes</label><textarea name="note" rows="2"></textarea></div>'+
         '<div class="payhead">Payment method</div>'+
-        methods.map(function(m){
-          return '<label class="pm'+(m.usable?'':' off')+'"><input type="radio" name="pm" value="'+m.id+'"'+(m.usable?'':' disabled')+(m.id==="cod"?' checked':'')+'><span><b>'+m.label+'</b><i>'+m.note+'</i></span></label>';
+        methods.filter(function(m){ return m.usable; }).map(function(m){
+          return '<label class="pm"><input type="radio" name="pm" value="'+m.id+'"'+(m.id==="cod"?' checked':'')+'><span><b>'+T(m.label)+'</b><i>'+T(m.note)+'</i></span></label>';
         }).join("")+
         '<div class="trust"><span>No account needed</span><span>Delivery all over Egypt</span><a href="#returns" data-info="returns">Returns &amp; exchange</a><a href="#shipping" data-info="shipping">Shipping</a><span>No card details stored here</span></div>'+
         '<div class="actions"><button class="btn solid" type="submit">Place order</button><button class="btn ghost" type="button" id="cancelModal">Back to bag</button></div>'+
