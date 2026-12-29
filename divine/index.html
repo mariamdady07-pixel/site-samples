@@ -870,6 +870,7 @@ window.DIVINE_AR = {
   "Shipping to": "الشحن لـ",
   "set by governorate": "بيتحدد بالمحافظة",
   "What you get": "إيه اللي بتاخديه",
+  "Keep this reference — it is how the boutique finds your order.": "احتفظي بالرقم ده — البوتيك بيلاقي طلبك بيه.",
   "jacket": "جاكيت", "coat": "بالطو", "set": "طقم", "co-ord": "طقم", "corset": "كورسيه",
   "top": "توب", "blazer": "بليزر", "dress": "فستان", "jeans": "بنطلون", "knit": "تريكو", "look": "لوك"
 };
@@ -1039,7 +1040,7 @@ window.DIVINE_AR_RULES = [
   var myReviews = {};
   try { myReviews = JSON.parse(localStorage.getItem("divine_reviews") || "{}") || {}; } catch(e){ myReviews = {}; }
   var $ = function(id){ return document.getElementById(id); };
-  function money(n){ return n==null ? "—" : n.toLocaleString("en-US") + " " + (LANG==="ar" ? "ج.م" : cur); }
+  function money(n){ return n==null ? "" : n.toLocaleString("en-US") + " " + (LANG==="ar" ? "ج.م" : cur); }
   /* ---- stock badge slot: driven only by branddata.json -> stock[productId] ---- */
   function stockOf(id){
     var st = (BD.stock || {})[id];
@@ -1081,8 +1082,11 @@ window.DIVINE_AR_RULES = [
   function divineTrack(name, data, id){
     stat(name === "ViewContent" ? "item_view" : name === "AddToCart" ? "add_to_bag" : name === "InitiateCheckout" ? "begin_checkout" : name === "Purchase" ? "order" : name, id);
     try{
-      if(window.fbq) window.fbq("track", name, data || {});
-      if(window.ttq) window.ttq.track(name === "Purchase" ? "CompletePayment" : name, data || {});
+      var PIXEL = {ViewContent:1, AddToCart:1, InitiateCheckout:1};
+      if(PIXEL[name]){
+        if(window.fbq) window.fbq("track", name, data || {});
+        if(window.ttq) window.ttq.track(name, data || {});
+      }
     }catch(e){}
   }
   function find(id){ for(var i=0;i<products.length;i++){ if(products[i].id===id) return products[i]; } return null; }
@@ -1090,7 +1094,7 @@ window.DIVINE_AR_RULES = [
   function count(){ var n=0; for(var k in cart){ n += cart[k].qty; } return n; }
   function total(){ var t=0; for(var k in cart){ var p=find(cart[k].id); if(p && p.price!=null) t += p.price*cart[k].qty; } return t; }
   function toast(m){ var t=$("toast"); t.textContent=m; t.className="toast on"; setTimeout(function(){ t.className="toast"; },1800); }
-  function esc(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function esc(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
   function fallbackCopy(txt, done){
     var ta = document.createElement("textarea");
     ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
@@ -1359,7 +1363,7 @@ window.DIVINE_AR_RULES = [
     var photos = photosFor(p);
     if(!photos.length) photos = [imgOf(p)];
     var main = photos[itemState.img] || photos[0] || imgOf(p);
-    var related = products.filter(function(x){ return x.id!==p.id && (x.type===p.type || inCat(x, "all")); }).slice(0,4);
+    var related = products.filter(function(x){ return x.id!==p.id && x.type===p.type; }).slice(0,4);
     var colourHtml = (p.colours && p.colours.length) ? (
       '<span class="opt-label">'+T("Colour")+(p.colours[itemState.colour]? ' · '+esc(tv(p.colours[itemState.colour].name)):'')+'</span><div class="swatches">'+
       p.colours.map(function(c,i){
@@ -1403,7 +1407,7 @@ window.DIVINE_AR_RULES = [
           '<div class="style-grid"><div class="style-look"><img src="'+st.image+'" alt="Divine styling"><span class="lbl">The look</span></div>'+
           '<div class="style-pieces">'+pieces+'</div></div></div>';
       })()+
-      '<div class="related"><h2>More from the house</h2><div class="grid">'+related.map(card).join("")+'</div></div>';
+      (related.length>1 ? '<div class="related"><h2>More from the house</h2><div class="grid">'+related.map(card).join("")+'</div></div>' : '');
     var addBtn = $("itemAdd");
     addBtn.onclick = function(){ add(p.id, (p.colours&&p.colours.length)?p.colours[itemState.colour].name:"", (p.sizes&&p.sizes.length)?itemState.size:""); openCart(); };
     $("itemPage").querySelectorAll("[data-col]").forEach(function(b){
@@ -1552,6 +1556,8 @@ window.DIVINE_AR_RULES = [
     };
     $("orderForm").onsubmit = function(e){
       e.preventDefault();
+      var submitBtn = e.target.querySelector('button[type="submit"]');
+      if(submitBtn && submitBtn.disabled) return;
       var f={}; ["name","phone","city","address","note"].forEach(function(k){ f[k]=(e.target[k].value||"").trim(); });
       if(!f.name || !f.phone || !f.city){ toast("Name, mobile and city are required"); return; }
       var sel=document.querySelector('input[name="pm"]:checked');
@@ -1567,9 +1573,12 @@ window.DIVINE_AR_RULES = [
       var shipRate = (BD.shipping && BD.shipping.rates && BD.shipping.rates[f.city]!=null) ? BD.shipping.rates[f.city] : null;
       var order={number:num, at:new Date().toISOString(), items:items, customer:f, total:total(),
         shipping:shipRate, discount:discount||0, discountLabel:discountLabel||"", payment:mm.id, paymentLabel:mm.label};
-      try{ var all=JSON.parse(localStorage.getItem("divine_orders")||"[]"); all.push(order); localStorage.setItem("divine_orders", JSON.stringify(all)); }catch(e){}
+      var saved = false;
+      try{ var all=JSON.parse(localStorage.getItem("divine_orders")||"[]"); all.push(order); localStorage.setItem("divine_orders", JSON.stringify(all)); saved = true; }catch(e){ saved = false; }
+      if(!saved){ toast("This device blocked saving the order — your bag is kept, so nothing is lost. Try again."); return; }
+      if(submitBtn){ submitBtn.disabled = true; }
       order.sheet = postOrder(order);
-      divineTrack("Purchase", {value:order.total, num_items:items.reduce(function(a,b){return a+b.qty;},0), currency:cur, content_ids:items.map(function(i){return i.id;})});
+      divineTrack("OrderRequest", {value:order.total, num_items:items.reduce(function(a,b){return a+b.qty;},0), currency:cur, content_ids:items.map(function(i){return i.id;})});
       cart={}; save(); renderCart(); closeCart();
       location.hash = "order/"+num;
     };
@@ -1594,7 +1603,13 @@ window.DIVINE_AR_RULES = [
     L.push("", "Reference " + order.number);
     return L.join("\n");
   }
-  function waNumber(){ return String(((BD.orders||{}).whatsapp)||"").replace(/[^0-9]/g, ""); }
+  function waNumber(){
+    var n = String(((BD.orders||{}).whatsapp)||"").replace(/[^0-9]/g, "");
+    /* 201000000000 is the placeholder in branddata.json and it looks like a real
+       Egyptian mobile: never hand a real stranger a customer's order. */
+    if(!n || n === "201000000000" || n.length < 11) return "";
+    return n;
+  }
   function waLink(order){
     var n = waNumber();
     if(!n) return "";
@@ -1638,9 +1653,7 @@ window.DIVINE_AR_RULES = [
         '<p class="hint">'+T("Delivering to")+': '+esc(order.customer.name)+' · '+esc(order.customer.phone)+' · '+esc(tv(order.customer.city))+'</p>'+
         '<div class="actions"><a class="btn ghost" href="shipping.html">'+T("Shipping")+'</a><a class="btn ghost" href="returns.html">'+T("Returns")+'</a></div>'+
         '<p class="hint" style="margin-top:14px">'+T("Shipping is quoted to your governorate before you pay, and exchange is arranged with the boutique on the same thread.")+'</p>'+
-        '<p class="hint">'+(String(((BD.orders||{}).sheetEndpoint)||"").trim()
-          ? T("A copy of this order has been sent to the boutique's order sheet.")
-          : T("The boutique's order sheet is not connected yet, so this order reaches them on WhatsApp."))+'</p>'+
+        '<p class="hint">'+T("Keep this reference — it is how the boutique finds your order.")+'</p>'+
         (waLink(order)
           ? '<a class="btn solid block" id="waOrder" href="'+waLink(order)+'" target="_blank" rel="noopener" style="margin-top:4px">'+T("Send this order on WhatsApp")+'</a>'+
             '<p class="hint" style="margin-top:8px">'+T("Opens WhatsApp with the whole order written out — reference, pieces, sizes, total and your delivery details. Press send there and the boutique has it.")+'</p>'
@@ -1822,15 +1835,27 @@ window.DIVINE_AR_RULES = [
     stat("page_view");
     if(CFG.instagram) $("igLink").href = "https://www.instagram.com/"+(CFG.instagram)+"/";
   }
-  if(window.DIVINE_BRAND) BD = window.DIVINE_BRAND;
-  if(window.DIVINE_PRODUCTS){ boot(window.DIVINE_PRODUCTS); }
-  else {
-    /* only if the inline data is missing: fetch, and still never show a loader */
-    fetch("products.json").then(function(r){ return r.json(); }).then(boot).catch(function(){
-      $("shopCount").textContent = "";
-      $("grid").innerHTML = '<p class="empty">The catalogue is offline right now.</p>';
-    });
-  }
+  /* products.json and branddata.json are the source of truth: they are what the owner
+     page tells the boutique to edit, so the shop reads them. The inline block is only
+     the offline fallback. */
+  (function start(){
+    var prod = window.DIVINE_PRODUCTS || null, brand = window.DIVINE_BRAND || null;
+    function ready(){
+      if(brand) BD = brand;
+      if(prod){ boot(prod); }
+      else {
+        $("shopCount").textContent = "";
+        $("grid").innerHTML = '<p class="empty">The catalogue is offline right now.</p>';
+      }
+    }
+    var jobs = [];
+    try{
+      jobs.push(fetch("products.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){ if(d && d.products) prod = d; }).catch(function(){}));
+      jobs.push(fetch("branddata.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){ if(d && typeof d === "object") brand = d; }).catch(function(){}));
+    }catch(e){}
+    if(!jobs.length){ ready(); return; }
+    Promise.all(jobs).then(ready, ready);
+  })();
 
   var rv=[].slice.call(document.querySelectorAll(".rv"));
   if("IntersectionObserver" in window){
