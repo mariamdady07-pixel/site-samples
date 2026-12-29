@@ -100,11 +100,11 @@
   function geom(){
     var W=innerWidth,H=innerHeight;
     G.W=W;G.H=H;
-    G.railY=0.345*H;         // the rail line
+    G.railY=0.330*H;         // the rail line
     G.sag=0.024*H;           // the wire's dip in the middle
-    G.ih=0.420*H; G.iw=G.ih*0.75;            // garment width on the rail
+    G.ih=G.W*0.587; G.iw=G.ih*0.75;          // garment height from the screen width, so the whole piece shows
     
-    G.gap=0.260*W;           // spacing between hooks
+    G.gap=0.470*W;           // spacing between hooks
     G.span=Math.ceil((W*0.62)/G.gap); // how many fit either side
     G.bigH=0.550*H;          // the lifted piece
   }
@@ -170,7 +170,7 @@
       var sw=SWING_MAX*Math.tanh(swings[i]/SWING_MAX);
       var lift=lifts[i];
       var sc=1+lift*((G.bigH/G.ih)-1);
-      var ty=y+lift*(G.H*0.345-G.railY-arc);
+      var ty=y+lift*(G.H*0.330-G.railY-arc);
       el.style.transform='translate3d('+(G.W/2+x).toFixed(2)+'px,'+ty.toFixed(2)+'px,0) scale('+sc.toFixed(3)+') rotate('+sw.toFixed(3)+'deg)';
       el.style.opacity=String(depthOpacity(Math.min(1,dist/(G.W*0.78))));
       el.style.zIndex=String(200-Math.round(dist));
@@ -233,7 +233,7 @@
     if(!dragging)return;
     var dx=e.clientX-sx, dy=e.clientY-sy;
     moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
-    if(Math.abs(dx)>3){ target=spos+dx/G.gap; pos=target; vel=0; }
+    if(Math.abs(dx)>3){ target=spos-dx/G.gap; pos=target; vel=0; }
   });
   function up(e){
     if(!dragging)return; dragging=false;
