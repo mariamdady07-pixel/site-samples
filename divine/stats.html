@@ -62,6 +62,13 @@
 <script>
 var $ = function(id){ return document.getElementById(id); };
 function read(k, def){ try{ return JSON.parse(localStorage.getItem(k)) || def; }catch(e){ return def; } }
+var NAMES = {};
+function loadNames(done){
+  fetch("products.json").then(function(r){ return r.json(); }).then(function(d){
+    (d.products || d || []).forEach(function(p){ if(p && p.id) NAMES[p.id] = p.name || p.id; });
+    done();
+  }).catch(function(){ done(); });
+}
 
 function render(){
   var s = read("divine_stats_v1", {counts:{}, items:{}});
@@ -92,7 +99,7 @@ function render(){
       ' · last activity '+(s.last ? new Date(s.last).toLocaleString() : "—")+'</p>'+
     '<div class="panel"><h2>Most-viewed pieces</h2>'+
       (top.length ? '<table><tr><th>Piece</th><th>Views</th></tr>'+top.map(function(t){
-        return '<tr><td>'+t.id+'<div class="bar" style="width:'+Math.round(t.n/max*100)+'%"></div></td><td>'+t.n+'</td></tr>';
+        return '<tr><td>'+(NAMES[t.id] || t.id)+'<div class="bar" style="width:'+Math.round(t.n/max*100)+'%"></div></td><td>'+t.n+'</td></tr>';
       }).join("")+'</table>' : '<div class="empty" style="margin-top:10px">No item views counted yet. Open a piece in the shop on this device and it shows up here.</div>')+
     '</div>'+
     '<div class="panel"><h2>Last orders on this device</h2>'+
@@ -105,7 +112,7 @@ $("reset").onclick = function(){
   try{ localStorage.removeItem("divine_stats_v1"); }catch(e){}
   render();
 };
-render();
+loadNames(render);
 </script>
 </body>
 </html>
