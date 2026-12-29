@@ -144,6 +144,12 @@ button:focus-visible,a:focus-visible,.stage:focus-visible{outline:1.5px solid va
   .add:before,.add:after{width:9px;margin-left:-4.5px}
 }
 </style>
+<link rel="preload" as="image" href="../../divine/p01.webp">
+<link rel="preload" as="image" href="../../divine/p04.webp">
+<link rel="preload" as="image" href="../../divine/p05.webp">
+<link rel="preload" as="image" href="../../divine/p06.webp">
+<link rel="preload" as="image" href="../../divine/p10.webp">
+<link rel="preload" as="image" href="../../divine/p20.webp">
 </head>
 <body>
 <div class="page">
@@ -220,7 +226,7 @@ const pad2 = n => String(n).padStart(2,'0');
 const looks = LOOKS.map((L,i) => {
   const e = document.createElement('article');
   e.className = 'lk'; e.dataset.i = i;
-  e.innerHTML = '<div class="frame"><img src="'+IMG+L.f+'" alt="'+L.name+'" loading="eager" decoding="async"></div>' +
+  e.innerHTML = '<div class="frame"><img src="'+IMG+L.f+'" alt="'+L.name+'" loading="eager" decoding="sync" fetchpriority="high"></div>' +
     '<div class="cap"><i>Look '+pad2(i+1)+'</i><h3>'+L.name+'</h3></div>';
   line.append(e);
   return {e, cap:e.querySelector('.cap'), f:'', o:'', c:''};
@@ -232,7 +238,7 @@ const cards = LOOKS.map((L,i) => {
   e.className = 'card' + (i%2 ? ' alt' : '');
   e.innerHTML = '<button class="fav" aria-pressed="false" aria-label="Save the '+L.name+'">' +
       '<svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.5 9c0 6-8.5 11-8.5 11Z"/></svg></button>' +
-    '<span class="shot"><img src="'+IMG+L.f+'" alt="'+L.name+'" loading="lazy" decoding="async"></span>' +
+    '<span class="shot"><img src="'+IMG+L.f+'" alt="'+L.name+'" loading="eager" decoding="sync"></span>' +
     '<div class="meta"><h3>'+L.name+'</h3><span><i class="cw">'+L.col+' · </i>Price on request</span>' +
     '<button class="add" aria-label="Add the '+L.name+' to the bag"></button></div>';
   rail.append(e);
