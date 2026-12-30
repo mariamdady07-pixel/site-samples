@@ -652,5 +652,5 @@ footer .disclaimer{text-align:center;font-size:.86rem;font-weight:600;color:var(
 /* mobile fix: keep the sample bar to a clean two-line block, never a wrapped orphan */
 @media (max-width:640px){
   .sample-bar{font-size:.78rem;line-height:1.45;padding:7px 12px}
-  .sample-bar b{display:block;margin-top:1px;font-size:.72rem;font-weight:600;opacity:.85}
+  .sample-bar b{display:block;margin-top:1px;font-size:.72rem;font-weight:600;opacity:.85;direction:ltr;unicode-bidi:isolate}
 }
