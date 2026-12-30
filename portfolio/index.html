@@ -82,7 +82,8 @@ a{color:inherit;text-decoration:none}
 .feat-tag{display:inline-block;vertical-align:middle;margin-inline-start:10px;font-size:11px;font-weight:700;letter-spacing:.02em;padding:5px 11px;border:1px solid rgba(201,168,106,.5);border-radius:999px;color:#E7C98D;background:rgba(201,168,106,.08)}
 .case p{margin:0;max-width:54ch;color:var(--dim);font-size:clamp(14px,2.3vw,16px);line-height:1.85}
 .case .note{display:block;margin-top:8px;font-size:11.5px;color:var(--mut);letter-spacing:.02em}
-.case .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border-bottom:1px solid var(--ink);padding-bottom:5px;font-weight:800;font-size:14px;width:max-content}
+.case .go{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;min-height:44px;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;width:max-content;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .3s}
+.case .go:hover{transform:translateY(-2px);opacity:.92}
 .case .go span{transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .case .go:hover span{transform:translate(-3px,-3px)}
 
