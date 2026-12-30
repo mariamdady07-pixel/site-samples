@@ -105,28 +105,6 @@ a{color:inherit;text-decoration:none}
 .price-cta .big{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#0A0A0B;border-radius:999px;padding:15px 28px;font-weight:800;font-size:14.5px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .price-cta .big:hover{transform:translateY(-2px)}
 /* budget */
-.direct{margin:clamp(18px,3.4vw,26px) 0 0;font-size:14.5px;color:var(--mut)}
-.direct a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;unicode-bidi:isolate;direction:ltr;display:inline-block}
-/* what-she-does line */
-.what{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:clamp(14px,2.4vw,16.5px);color:var(--sand);font-weight:600}
-.what::before{content:"";width:26px;height:1px;background:var(--sand);opacity:.7;flex:0 0 auto}
-/* booking block */
-.book{margin-top:clamp(20px,4vw,30px);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,30px)}
-.book .k{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.14em;margin:0 0 10px}
-.book .bh{margin:0;font-size:clamp(22px,4.6vw,30px);font-weight:800;line-height:1.2}
-.book .bp{margin:8px 0 0;color:var(--dim);font-size:15px;max-width:44ch}
-.book .brow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.book .bn{margin:12px 0 0;font-size:12.5px;color:var(--mut)}
-/* also-available rows under the three cards */
-.extras{margin-top:14px;border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,22px) clamp(18px,4vw,26px);transition:border-color .4s}
-.extras .k{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.14em;margin-bottom:10px}
-.extras ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.extras li{display:flex;align-items:baseline;gap:9px;font-size:14.5px;color:var(--dim)}
-.extras .ex-dots{flex:1 1 auto;border-bottom:1px dotted rgba(243,241,236,.22);transform:translateY(-4px);min-width:12px}
-.extras .pr{white-space:nowrap;display:inline-block}
-.extras b{font-weight:800;color:var(--ink);font-size:15.5px;white-space:nowrap;unicode-bidi:isolate}
-.extras s{text-decoration:none;font-size:11.5px;color:var(--mut)}
-@media(max-width:560px){.extras .ex-dots{display:none}.extras .t{flex:1 1 100%}}
 .budget{margin-top:clamp(18px,3vw,26px);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,4vw,34px);display:grid;gap:clamp(12px,2.2vw,16px);transition:border-color .4s}
 .budget:hover{border-color:rgba(243,241,236,.34)}
 .budget .k{font-size:11.5px;color:var(--mut);letter-spacing:.14em}
@@ -162,7 +140,13 @@ footer a:hover{color:var(--ink)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}
 @media(prefers-reduced-motion:reduce){.rv,.hero h1 .w i,.frame,.bw-screen img{transition:none!important;opacity:1!important;transform:none!important}}
+.who{margin-top:18px;display:grid;gap:6px;max-width:56ch}
+.who__k{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.who__b{margin:0;font-size:14.5px;line-height:1.8}
+.selnote{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+@media(max-width:820px){.pill{min-height:44px;padding:11px 16px}.go{min-height:44px;display:inline-flex;align-items:center}.btn{min-height:44px}#budgetInput{min-height:44px}}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23c9a86a' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
@@ -177,9 +161,13 @@ footer a:hover{color:var(--ink)}
 
   <section class="hero wrap" id="hero">
     <p class="eyebrow lat">Rewaq — web design</p>
-    <h1 data-split>شغلك أحلى من الصفحة اللي بيتباع فيها.</h1>
-    <p class="sub">بصمّم صفحات ومواقع للبراندات والمكان: صورك بملء الشاشة، حركة هادية، وسرعة على الموبايل. السلة والدفع بيفضلوا زي ما هما، والتصميم بيتبني فوقهم.</p>
-    <p class="what">تصميم وبرمجة بإيدي — مش موك أب.</p>
+    <h1 data-split>صفحة واحدة، مبنية للموبايل، وجاهزة في أيام.</h1>
+    <p class="sub"><b>شغلك أحلى من الصفحة اللي بيتباع فيها.</b> بصمّم وأبرمج الصفحة بنفسي — تصميم وكود، مش موك أب. صورك بملء الشاشة، حركة هادية، وسرعة على الموبايل. السلة والدفع بيفضلوا زي ما هما، والتصميم بيتبني فوقهم.</p>
+    <div class="rule"></div>
+    <div class="who">
+      <p class="who__k lat">Who builds it</p>
+      <p class="who__b"><b>مريم منتصر</b> — تصميم وبرمجة بإيدي. مشروعك بيتم في أيام مش شهور، حسب عدد الصفحات.</p>
+    </div>
     <div class="rule"></div>
   </section>
 
@@ -265,7 +253,7 @@ footer a:hover{color:var(--ink)}
     </article>
 
     <article class="case rv">
-      <a class="frame" href="https://mariamdady07-pixel.github.io/site-samples/dokkan-samak/v6.html" target="_blank" rel="noopener" aria-label="افتح موقع دكان سمك">
+      <a class="frame" href="https://mariamdady07-pixel.github.io/site-samples/dokkan-samak/" target="_blank" rel="noopener" aria-label="افتح موقع دكان سمك">
         <div class="bw-bar">
           <span class="bw-dots"><i></i><i></i><i></i></span>
           <span class="bw-url">dokkan-samak.demo</span>
@@ -282,7 +270,7 @@ footer a:hover{color:var(--ink)}
         </div>
         <div>
           <p>مطعم أسماك على البحر في سيدي جابر. منيو كامل بأسعاره الرسمية، صور من المكان، تقييمات جوجل، وزر طلب على واتساب — كله في صفحة واحدة.</p>
-          <a class="go" href="https://mariamdady07-pixel.github.io/site-samples/dokkan-samak/v6.html" target="_blank" rel="noopener">شوف الموقع <span>↗</span></a>
+          <a class="go" href="https://mariamdady07-pixel.github.io/site-samples/dokkan-samak/" target="_blank" rel="noopener">شوف الموقع <span>↗</span></a>
         </div>
       </div>
     </article>
@@ -337,13 +325,6 @@ footer a:hover{color:var(--ink)}
         <span class="tag lat">5 صفحات</span>
       </div>
     </div>
-    <div class="extras rv">
-      <span class="k lat">Also available</span>
-      <ul>
-        <li><span class="t">موقع كامل بمنتجات وسلة شراء</span><span class="ex-dots"></span><span class="pr"><b class="num" dir="ltr">20,000–25,000</b> <s>ج.م</s></span></li>
-        <li><span class="t">متابعة شهرية بعد التسليم</span><span class="ex-dots"></span><span class="pr"><b class="num" dir="ltr">500–1,000</b> <s>ج.م</s></span></li>
-      </ul>
-    </div>
     <div class="budget rv">
       <span class="k lat">Built to your budget</span>
       <div class="field">
@@ -353,7 +334,6 @@ footer a:hover{color:var(--ink)}
       <p class="hint">مشروع أكبر؟ اكتب ميزانيتك وأنا أبني على قدها — الحد الأدنى 8,000 ج.م.</p>
       <p class="err" id="budgetErr" role="status" hidden>الحد الأدنى 8,000 ج.م.</p>
     </div>
-    <p class="offer rv">السعر مش شامل الدومين — الدومين بيتجاب من عندك، والاستضافة عليّا.</p>
     <p class="offer rv">من شروط الشغل إن المشروع بعد التسليم يتعرض في البرتفوليو كدراسة حالة.</p>
     <div class="price-cta rv"><a class="big" id="waPrice" href="#">كلمني على واتساب <span>↗</span></a></div>
   </section>
@@ -361,17 +341,11 @@ footer a:hover{color:var(--ink)}
   <section class="cta wrap">
     <p class="eyebrow lat rv" style="margin:0 0 16px">Contact</p>
     <h2 class="rv">عايز شغلك يبان زي ما هو؟</h2>
-    <div class="book rv d1">
-      <p class="k lat">Start here</p>
-      <p class="bh">احجز 15 دقيقة</p>
-      <p class="bp">نتكلم سريع عن شغلك، وأقولك السعر والمدة قبل ما نبدأ.</p>
-      <div class="brow">
-        <a class="btn primary" href="https://wa.me/201012874105?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%2015%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9" target="_blank" rel="noopener">واتساب</a>
-        <a class="btn" href="https://ig.me/m/rewaq.sites" target="_blank" rel="noopener">إنستجرام</a>
-      </div>
-      <p class="bn">على إنستجرام ابعت في الدايركت: «عايز أحجز 15 دقيقة»</p>
+    <div class="row rv d1">
+      <a class="btn primary" id="waBig" href="#">واتساب <span>↗</span></a>
+      <a class="btn" href="https://instagram.com/rewaq.sites" target="_blank" rel="noopener">إنستجرام @rewaq.sites</a>
+      <a class="btn" href="mailto:mariammontaserstudio6@gmail.com">إيميل</a>
     </div>
-    <p class="direct rv d2">أو كلّمني على طول: <a href="https://instagram.com/rewaq.sites" target="_blank" rel="noopener">@rewaq.sites</a> · <a href="mailto:mariamdady07@gmail.com">mariamdady07@gmail.com</a></p>
     <p class="sub rv d2">رد في نفس اليوم · أبعتلي صور شغلك وأنا أوريك شكلها قبل أي حاجة</p>
   </section>
 
@@ -380,7 +354,7 @@ footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap in">
     <span id="footBrand">—</span>
-    <span><a href="https://instagram.com/rewaq.sites" target="_blank" rel="noopener">@rewaq.sites</a> · <a href="mailto:mariamdady07@gmail.com">mariamdady07@gmail.com</a></span>
+    <span><a href="https://instagram.com/rewaq.sites" target="_blank" rel="noopener">@rewaq.sites</a> · <a href="mailto:mariammontaserstudio6@gmail.com">mariammontaserstudio6@gmail.com</a></span>
   </div>
 </footer>
 
