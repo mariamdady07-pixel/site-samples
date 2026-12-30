@@ -105,6 +105,16 @@ a{color:inherit;text-decoration:none}
 .price-cta .big{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#0A0A0B;border-radius:999px;padding:15px 28px;font-weight:800;font-size:14.5px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .price-cta .big:hover{transform:translateY(-2px)}
 /* budget */
+/* also-available rows under the three cards */
+.extras{margin-top:14px;border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,22px) clamp(18px,4vw,26px);transition:border-color .4s}
+.extras .k{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.14em;margin-bottom:10px}
+.extras ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.extras li{display:flex;align-items:baseline;gap:9px;font-size:14.5px;color:var(--dim)}
+.extras .ex-dots{flex:1 1 auto;border-bottom:1px dotted rgba(243,241,236,.22);transform:translateY(-4px);min-width:12px}
+.extras .pr{white-space:nowrap;display:inline-block}
+.extras b{font-weight:800;color:var(--ink);font-size:15.5px;white-space:nowrap;unicode-bidi:isolate}
+.extras s{text-decoration:none;font-size:11.5px;color:var(--mut)}
+@media(max-width:560px){.extras .ex-dots{display:none}.extras .t{flex:1 1 100%}}
 .budget{margin-top:clamp(18px,3vw,26px);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,4vw,34px);display:grid;gap:clamp(12px,2.2vw,16px);transition:border-color .4s}
 .budget:hover{border-color:rgba(243,241,236,.34)}
 .budget .k{font-size:11.5px;color:var(--mut);letter-spacing:.14em}
@@ -314,6 +324,13 @@ footer a:hover{color:var(--ink)}
         <span class="tag lat">5 صفحات</span>
       </div>
     </div>
+    <div class="extras rv">
+      <span class="k lat">Also available</span>
+      <ul>
+        <li><span class="t">موقع كامل بمنتجات وسلة شراء</span><span class="ex-dots"></span><span class="pr"><b class="num" dir="ltr">20,000–25,000</b> <s>ج.م</s></span></li>
+        <li><span class="t">متابعة شهرية بعد التسليم</span><span class="ex-dots"></span><span class="pr"><b class="num" dir="ltr">500–1,000</b> <s>ج.م</s></span></li>
+      </ul>
+    </div>
     <div class="budget rv">
       <span class="k lat">Built to your budget</span>
       <div class="field">
@@ -323,6 +340,7 @@ footer a:hover{color:var(--ink)}
       <p class="hint">مشروع أكبر؟ اكتب ميزانيتك وأنا أبني على قدها — الحد الأدنى 8,000 ج.م.</p>
       <p class="err" id="budgetErr" role="status" hidden>الحد الأدنى 8,000 ج.م.</p>
     </div>
+    <p class="offer rv">السعر مش شامل الدومين — الدومين بيتجاب من عندك، والاستضافة عليّا.</p>
     <p class="offer rv">من شروط الشغل إن المشروع بعد التسليم يتعرض في البرتفوليو كدراسة حالة.</p>
     <div class="price-cta rv"><a class="big" id="waPrice" href="#">كلمني على واتساب <span>↗</span></a></div>
   </section>
