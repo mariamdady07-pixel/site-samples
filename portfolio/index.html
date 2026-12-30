@@ -114,6 +114,19 @@ a{color:inherit;text-decoration:none}
 .card ul li::before{content:"";position:absolute;inset-inline-start:0;top:.95em;width:6px;height:1px;background:var(--sand)}
 .card .tag{display:inline-block;margin-top:18px;font-size:11px;color:var(--sand);letter-spacing:.14em}
 
+/* budget */
+.budget{margin-top:clamp(18px,3vw,26px);border:1px solid var(--line);border-radius:4px;padding:clamp(22px,4vw,34px);display:grid;gap:clamp(12px,2.2vw,16px);transition:border-color .4s}
+.budget:hover{border-color:rgba(243,241,236,.34)}
+.budget .k{font-size:12px;color:var(--mut);letter-spacing:.14em}
+.budget .field{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;transition:border-color .3s}
+.budget .field:focus-within{border-color:var(--sand)}
+.budget .field input{-webkit-appearance:none;appearance:none;background:transparent;border:0;color:var(--ink);font-family:inherit;font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.02em;width:100%;max-width:8ch;padding:0;outline:none;font-variant-numeric:tabular-nums}
+.budget .field input::placeholder{color:rgba(243,241,236,.2);font-weight:400}
+.budget .cur{font-size:13px;color:var(--mut);flex:none}
+.budget .hint{margin:0;color:#C9C6BE;font-size:13.5px;line-height:1.8;max-width:58ch}
+.budget .err{margin:0;font-size:12.5px;color:#E79A86}
+.budget .err[hidden]{display:none}
+
 /* cta */
 .cta{padding-block:clamp(48px,9vw,110px);text-align:center}
 .cta h2{margin:0 auto;font-size:clamp(24px,5.6vw,46px);font-weight:800;line-height:1.3;max-width:18ch;letter-spacing:-.01em}
@@ -329,7 +342,16 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;fo
         <span class="tag lat">5 صفحات</span>
       </div>
     </div>
-    <p class="offer rv"><b>أول عميلين:</b> <span id="offerPrice" dir="ltr" style="unicode-bidi:isolate">—</span> ج.م مقابل الإذن بعرض الشغل كدراسة حالة.</p>
+    <div class="budget rv">
+      <span class="k lat">Built to your budget</span>
+      <div class="field">
+        <input type="text" id="budgetInput" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="6,000" aria-label="ميزانيتك بالجنيه" dir="ltr">
+        <span class="cur">ج.م</span>
+      </div>
+      <p class="hint">مشروع أكبر؟ اكتب ميزانيتك وأنا أبني على قدها — الحد الأدنى 6,000 ج.م.</p>
+      <p class="err" id="budgetErr" role="status" hidden>الحد الأدنى 6,000 ج.م.</p>
+    </div>
+    <p class="offer rv">من شروط الشغل إن المشروع بعد التسليم يتعرض في البرتفوليو كدراسة حالة.</p>
     <div class="price-cta rv"><a class="big" id="waPrice" href="#">كلمني على واتساب <span>↗</span></a></div>
   </section>
 
@@ -355,27 +377,47 @@ var CONFIG = {
   brandLat: "studio",
   whatsapp: "201012874105",   /* رقم الواتساب بدون + */
   waMessage: "عايز موقع لمكاني",
-  priceOne: 4000,
-  priceMenu: 6500,
-  priceFull: 9000,
-  priceOffer: "2,500–3,000",
+  priceOne: 8000,
+  priceMenu: 10000,
+  priceFull: 15000,
+  budgetMin: 6000,
   currency: "ج.م"
 };
 /* ==================================================================== */
 
 (function(){
   var d=document;
-  var wa="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(CONFIG.waMessage);
-  d.getElementById('waTop').href=wa;
-  d.getElementById('waBig').href=wa;
+  var budgetEl=d.getElementById('budgetInput'), budgetErr=d.getElementById('budgetErr'), budgetChosen=null;
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function waLink(){
+    var msg=CONFIG.waMessage+(budgetChosen===null?'':(' — ميزانيتي حوالي '+fmt(budgetChosen)+' '+CONFIG.currency));
+    return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);
+  }
+  function setWa(){
+    var u=waLink();
+    ['waTop','waBig','waPrice'].forEach(function(id){ d.getElementById(id).href=u; });
+  }
+  function readBudget(){
+    var digits=(budgetEl.value||'').replace(/[^0-9]/g,'');
+    if(!digits){ budgetChosen=null; budgetErr.hidden=true; return; }
+    var v=parseInt(digits,10);
+    if(v<CONFIG.budgetMin){ budgetChosen=null; budgetErr.hidden=false; }
+    else { budgetChosen=v; budgetErr.hidden=true; }
+  }
   d.getElementById('brandAr').textContent=CONFIG.brand;
   d.getElementById('brandLat').textContent=CONFIG.brandLat;
   d.getElementById('footBrand').textContent=CONFIG.brand+" · "+new Date().getFullYear();
   d.getElementById('p1').textContent=CONFIG.priceOne.toLocaleString('en-US');
   d.getElementById('p2').textContent=CONFIG.priceMenu.toLocaleString('en-US');
   d.getElementById('p3').textContent=CONFIG.priceFull.toLocaleString('en-US');
-  d.getElementById('offerPrice').textContent=CONFIG.priceOffer;
-  d.getElementById('waPrice').href=wa;
+  if(budgetEl){
+    budgetEl.placeholder=fmt(CONFIG.budgetMin);
+    readBudget();
+    budgetEl.addEventListener('input',function(){ readBudget(); setWa(); });
+    budgetEl.addEventListener('blur',function(){ if(budgetChosen!==null){ budgetEl.value=fmt(budgetChosen); } });
+    budgetEl.addEventListener('focus',function(){ if(budgetChosen!==null){ budgetEl.value=String(budgetChosen); } });
+  }
+  setWa();
 
   var hero=d.getElementById('hero');
   var h1=hero.querySelector('h1');
