@@ -105,6 +105,18 @@ a{color:inherit;text-decoration:none}
 .price-cta .big{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#0A0A0B;border-radius:999px;padding:15px 28px;font-weight:800;font-size:14.5px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .price-cta .big:hover{transform:translateY(-2px)}
 /* budget */
+.direct{margin:clamp(18px,3.4vw,26px) 0 0;font-size:14.5px;color:var(--mut)}
+.direct a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;unicode-bidi:isolate;direction:ltr;display:inline-block}
+/* what-she-does line */
+.what{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:clamp(14px,2.4vw,16.5px);color:var(--sand);font-weight:600}
+.what::before{content:"";width:26px;height:1px;background:var(--sand);opacity:.7;flex:0 0 auto}
+/* booking block */
+.book{margin-top:clamp(20px,4vw,30px);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,30px)}
+.book .k{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.14em;margin:0 0 10px}
+.book .bh{margin:0;font-size:clamp(22px,4.6vw,30px);font-weight:800;line-height:1.2}
+.book .bp{margin:8px 0 0;color:var(--dim);font-size:15px;max-width:44ch}
+.book .brow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.book .bn{margin:12px 0 0;font-size:12.5px;color:var(--mut)}
 /* also-available rows under the three cards */
 .extras{margin-top:14px;border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,22px) clamp(18px,4vw,26px);transition:border-color .4s}
 .extras .k{display:block;font-size:11.5px;color:var(--mut);letter-spacing:.14em;margin-bottom:10px}
@@ -167,6 +179,7 @@ footer a:hover{color:var(--ink)}
     <p class="eyebrow lat">Rewaq — web design</p>
     <h1 data-split>شغلك أحلى من الصفحة اللي بيتباع فيها.</h1>
     <p class="sub">بصمّم صفحات ومواقع للبراندات والمكان: صورك بملء الشاشة، حركة هادية، وسرعة على الموبايل. السلة والدفع بيفضلوا زي ما هما، والتصميم بيتبني فوقهم.</p>
+    <p class="what">تصميم وبرمجة بإيدي — مش موك أب.</p>
     <div class="rule"></div>
   </section>
 
@@ -348,11 +361,17 @@ footer a:hover{color:var(--ink)}
   <section class="cta wrap">
     <p class="eyebrow lat rv" style="margin:0 0 16px">Contact</p>
     <h2 class="rv">عايز شغلك يبان زي ما هو؟</h2>
-    <div class="row rv d1">
-      <a class="btn primary" id="waBig" href="#">واتساب <span>↗</span></a>
-      <a class="btn" href="https://instagram.com/rewaq.sites" target="_blank" rel="noopener">إنستجرام @rewaq.sites</a>
-      <a class="btn" href="mailto:mariamdady07@gmail.com">إيميل</a>
+    <div class="book rv d1">
+      <p class="k lat">Start here</p>
+      <p class="bh">احجز 15 دقيقة</p>
+      <p class="bp">نتكلم سريع عن شغلك، وأقولك السعر والمدة قبل ما نبدأ.</p>
+      <div class="brow">
+        <a class="btn primary" href="https://wa.me/201012874105?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%2015%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn" href="https://ig.me/m/rewaq.sites" target="_blank" rel="noopener">إنستجرام</a>
+      </div>
+      <p class="bn">على إنستجرام ابعت في الدايركت: «عايز أحجز 15 دقيقة»</p>
     </div>
+    <p class="direct rv d2">أو كلّمني على طول: <a href="https://instagram.com/rewaq.sites" target="_blank" rel="noopener">@rewaq.sites</a> · <a href="mailto:mariamdady07@gmail.com">mariamdady07@gmail.com</a></p>
     <p class="sub rv d2">رد في نفس اليوم · أبعتلي صور شغلك وأنا أوريك شكلها قبل أي حاجة</p>
   </section>
 
