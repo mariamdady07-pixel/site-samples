@@ -138,13 +138,13 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-optical-sizin
 .opt{border:1px solid rgba(46,68,54,.26);background:transparent;color:var(--green);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:999px;cursor:pointer;line-height:1;font-family:inherit}
 .opt.is-on{background:var(--green);border-color:var(--green);color:#F7EFE0}
 .item .add-btn{
-  flex:0 0 auto;width:24px;min-width:24px;height:24px;padding:0;margin-inline-start:6px;
+  flex:0 0 auto;width:44px;min-width:44px;height:44px;padding:0;margin-inline-start:6px;
   border-radius:999px;border:1px solid rgba(46,68,54,.26);background:transparent;
   color:var(--green);font-size:14px;line-height:1;cursor:pointer;
   transition:background-color .15s ease,color .15s ease,border-color .15s ease;
 }
 .item .add-btn:hover{background:var(--gold);border-color:var(--gold);color:#1B2B22}
-.cur{font-size:10.5px;letter-spacing:.08em;color:#8A6A1F;margin-left:2px}
+.cur{font-size:11px;letter-spacing:.08em;color:#6B5316;margin-left:2px}
 
 /* cards view */
 .menu[data-view="grid"] .panel.is-active{grid-template-columns:1fr;gap:20px}
@@ -328,3 +328,21 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-optical-sizin
 /* ---------- branches banner ---------- */
 .branches__shot{margin:0 0 clamp(24px,3.2vw,38px);overflow:clip;border-radius:18px;background:#DCCFB8}
 .branches__shot img{width:100%;height:clamp(190px,25vw,330px);object-fit:cover;object-position:50% 0%}
+
+.branch__links{display:flex;gap:10px;margin:12px 0 0}
+.branch__links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;
+  border:1px solid rgba(46,68,54,.28);border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--green);text-decoration:none}
+.branch__links a:hover{background:var(--green);color:#F7F3EA}
+.waorder{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;
+  display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;
+  background:#1E3A2B;color:#F7F3EA;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;box-shadow:0 12px 30px -12px rgba(20,30,24,.6)}
+@media (min-width:900px){.waorder{display:none}}
+body{padding-bottom:76px}
+
+/* photos only on the signature rows: two per section */
+.item__thumb{display:none}
+.item:nth-child(-n+2) .item__thumb{display:block}
+.section{padding-block:clamp(56px,8vw,96px)}
+.branch__links a{min-width:120px}
