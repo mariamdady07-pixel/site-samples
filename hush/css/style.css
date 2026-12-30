@@ -666,3 +666,8 @@ html.is-exploded .hero__word{opacity:0}
 }
 
 .stage__labels{position:absolute;inset:0;pointer-events:none;z-index:2}
+
+.node__txt{font-size:11.5px}
+.node__txt em{font-size:11px}
+.facts dt,.inside__num,.mgroup__label,.quote__by span{font-size:12px}
+.quote__src{font-size:11px}
