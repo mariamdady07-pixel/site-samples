@@ -51,7 +51,7 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-optical-sizin
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
 .cta{display:inline-flex;align-items:center;background:var(--green);color:#F7EFE0;font-size:13px;letter-spacing:.04em;padding:14px 24px;border-radius:999px}
 .cta--ghost{background:transparent;color:var(--green);border:1px solid rgba(46,68,54,.34)}
-.hero__tag{margin:0;font-family:"Fraunces",Georgia,serif;font-size:clamp(19px,2vw,26px);line-height:1.15;color:var(--green);opacity:.9}
+.hero__tag{margin:6px 0 0;font-family:"Fraunces",Georgia,serif;font-size:clamp(19px,2vw,26px);line-height:1.2;color:var(--green);opacity:1;border-inline-start:2px solid var(--green);padding-inline-start:14px;max-width:22ch}
 .hero__photo{margin:0;position:relative;overflow:clip;background:var(--cream-lo)}
 .hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 .hero__photo::after{content:"";position:absolute;inset:0 0 auto 0;height:150px;background:linear-gradient(to bottom,rgba(14,26,19,.42),rgba(14,26,19,0));pointer-events:none}
@@ -260,7 +260,7 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-optical-sizin
   border-radius:999px 999px 16px 16px;background:#DCCFB8;
   box-shadow:0 26px 60px rgba(18,30,22,.24);
 }
-.feature__frame img{width:100%;height:100%;object-fit:cover}
+.feature__frame img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;filter:contrast(1.14) saturate(1.1) brightness(1.07)}
 
 .feature__dot{
   position:absolute;border-radius:50%;background:var(--gold,#E0B84C);
