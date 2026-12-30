@@ -150,10 +150,16 @@ footer a:hover{color:var(--ink)}
 /* type floor + tap targets + section air */
 a.btn,button,.btn,.pill,.cta,.add,.dm,.go,.add-btn,.waorder,.book{min-height:44px}
 @media(max-width:820px){section,.section,.wrap{padding-block:clamp(64px,9vw,80px)}}
-h1{max-width:22ch}
+h1{max-width:16ch;font-size:clamp(34px,8.8vw,78px)}
 .heroCta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.heroCta .btn{min-height:48px;padding-inline:26px}
+.heroCta .pill{min-height:48px;padding-inline:26px;font-size:13px}
+.pill.solid{background:var(--cream);color:#0a0a0a;border-color:transparent}
+
+.eyebrow{font-size:12px}
+.case .meta,.case .note,.card .k,.budget .k,.card .tag{font-size:12px}
+@media(max-width:560px){.pill{font-size:12px}}
+.brand i{font-size:11px}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23c9a86a' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
 </head>
@@ -173,13 +179,14 @@ h1{max-width:22ch}
     <h1 data-split>صفحة واحدة، مبنية للموبايل، وجاهزة في أيام.</h1>
     <p class="sub"><b>شغلك أحلى من الصفحة اللي بيتباع فيها.</b> بصمّم وأبرمج الصفحة بنفسي — تصميم وكود، مش موك أب.</p>
     <div class="heroCta">
-      <a class="btn primary" id="waHero" href="#">كلّمني على واتساب</a>
-      <a class="btn" href="#pricing">شوف الأسعار</a>
+      <a class="pill solid" id="waHero" href="#"><span>كلّمني على واتساب</span></a>
+      <a class="pill" href="#pricing"><span>شوف الأسعار</span></a>
     </div>
     <div class="rule"></div>
     <div class="who">
       <p class="who__k lat">Who builds it</p>
       <p class="who__b"><b>مريم منتصر</b> — تصميم وبرمجة بإيدي. مشروعك بيتم في أيام مش شهور، حسب عدد الصفحات.</p>
+      <p class="who__b">صورك بملء الشاشة، السلة والدفع زي ما هما، والتصميم بيتبني فوقهم.</p>
     </div>
     <div class="rule"></div>
   </section>
