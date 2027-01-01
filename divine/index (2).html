@@ -101,16 +101,28 @@
   html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,html[lang="ar"] textarea{font-family:var(--arabic)}
   .brand,.fbrand,.top .b{font-family:var(--serif)!important}
   .notice{background:#151312;border-bottom:1px solid var(--line);color:var(--cream-dim);
-    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:9px 14px;line-height:1.5}
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:9px 14px;line-height:1.5}
   .notice b{color:var(--cream);font-weight:500;letter-spacing:.16em}
+  /* moving sample strip: the honest label, kept, and always in motion unless the OS asks for less */
+  .noticemarq{background:#151312;border-bottom:1px solid var(--line);color:var(--cream-dim);overflow:hidden;
+    font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:7px 0;line-height:1.2}
+  html[dir="rtl"] .noticemarq{letter-spacing:normal;text-transform:none;font-size:12px}
+  .nm-track{display:flex;gap:56px;white-space:nowrap;width:max-content;animation:nmScroll 26s linear infinite}
+  .nm-track span{flex:0 0 auto}
+  html[dir="rtl"] .nm-track{animation-name:nmScrollRtl}
+  @keyframes nmScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes nmScrollRtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  @media(prefers-reduced-motion:reduce){
+    .nm-track{animation:none;width:auto;justify-content:center;flex-wrap:wrap;gap:8px 24px;white-space:normal}
+  }
 
   header{position:sticky;top:0;z-index:60;background:rgba(10,10,10,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:1280px;margin:0 auto;gap:14px}
   .brand{font-family:var(--serif);font-size:23px;letter-spacing:.42em;padding-left:.42em;font-weight:400}
-  .nav ul{display:flex;gap:24px;list-style:none;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim)}
+  .nav ul{display:flex;gap:24px;list-style:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim)}
   .nav ul a:hover{color:var(--cream)}
   .nav-right{display:flex;align-items:center;gap:10px}
-  .nav .cta{font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(201,168,106,.6);color:var(--gold);padding:9px 14px;border-radius:999px;transition:.35s;background:transparent;white-space:nowrap}
+  .nav .cta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(201,168,106,.6);color:var(--gold);padding:9px 14px;border-radius:999px;transition:.35s;background:transparent;white-space:nowrap}
   .nav .cta:hover{background:var(--gold);color:#0a0a0a}
   .cart-btn{position:relative;border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:11px 16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;font-weight:500}
   .cart-btn b{font-weight:500;color:var(--gold)}
@@ -120,54 +132,55 @@
   .hero .bg{position:absolute;top:-8%;left:0;right:0;bottom:-8%;z-index:-2}
   .hero .bg picture{display:block;width:100%;height:100%}
   .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 4%;filter:saturate(.92)}
-  .hero:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;z-index:-1;
-    background:linear-gradient(180deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,.15) 34%,rgba(10,10,10,.9) 100%)}
+  .hero .hero-veil{position:absolute;top:0;left:0;right:0;bottom:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,.42) 34%,rgba(10,10,10,.9) 100%)}
   .hero-in{max-width:1280px;margin:0 auto;padding:0 22px 48px;width:100%}
-  .kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,14vw,160px);line-height:.86;letter-spacing:.04em}
   .hero p{max-width:32ch;margin:16px 0 24px;color:var(--cream-dim);font-size:14.5px;line-height:1.7}
   .btns{display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:999px;
-    font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:.3s;border:1px solid transparent}
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:.3s;border:1px solid transparent}
   .btn.solid{background:var(--cream);color:#0a0a0a}
   .btn.solid:hover{background:var(--gold)}
   .btn.ghost{border-color:rgba(239,233,223,.35);color:var(--cream);background:transparent}
   .btn.ghost:hover{border-color:var(--cream);background:rgba(239,233,223,.08)}
   .btn.block{width:100%}
 
-  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:#0d0d0d}
-  .marquee div{display:flex;flex-wrap:wrap;gap:6px 44px;padding:12px 16px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);justify-content:center}
-  @media(max-width:600px){.marquee div{gap:4px 18px;font-size:8.5px;letter-spacing:.14em}}
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0d0d0d}
+  .marquee div{display:flex;flex-wrap:wrap;gap:8px 28px;padding:11px 16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#cfc7ba;justify-content:center;animation:none!important;line-height:1.6}
+  @media(max-width:600px){.marquee div{gap:6px 18px;font-size:12px;letter-spacing:.16em}}
   .marquee span{display:inline-flex;align-items:center;gap:44px}
-  .marquee span:before{content:"◆";color:var(--gold);font-size:7px}
+  .marquee span:before{content:"◆";color:var(--gold);font-size:12px}
   @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   section{max-width:1280px;margin:0 auto;padding:76px 22px}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:14px;flex-wrap:wrap}
   .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4.6vw,44px);letter-spacing:.02em}
-  .sec-head span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-dim);padding-bottom:6px}
+  .sec-head span{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-dim);padding-bottom:6px}
 
   .chips{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:22px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;white-space:nowrap}
-  .chip{background:transparent;border:1px solid var(--line);color:var(--cream-dim);border-radius:999px;padding:8px 14px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .chip{background:transparent;border:1px solid var(--line);color:var(--cream-dim);border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
   .chip.on{border-color:var(--gold);color:var(--gold)}
 
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+  @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr;gap:14px}.card h3{font-size:19px}.card .price{font-size:12px}}
   .card{background:#121212;border:1px solid rgba(239,233,223,.07);display:flex;flex-direction:column}
   .card .ph{position:relative;padding-top:125%;overflow:hidden;background:#191919}
   .card .ph img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .5s}
   .card:hover .ph img{transform:scale(1.05)}
   .card .tag{position:absolute;top:10px;left:10px;background:rgba(10,10,10,.72);border:1px solid var(--line);color:var(--gold);
-    font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;padding:5px 8px}
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:5px 8px}
   .card .body{padding:14px 13px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
   .card h3{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.2;letter-spacing:.01em}
-  .card .price{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim)}
+  .card .price{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim)}
   .card .row{display:flex;gap:8px;margin-top:auto}
-  .card .add{flex:1;background:var(--cream);color:#0a0a0a;border:0;border-radius:999px;padding:11px 10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .card .add{flex:1;background:var(--cream);color:#0a0a0a;border:0;border-radius:999px;padding:11px 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
   .card .add:hover{background:var(--gold)}
-  .card .dm{border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:11px 12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:transparent}
+  .card .dm{border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:11px 12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;background:transparent}
   .card .dm:hover{border-color:var(--gold);color:var(--gold)}
   @media(max-width:520px){.card h3{font-size:15px}.card .body{padding:11px 10px 12px}}
 
@@ -177,23 +190,23 @@
   .house .pic img{width:100%;height:auto}
   .house p{color:var(--cream-dim);font-size:14.5px;line-height:1.9;margin-bottom:14px;max-width:44ch}
   .facts{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
-  .facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+  .facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
   .facts li b{color:var(--cream);font-weight:400;text-align:right}
 
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media(max-width:860px){.steps{grid-template-columns:1fr}}
   .step{border:1px solid var(--line);padding:24px 20px;background:linear-gradient(180deg,rgba(239,233,223,.03),transparent)}
   .step em{font-family:var(--serif);font-style:normal;font-size:28px;color:var(--gold);display:block;margin-bottom:12px}
-  .step h3{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;font-weight:500}
+  .step h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;font-weight:500}
   .step p{font-size:13.5px;line-height:1.75;color:var(--cream-dim)}
 
   .contact{border-top:1px solid var(--line)}
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
   @media(max-width:860px){.cols{grid-template-columns:1fr;gap:16px}}
-  .cols h4{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .cols h3,.cols h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
   .cols p,.cols a{font-size:14px;line-height:1.9;color:var(--cream-dim)}
   .cols a:hover{color:var(--cream)}
-  footer{border-top:1px solid var(--line);padding:24px 22px;text-align:center;color:#6f6960;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;color:#b3aca2;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 
   /* reveal */
   .rv{opacity:1;transform:none}
@@ -203,7 +216,7 @@
 
   /* cart */
   .cart-fab{position:fixed;right:16px;bottom:16px;z-index:70;background:var(--cream);color:#0a0a0a;border:0;border-radius:999px;
-    padding:14px 18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 16px 30px -14px rgba(0,0,0,.9);display:none}
+    padding:14px 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 16px 30px -14px rgba(0,0,0,.9);display:none}
   .cart-fab.on{display:inline-flex;align-items:center;gap:8px}
   .scrim{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.66);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
   .scrim.on{opacity:1;pointer-events:auto}
@@ -218,19 +231,19 @@
   .line img{width:64px;height:80px;object-fit:cover;background:#191919}
   .line .info{flex:1;min-width:0}
   .line .info b{display:block;font-family:var(--serif);font-weight:400;font-size:15px;margin-bottom:4px}
-  .line .info span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+  .line .info span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
   .qty{display:inline-flex;align-items:center;gap:10px;margin-top:8px;border:1px solid var(--line);border-radius:999px;padding:4px 8px}
   .qty button{background:transparent;border:0;color:var(--cream);font-size:14px;width:20px}
   .qty span{font-size:12px;min-width:14px;text-align:center}
-  .line .rm{background:transparent;border:0;color:#6f6960;font-size:10px;letter-spacing:.12em;text-transform:uppercase;align-self:flex-start}
+  .line .rm{background:transparent;border:0;color:#9a948a;font-size:12px;letter-spacing:.12em;text-transform:uppercase;align-self:flex-start}
   .drawer-foot{border-top:1px solid var(--line);padding:16px 18px}
-  .total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
   .total b{font-family:var(--serif);font-size:20px;color:var(--cream);letter-spacing:.02em;text-transform:none}
   .empty{color:var(--cream-dim);font-size:13.5px;line-height:1.8;padding:20px 0}
-  .sptag{display:inline-block;font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin-left:7px;vertical-align:middle}
-  .sizesline{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#8f887d;margin:5px 0 9px}
+  .sptag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin-left:7px;vertical-align:middle}
+  .sizesline{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#8f887d;margin:5px 0 9px}
   .sizesline b{color:var(--cream);font-weight:400}
-  .infotag{display:inline-block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px 9px;margin:2px 0 12px}
+  .infotag{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px 9px;margin:2px 0 12px}
   .inforow{display:flex;gap:10px;margin:12px 0;font-size:13.5px;color:var(--cream-dim);line-height:1.8}
   .inforow b{color:var(--cream);font-weight:500}
   .emptybox{border:1px dashed rgba(239,233,223,.18);padding:16px;margin-top:4px;text-align:center}
@@ -241,47 +254,47 @@
   .sheet{width:min(560px,100%);max-height:92vh;overflow:auto;background:#101010;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:20px}
   @media(min-width:700px){.modal{align-items:center}.sheet{border-radius:12px;border-bottom:1px solid var(--line)}}
   .sheet h3{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:6px}
-  .sheet .sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:18px}
+  .sheet .sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:18px}
   .field{margin-bottom:12px}
-  .field label{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:6px}
+  .field label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:6px}
   .field input,.field textarea{width:100%;background:#161616;border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:12px;font-size:14px;font-family:inherit}
   .field input:focus,.field textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
   .paybox{border:1px dashed var(--line);border-radius:8px;padding:16px;margin:6px 0 16px}
-  .paybox b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .paybox b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
   .paybox p{font-size:13px;line-height:1.7;color:var(--cream-dim)}
   .orderbox{background:#141414;border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;color:var(--cream-dim);max-height:200px;overflow:auto}
   .sheet .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
   .sheet .actions .btn{flex:1;min-width:150px}
   .order-card .actions{display:flex;gap:8px;margin-top:12px}
-  .order-card .actions .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px;font-size:10px;letter-spacing:.08em}
-  .hint{font-size:11.5px;color:#8f887d;line-height:1.6;margin-top:10px}
-  .brandline{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-  .colours{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
-  .gridnote{max-width:1280px;margin:0 auto 16px;padding:0 22px;font-size:11.5px;line-height:1.6;color:var(--cream-dim)}
+  .order-card .actions .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px;font-size:12px;letter-spacing:.08em}
+  .hint{font-size:12px;color:#8f887d;line-height:1.6;margin-top:10px}
+  .brandline{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .colours{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+  .gridnote{max-width:1280px;margin:0 auto 16px;padding:0 22px;font-size:12px;line-height:1.6;color:var(--cream-dim)}
   .priceline{display:flex;flex-direction:column;gap:2px}
-  .priceline span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+  .priceline span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
   .addlink{margin-top:6px;background:transparent;border:0;border-bottom:1px solid rgba(239,233,223,.35);color:var(--cream);
-    font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:0 0 3px;align-self:flex-start}
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:0 0 3px;align-self:flex-start}
   .addlink:hover{border-color:var(--gold);color:var(--gold)}
   .quick{position:absolute;left:0;right:0;bottom:0;background:rgba(10,10,10,.82);color:var(--cream);text-align:center;
-    font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:9px;opacity:0;transition:.3s}
+    font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:9px;opacity:0;transition:.3s}
   .card .ph:hover .quick{opacity:1}
-  .steps-ind{display:flex;gap:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6f6960;margin-bottom:16px}
+  .steps-ind{display:flex;gap:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a948a;margin-bottom:16px}
   .steps-ind b{color:var(--gold);font-weight:500}
   .pdp{display:grid;grid-template-columns:1fr;gap:16px}
   @media(min-width:620px){.pdp{grid-template-columns:1fr 1fr;gap:22px}}
   .pdp-img img{width:100%;height:auto;background:#191919}
   .sizes{display:flex;gap:8px;align-items:center;margin:14px 0 16px}
-  .sizes .lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);margin-right:4px}
-  .size{border:1px solid var(--line);background:transparent;color:var(--cream-dim);padding:8px 12px;font-size:11px}
+  .sizes .lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);margin-right:4px}
+  .size{border:1px solid var(--line);background:transparent;color:var(--cream-dim);padding:8px 12px;font-size:12px}
   .size.on{border-color:var(--gold);color:var(--gold)}
   .summary{background:#141414;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:16px}
   .srow{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--cream-dim);padding:5px 0}
-  .srow i{font-style:normal;color:#6f6960}
+  .srow i{font-style:normal;color:#9a948a}
   .srow b{color:var(--cream);font-weight:400;white-space:nowrap}
-  .srow.stotal{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-  .payhead{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:18px 0 10px}
-  .trust{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 4px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8f887d}
+  .srow.stotal{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .payhead{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:18px 0 10px}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8f887d}
   .trust a{border-bottom:1px solid rgba(239,233,223,.25)}
   .pm{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px;cursor:pointer}
   .pm input{margin-top:3px;accent-color:#c9a86a}
@@ -291,7 +304,7 @@
   .page{display:none;max-width:1280px;margin:0 auto;padding:22px 22px 80px}
   .page.on{display:block}
   #home.off{display:none}
-  .backlink{display:inline-block;margin-bottom:18px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
+  .backlink{display:inline-block;margin-bottom:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
   .backlink:hover{color:var(--cream)}
   .item-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(26px,6vw,42px);line-height:1.1;margin:8px 0 10px}
   .item-head p{color:var(--cream-dim);font-size:14.5px;line-height:1.8;max-width:52ch}
@@ -303,9 +316,9 @@
   .thumbs button{flex:0 0 auto;width:58px;border:1px solid transparent;background:none;padding:0}
   .thumbs button.on{border-color:var(--gold)}
   .thumbs img{width:58px;height:72px;object-fit:cover;display:block}
-  .opt-label{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);margin:16px 0 8px}
+  .opt-label{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);margin:16px 0 8px}
   .swatches{display:flex;gap:8px;flex-wrap:wrap}
-  .sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;padding:6px 10px 6px 6px;border-radius:999px;color:var(--cream-dim);font-size:11px;letter-spacing:.08em}
+  .sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;padding:6px 10px 6px 6px;border-radius:999px;color:var(--cream-dim);font-size:12px;letter-spacing:.08em}
   .sw i{width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;display:block;border:1px solid rgba(0,0,0,.3)}
   .sw.on{border-color:var(--gold);color:var(--cream)}
   .item-price{font-family:var(--serif);font-size:24px;margin:16px 0 4px}
@@ -313,45 +326,45 @@
   .order-card{border:1px solid var(--line);padding:20px;background:#111}
   .order-card h1{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6vw,36px);margin:0 0 6px}
   .payrow{display:block!important}
-  .payrow>span{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+  .payrow>span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
   .payrow>b{display:block;text-align:start;margin-top:3px;font-weight:400;white-space:normal;overflow-wrap:anywhere}
-  .nophoto,.imgph{display:flex;align-items:center;justify-content:center;background:#141414;border:1px dashed rgba(239,233,223,.28);color:var(--cream-dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;min-height:220px;padding:18px;text-align:center}
+  .nophoto,.imgph{display:flex;align-items:center;justify-content:center;background:#141414;border:1px dashed rgba(239,233,223,.28);color:var(--cream-dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase;min-height:220px;padding:18px;text-align:center}
   .imgph{min-height:0}
-  .samplemark{display:inline-block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,106,.55);border-radius:999px;padding:4px 9px;margin-bottom:12px}
-  .samplemark.inline{margin:0 0 0 10px;padding:2px 7px;font-size:8px;vertical-align:middle}
+  .samplemark{display:inline-block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,106,.55);border-radius:999px;padding:4px 9px;margin-bottom:12px}
+  .samplemark.inline{margin:0 0 0 10px;padding:2px 7px;font-size:12px;vertical-align:middle}
   /* demo notice inside the order step: unmistakable, before the submit button */
   .demonote{display:block;border:1px solid rgba(201,168,106,.55);background:rgba(201,168,106,.09);border-radius:8px;padding:12px 14px;margin:0 0 16px}
-  .demonote b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#e7c98d;margin-bottom:6px}
+  .demonote b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e7c98d;margin-bottom:6px}
   .demonote span{display:block;font-size:12px;line-height:1.65;color:var(--cream-dim)}
-  .demofill{margin-top:8px;background:none;border:1px solid var(--line);color:var(--cream-dim);border-radius:999px;padding:7px 12px;font-size:11px;font-family:inherit;cursor:pointer}
+  .demofill{margin-top:8px;background:none;border:1px solid var(--line);color:var(--cream-dim);border-radius:999px;padding:7px 12px;font-size:12px;font-family:inherit;cursor:pointer}
   .demofill:hover{border-color:rgba(201,168,106,.55);color:var(--cream)}
   /* mixed Arabic/English: keep each line's own direction so names and numbers never jump */
   h1,h2,h3,.nm,.oi b,.oi span,.srow span,.item-head p,.rev b,.brandline,.demonote span{unicode-bidi:plaintext}
-  .oref{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .oref{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
   .oitem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
   .oitem img{width:64px;height:80px;object-fit:cover;background:#191919}
   .oitem .oi b{display:block;font-family:var(--serif);font-weight:400;font-size:16px;margin-bottom:4px}
-  .oitem .oi span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim)}
+  .oitem .oi span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim)}
   .ototal{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim)}
   .ototal b{font-family:var(--serif);font-size:20px;color:var(--cream);letter-spacing:0;text-transform:none;max-width:64%;text-align:end;line-height:1.3}
   .ototal b.long{font-family:var(--sans);font-size:12.5px;letter-spacing:.04em;line-height:1.5;padding-top:3px}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--cream);color:#0a0a0a;padding:12px 18px;border-radius:999px;
-    font-size:11px;letter-spacing:.14em;text-transform:uppercase;z-index:120;opacity:0;pointer-events:none;transition:.3s}
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;z-index:120;opacity:0;pointer-events:none;transition:.3s}
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
   /* ---------- v3: nav, filters, hearts, benefits, footer ---------- */
   .nav{flex-wrap:nowrap;gap:10px;padding:12px 16px}
-  .mainnav{display:flex;gap:18px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);white-space:nowrap;font-weight:500}
+  .mainnav{display:flex;gap:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);white-space:nowrap;font-weight:500}
   .mainnav a:hover{color:var(--cream)}
   .ico{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;background:transparent;color:var(--cream);opacity:.85}
   .ico:hover{opacity:1;color:var(--gold)}
-  .ico b{position:absolute;top:-2px;right:-4px;font-size:8.5px;font-weight:500;color:var(--gold);background:#0a0a0a;border:1px solid rgba(201,168,106,.5);border-radius:999px;min-width:14px;height:14px;display:none;align-items:center;justify-content:center;padding:0 3px}
+  .ico b{position:absolute;top:-2px;right:-4px;font-size:12px;font-weight:500;color:var(--gold);background:#0a0a0a;border:1px solid rgba(201,168,106,.5);border-radius:999px;min-width:14px;height:14px;display:none;align-items:center;justify-content:center;padding:0 3px}
   .ico b.on{display:inline-flex}
   /* language switch */
   .langsw{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--line);color:var(--cream);
     border-radius:999px;padding:6px 9px;font-family:inherit;cursor:pointer;line-height:1}
   .langsw b{font-size:12px;font-weight:600}
-  .langsw i{font-style:normal;font-size:9px;color:var(--cream-dim)}
+  .langsw i{font-style:normal;font-size:12px;color:var(--cream-dim)}
   html[lang="ar"] .langsw i{opacity:.45}
   /* Arabic / RTL */
   html[dir="rtl"] *{letter-spacing:normal !important}
@@ -363,28 +376,33 @@
   html[dir="rtl"] .tag,html[dir="rtl"] .gl-k,html[dir="rtl"] .infotag,html[dir="rtl"] .stocktag,
   html[dir="rtl"] .mstatic span,html[dir="rtl"] .ben b,html[dir="rtl"] .ben span,
   html[dir="rtl"] .fcount,html[dir="rtl"] .chip,html[dir="rtl"] .brandline{text-transform:none}
-  html[dir="rtl"] .backlink{direction:ltr;text-align:right}
+  html[dir="rtl"] .backlink{direction:rtl;text-align:right}
   @media(max-width:600px){
-    .brand{font-size:14px;letter-spacing:.18em;padding-left:.18em}
-    .mainnav{gap:7px;font-size:8.6px;letter-spacing:.06em;font-weight:500}
+    #shop{padding-top:26px}
+    /* two rows: brand + controls, then the section links centred underneath */
+    .nav{flex-wrap:wrap;row-gap:7px}
+    .brand{order:1;font-size:14px;letter-spacing:.18em;padding-left:.18em}
+    .nav-right{order:2;margin-inline-start:auto}
+    .mainnav{order:3;flex:1 0 100%;justify-content:center;gap:16px;font-size:12px;letter-spacing:.08em;padding:1px 0 2px}
+    .mainnav{gap:7px;font-size:12px;letter-spacing:.06em;font-weight:500}
     .nav-right{gap:2px}
     .ico{width:25px;height:25px}
-    .cart-btn{padding:7px 9px;font-size:9.5px;letter-spacing:.06em}
+    .cart-btn{padding:7px 9px;font-size:12px;letter-spacing:.06em}
     .nav{padding:10px 11px;gap:6px}
     .langsw{padding:6px 7px;gap:0}
     .langsw i{display:none}
     #wishBtn{display:none}
   }
-  html[dir="rtl"] .mainnav{gap:6px;font-size:8.2px}
+  html[dir="rtl"] .mainnav{gap:6px;font-size:12px}
   html[dir="rtl"] .cart-btn{padding:7px 8px}
-  @media(max-width:370px){ .mainnav{gap:6px;font-size:8.2px} .brand{font-size:13.5px} .cart-btn{font-size:9px;padding:7px 8px} }
+  @media(max-width:370px){ .mainnav{gap:6px;font-size:12px} .brand{font-size:13.5px} .cart-btn{font-size:12px;padding:7px 8px} }
 
   .fbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px}
   .fbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--cream);
-    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;border-radius:999px;font-weight:500}
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;border-radius:999px;font-weight:500}
   .fbtn:hover{border-color:var(--gold);color:var(--gold)}
   .fbtn i{font-style:normal;color:var(--gold)}
-  .fcount{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);font-weight:500}
+  .fcount{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);font-weight:500}
 
   .fscrim{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:88;display:none}
   .fscrim.on{display:block}
@@ -398,7 +416,7 @@
   .fbody{overflow:auto;padding:4px 18px 8px}
   .fgroup{padding:14px 0;border-bottom:1px solid var(--line)}
   .fgroup:last-child{border-bottom:0}
-  .fgroup h4{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:10px;font-weight:500}
+  .fgroup h4{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:10px;font-weight:500}
   .fitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:13.5px;color:var(--cream);cursor:pointer}
   .fitem input{accent-color:#c9a86a;margin-right:8px}
   .fitem .n{color:#7d776d;font-size:12px}
@@ -408,10 +426,10 @@
   .fsw button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(239,233,223,.25);background-size:cover;background-position:center;position:relative}
   .fsw button.on{outline:1px solid var(--gold);outline-offset:2px}
   .frange{width:100%;accent-color:#c9a86a;margin:6px 0 4px}
-  .frlab{display:flex;justify-content:space-between;font-size:11px;color:var(--cream-dim);letter-spacing:.08em}
+  .frlab{display:flex;justify-content:space-between;font-size:12px;color:var(--cream-dim);letter-spacing:.08em}
   .fnote{font-size:12px;color:#8f887d;line-height:1.6;margin-top:6px}
   .ffoot{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line);background:#101010}
-  .ffoot .btn{flex:1;min-width:0;font-size:10px;padding:13px 10px}
+  .ffoot .btn{flex:1;min-width:0;font-size:12px;padding:13px 10px}
 
   .card{position:relative}
   .heart{position:absolute;top:8px;right:8px;z-index:3;width:30px;height:30px;border-radius:50%;
@@ -424,15 +442,15 @@
   .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:34px 0 0}
   .ben{background:var(--ink);padding:18px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
   .ben svg{width:20px;height:20px;color:var(--gold);margin-bottom:2px}
-  .ben b{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--cream)}
-  .ben span{font-size:10.5px;color:#8f887d;line-height:1.5}
+  .ben b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;color:var(--cream)}
+  .ben span{font-size:12px;color:#8f887d;line-height:1.5}
   @media(max-width:640px){ .benefits{grid-template-columns:repeat(2,1fr)} .ben{padding:16px 10px} }
 
   .foot{border-top:1px solid var(--line);padding:36px 22px 26px;margin-top:0}
   .foot-in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
   .foot .fbrand{font-family:var(--serif);font-size:22px;letter-spacing:.34em;padding-left:.34em;margin-bottom:10px}
   .foot p{font-size:12px;color:#8f887d;line-height:1.8;max-width:30ch}
-  .foot h5{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:12px;font-weight:400}
+  .foot h5{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:12px;font-weight:400}
   .foot ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:12px;color:#8f887d}
   .foot ul a:hover{color:var(--cream)}
   .social{display:flex;gap:10px;margin-top:14px}
@@ -440,56 +458,56 @@
   .social a:hover{border-color:var(--gold);color:var(--gold)}
   .social svg{width:16px;height:16px}
   .foot-bottom{max-width:1280px;margin:26px auto 0;padding-top:16px;border-top:1px solid var(--line);
-    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6f6960}
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a948a}
   @media(max-width:760px){ .foot-in{grid-template-columns:1fr 1fr;gap:24px} .foot .fbrand{font-size:18px} }
   .styling{margin-top:40px}
   .styling h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,4vw,30px);margin:0 0 6px}
-  .styling .sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;margin-bottom:16px}
+  .styling .sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;margin-bottom:16px}
   .style-grid{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:820px){.style-grid{grid-template-columns:1.35fr 1fr;align-items:start}}
   .style-look{position:relative;background:#141414}
   .style-look img{width:100%;height:auto;display:block}
   .style-look .lbl{position:absolute;left:0;bottom:0;background:rgba(10,10,10,.82);color:var(--cream);
-    font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;padding:8px 12px}
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:8px 12px}
   .style-pieces{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .sp{border:1px solid var(--line);background:#101010;padding:8px;display:flex;gap:10px;align-items:center}
   .sp img{width:52px;height:66px;object-fit:cover;background:#191919;flex:0 0 auto}
   .sp b{display:block;font-family:var(--serif);font-weight:400;font-size:13px;line-height:1.25}
-  .sp span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;margin-top:3px}
+  .sp span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;margin-top:3px}
   .sp:hover{border-color:var(--gold)}
   @media(max-width:420px){.style-pieces{grid-template-columns:1fr}}
   /* ---------- v4 ---------- */
-  .sortsel{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:9px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-family:inherit}
+  .sortsel{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:9px 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-family:inherit}
   .sortsel option{background:#101010;color:var(--cream)}
   .shopbar{display:flex;align-items:center;gap:8px;margin:0 0 14px}
   .sinput{flex:1;min-width:0;background:#141414;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:10px 14px;font-size:12px;font-family:inherit}
-  .sinput::placeholder{color:#6f6960}
+  .sinput::placeholder{color:#9a948a}
   .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(12,12,12,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
     padding:10px 14px;display:none;align-items:center;gap:12px;transform:translateY(100%);transition:transform .3s}
   .stickybar.on{display:flex;transform:translateY(0)}
   @media(min-width:761px){.stickybar{display:none!important}}
   .stickybar .nm{flex:1;min-width:0;font-family:var(--serif);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stickybar .nm span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;margin-top:2px}
-  .stickybar .btn{padding:12px 16px;font-size:10px}
-  .asklink{display:block;text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);border-bottom:1px solid rgba(239,233,223,.22);padding-bottom:3px;width:max-content;margin-left:auto;margin-right:auto}
+  .stickybar .nm span{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;margin-top:2px}
+  .stickybar .btn{padding:12px 16px;font-size:12px}
+  .asklink{display:block;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);border-bottom:1px solid rgba(239,233,223,.22);padding-bottom:3px;width:max-content;margin-left:auto;margin-right:auto}
   .asklink:hover{color:var(--gold);border-color:var(--gold)}
-  .sizelink{background:none;border:0;border-bottom:1px solid rgba(239,233,223,.3);color:var(--cream-dim);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:0 0 2px;margin-left:auto}
+  .sizelink{background:none;border:0;border-bottom:1px solid rgba(239,233,223,.3);color:var(--cream-dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0 0 2px;margin-left:auto}
   .sizelink:hover{color:var(--gold);border-color:var(--gold)}
   .sizerow{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
   .sgtable{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
   .sgtable th,.sgtable td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;color:var(--cream-dim)}
-  .sgtable th{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);font-weight:400}
+  .sgtable th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);font-weight:400}
   .sgtable td:first-child{color:var(--cream)}
-  .sg-note{font-size:11.5px;color:#8f887d;line-height:1.6;margin-top:10px}
+  .sg-note{font-size:12px;color:#8f887d;line-height:1.6;margin-top:10px}
   .modbox{border:1px solid var(--line);background:#101010;padding:14px;margin-top:16px}
-  .modbox h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:400}
+  .modbox h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:400}
   .modbox p{font-size:12.5px;color:var(--cream-dim);line-height:1.7}
   .revs{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
   .revs h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,4vw,30px);margin-bottom:6px}
-  .revs .sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;margin-bottom:16px}
+  .revs .sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8f887d;margin-bottom:16px}
   .rev{border-bottom:1px solid var(--line);padding:14px 0}
   .rev b{display:block;font-size:12.5px;letter-spacing:.06em}
-  .rev .st{color:var(--gold);font-size:11px;letter-spacing:.2em;margin:4px 0}
+  .rev .st{color:var(--gold);font-size:12px;letter-spacing:.2em;margin:4px 0}
   .rev p{font-size:12.5px;color:var(--cream-dim);line-height:1.7}
   .revform{margin-top:18px;display:grid;gap:10px}
   .revform input,.revform textarea,.revform select{background:#141414;border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:11px;font-size:13px;font-family:inherit;width:100%}
@@ -498,38 +516,68 @@
   .tstep b{color:var(--cream);font-weight:400;min-width:120px}
   .tstep.done b{color:var(--gold)}
   .scope{margin-top:18px;border-top:1px solid rgba(239,233,223,.18);padding-top:14px}
-  .sc-k{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .sc-k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
   .scope ol{margin:0;padding-inline-start:18px;color:var(--cream-dim);font-size:13.5px;line-height:1.6}
   .scope li{margin-bottom:6px}
   .golive{border-top:1px solid var(--line);background:#0d0d0d;padding:30px 22px}
   .golive-in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:start}
-  .gl-k{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+  .gl-k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-top:3px}
   .golive p{font-size:12.5px;line-height:1.85;color:var(--cream-dim);max-width:70ch}
   .golive ul{grid-column:2;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-  .golive li{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  .golive li{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
   @media(max-width:640px){ .golive-in{grid-template-columns:1fr} .golive ul{grid-column:1} }
 
   /* delivery estimate in the bag */
   .shipblock{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
   .shiphead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-  .shiphead span{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
+  .shiphead span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
   .shipblock select{width:100%;background:#161616;border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:11px;font-size:13px;font-family:inherit}
   .shiprow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:9px}
-  .shiprow span{font-size:11.5px;line-height:1.6;color:var(--cream-dim);max-width:74%}
+  .shiprow span{font-size:12px;line-height:1.6;color:var(--cream-dim);max-width:74%}
   .shiprow b{font-size:12.5px;white-space:nowrap}
-  .total.approx{font-size:11.5px;color:var(--cream-dim);margin-top:-2px}
+  .total.approx{font-size:12px;color:var(--cream-dim);margin-top:-2px}
   .total.approx b{font-size:13px}
   /* stock badge slot — hidden until the data file has stock for the piece */
-  .stocktag{display:inline-block;margin-top:7px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+  .stocktag{display:inline-block;margin-top:7px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
     color:#e7c98d;border:1px solid rgba(201,168,106,.55);border-radius:999px;padding:4px 9px}
 
+
+/* type floor + tap targets + section air */
+a.btn,button,.btn,.pill,.cta,.add,.dm,.go,.add-btn,.waorder,.book{min-height:44px}
+@media(max-width:820px){section,.section,.wrap{padding-block:clamp(64px,9vw,80px)}}
+
+.mainnav{font-size:11.5px;letter-spacing:.08em}
+@media(max-width:400px){.mainnav{font-size:11px}}
+html[dir="rtl"] .mainnav{font-size:12px}
+.nav .cta{font-size:12px;padding:11px 16px;min-height:44px}
+.btn{font-size:13px}
+.hero p{font-size:16px;line-height:1.7}
+.card .add,.card .dm{font-size:12px}
+.order-card .actions .btn,.ffoot .btn{font-size:12px}
+.kicker,.sec-head span,.chip,.cols h3,.cols h4,.field label{font-size:12px}
+.sheet .sub,.styling .sub,.revs .sub{font-size:12px}
+.card .tag,.sptag{font-size:11px}
+.infotag{font-size:11px}
+.sizesline{font-size:11px}
+.line .rm{font-size:12px;color:#a09a8f}
+.card .ph img{transition:transform .6s}
 </style>
+<meta property="og:image" content="https://mariamdady07-pixel.github.io/site-samples/divine/p01.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23c9a86a' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
-<div class="notice">Sample design concept — not the official Divine site</div>
 
 <header>
+  <div class="noticemarq" role="note">
+    <div class="nm-track">
+      <span>Sample design concept — not the official Divine site</span>
+      <span aria-hidden="true">Sample design concept — not the official Divine site</span>
+      <span aria-hidden="true">Sample design concept — not the official Divine site</span>
+      <span aria-hidden="true">Sample design concept — not the official Divine site</span>
+    </div>
+  </div>
   <div class="nav">
     <a class="brand" href="#top">DIVINE</a>
     <nav class="mainnav">
@@ -550,6 +598,7 @@
 
 <div id="home">
 <div class="hero" id="top">
+  <div class="hero-veil" aria-hidden="true"></div>
   <div class="bg"><picture>
     <source media="(max-width:860px)" srcset="hero-mobile.webp">
     <img src="hero-desktop.webp" alt="Divine — evening look" width="1600" height="1067" fetchpriority="high" decoding="async">
@@ -639,9 +688,9 @@
 <section id="contact" class="contact">
   <div class="sec-head rv"><h2>Visit &amp; Contact</h2><span>Two boutiques</span></div>
   <div class="cols">
-    <div class="rv"><h4>El Ekbal</h4><p>25 El Ekbal St.<br>next to McDonald’s<br>Alexandria</p></div>
-    <div class="rv"><h4>Smouha</h4><p>15 Mostafa Kamel St.<br>Smouha<br>Alexandria</p></div>
-    <div class="rv"><h4>Reach us</h4>
+    <div class="rv"><h3>El Ekbal</h3><p>25 El Ekbal St.<br>next to McDonald’s<br>Alexandria</p></div>
+    <div class="rv"><h3>Smouha</h3><p>15 Mostafa Kamel St.<br>Smouha<br>Alexandria</p></div>
+    <div class="rv"><h3>Reach us</h3>
       <p><a href="tel:+2035850360">03 5850360</a><br><a href="tel:+2034272196">03 4272196</a></p>
       <p><a id="igLink" href="https://www.instagram.com/divineboutique.eg/" target="_blank" rel="noopener">@divineboutique.eg</a></p>
     </div>
@@ -734,8 +783,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script id="data-fallback">window.DIVINE_PRODUCTS={"updated":"2026-12-29","brand":"Divine","products":[{"id":"p01","name":"Statement Wrap Jacket","type":"jacket","price":0,"currency":"EGP","images":["p01.webp","p01-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhTVkJOIfzy/","colours":[{"name":"Burgundy","images":[]},{"name":"Brown","images":[]},{"name":"Black","images":[]}],"isNew":true,"description":"Statement wrap jacket with a wide belt, styled with zebra-print wide-leg trousers. The second photo shows the three colourways on the rail.","descriptionAr":"جاكيت راب بيلف وبحزام عريض، منسّق مع بنطلون واسع بطبع الحمار الوحشي. الصورة التانية بتوضّح التلات ألوان على الاستاند.","sizes":[]},{"id":"p02","name":"Fur & Leather Coat","type":"coat","price":0,"currency":"EGP","images":["p02.webp","p02-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhQ3JckoSIU/","colours":[],"isNew":true,"description":"Fur-collar coat with a leather finish, built for the cold evenings. The rail photo shows the colourways the boutique hung.","descriptionAr":"بالطو بياقة فرو وتشطيب جلد، معمول لليالي الشتا. صورة الاستاند بتوضّح الألوان اللي البوتيك عارضها.","sizes":[]},{"id":"p03","name":"Fringe Corset","type":"corset","price":0,"currency":"EGP","images":["p03.webp","p03-2.webp","p03-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhBSGm6Idsm/","colours":[{"name":"Brown","images":["p03.webp"]},{"name":"Burgundy","images":["p03-2.webp"]},{"name":"Black","images":["p03-3.webp"]}],"isNew":true,"description":"Strapless corset with a fringed hem, worn with jeans or wide trousers.","descriptionAr":"كورسيه بدون حمالات بطرف مهدّب، يتلبس مع جينز أو بنطلون واسع.","sizes":[]},{"id":"p04","name":"Tweed Set","type":"set","price":0,"currency":"EGP","images":["p04.webp","p04-2.webp","p04-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhLf04Onlh8/","colours":[{"name":"Navy","images":["p04.webp"]},{"name":"Brown","images":["p04-2.webp"]},{"name":"Burgundy","images":["p04-3.webp"]},{"name":"Black","images":[]}],"isNew":true,"description":"Tweed set with gold buttons, cut close to the body: jacket and mini skirt. The boutique lists it in navy, brown, burgundy and black.","descriptionAr":"طقم تويد بأزرار دهبي وقصة قريبة من الجسم: جاكيت وجيبة قصيرة. البوتيك بيقول إنه متوفر بكحلي وبني ونبيتي وأسود.","sizes":[]},{"id":"p05","name":"Bow-Tie Tweed Dress","type":"dress","price":0,"currency":"EGP","images":["p05.webp","p05-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhJI0C_novi/","colours":[{"name":"Cream","images":[]},{"name":"Black","images":[]}],"isNew":true,"description":"Tweed mini dress with a large bow at the neck and a pleated hem. The rail photo shows it in cream and black.","descriptionAr":"فستان تويد ميني بفيونكة كبيرة على الرقبة وطرف بليسيه. صورة الاستاند بتوضّحه بالكريمي والأسود.","sizes":[]},{"id":"p06","name":"Gold-Button Leather Co-ord","type":"co-ord","price":0,"currency":"EGP","images":["p06.webp","p06-2.webp","p06-3.webp","p06-4.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DgemMcIDSC2/","colours":[{"name":"Black","images":["p06.webp"]},{"name":"Cream","images":["p06-2.webp","p06-3.webp"]},{"name":"Olive","images":["p06-4.webp"]}],"isNew":true,"description":"Leather co-ord with statement gold buttons: jacket and wide trousers.","descriptionAr":"طقم جلد بأزرار دهبية لافتة: جاكيت وبنطلون واسع.","sizes":[]},{"id":"p07","name":"Cropped Collar Jacket","type":"jacket","price":0,"currency":"EGP","images":["p07.webp","p07-2.webp","p07-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhQHCISod38/","colours":[{"name":"Navy","images":["p07.webp"]},{"name":"Brown","images":["p07-2.webp"]},{"name":"Burgundy","images":["p07-3.webp"]}],"isNew":false,"description":"Cropped jacket with a wide collar, cut to sit at the waist.","descriptionAr":"جاكيت قصة قصيرة بياقة عريضة، بيقف على الوسط.","sizes":[]},{"id":"p08","name":"Shirt, Jacket & Belt Look","type":"set","price":0,"currency":"EGP","images":["p08.webp","p08-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhDPEo3IfIq/","colours":[{"name":"Brown","images":["p08.webp"]},{"name":"Burgundy","images":["p08-2.webp"]}],"isNew":false,"description":"Shirt, jacket and belt in one look — the checked shirt and the belt come with the jacket.","descriptionAr":"قميص وجاكيت وحزام في لوك واحد — القميص المخطط والحزام بييجوا مع الجاكيت.","sizes":[]},{"id":"p09","name":"Leather Co-ord","type":"co-ord","price":0,"currency":"EGP","images":["p09.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhBnjbMoXne/","colours":[],"isNew":false,"description":"Leather co-ord with gold buttons: jacket and matching skirt.","sizes":[],"descriptionAr":"طقم جلد بأزرار دهبية: جاكيت وجيبة متطابقين."},{"id":"p10","name":"Sequin Fur-Trim Set","type":"set","price":0,"currency":"EGP","images":["p10.webp","p10-2.webp","p10-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhIoVpinmSl/","colours":[{"name":"Burgundy","images":["p10.webp"]},{"name":"Black","images":["p10-2.webp"]},{"name":"White","images":[]}],"isNew":false,"description":"Sequin set with fur trim at the cuffs and hem: jacket and mini skirt. The rail photo shows burgundy, black and white.","descriptionAr":"طقم سيكوين بحواف فرو على الأكمام والطرف: جاكيت وجيبة قصيرة. صورة الاستاند بتوضّح النبيتي والأسود والأبيض.","sizes":[]},{"id":"p11","name":"Fur Trim Coat","type":"coat","price":0,"currency":"EGP","images":["p11.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhOJdhPocH2/","colours":[],"isNew":false,"description":"Coat with a fur trim collar and a belted waist.","sizes":[],"descriptionAr":"بالطو بياقة فرو وحزام على الوسط."},{"id":"p12","name":"Upgraded Jeans","type":"jeans","price":0,"currency":"EGP","images":["p12.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DgPwM2AOScK/","colours":[],"isNew":false,"description":"Straight jeans with a clean finish, styled with a knit.","sizes":[],"descriptionAr":"جينز مستقيم بتشطيب نضيف، منسّق مع تريكو."},{"id":"p13","name":"Chinese Buttoned Top","type":"top","price":0,"currency":"EGP","images":["p13.webp","p13-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Df19bgqDjoP/","colours":[{"name":"Burgundy","images":["p13.webp"]},{"name":"Black","images":["p13-2.webp"]},{"name":"White","images":[]}],"isNew":false,"description":"Chinese-buttoned top with a high collar, cut close to the body. The boutique lists it in black, burgundy and white.","descriptionAr":"توب بأزرار صينية وياقة عالية، قصة قريبة من الجسم. البوتيك بيقول إنه متوفر بأسود ونبيتي وأبيض.","sizes":[]},{"id":"p14","name":"Animal-Print Leather Jacket","type":"jacket","price":0,"currency":"EGP","images":["p14.webp","p14-2.webp","p14-3.webp","p14-4.webp","p14-5.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DfrwI6MDp3d/","colours":[{"name":"Red","images":["p14.webp","p14-5.webp"]},{"name":"Brown","images":["p14-2.webp"]},{"name":"Black","images":["p14-3.webp"]},{"name":"Beige","images":["p14-4.webp"]}],"isNew":false,"description":"Animal-print textured leather jacket with a belted waist, in the four colours the boutique posted.","descriptionAr":"جاكيت جلد بطبع حيواني وحزام على الوسط، بالأربع ألوان اللي البوتيك نزّلهم.","sizes":[]},{"id":"p15","name":"Statement Set","type":"set","price":0,"currency":"EGP","images":["p15.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DfkJkIEDnoL/","colours":[],"isNew":false,"description":"Statement set in red, cut as one look.","sizes":[],"descriptionAr":"طقم أحمر بلون واحد، متقصّ كـ لوك كامل."},{"id":"p16","name":"Full Fit Set","type":"set","price":0,"currency":"EGP","images":["p16.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Dey2AVfjlls/","colours":[],"isNew":false,"description":"Full fit set — top and trousers styled together.","sizes":[],"descriptionAr":"طقم كامل — توب وبنطلون منسّقين مع بعض."},{"id":"p17","name":"The Combo Set","type":"set","price":0,"currency":"EGP","images":["p17.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DexdXl_DGjb/","colours":[],"isNew":false,"description":"The combo: two pieces designed to be worn together.","sizes":[],"descriptionAr":"الكومبو: قطعتين معمولين يتلبسوا مع بعض."},{"id":"p18","name":"Winter Knit Set","type":"knit","price":0,"currency":"EGP","images":["p18.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Dew4-NxOlBz/","colours":[],"isNew":false,"description":"Winter knit set in a soft neutral.","sizes":[],"descriptionAr":"طقم تريكو شتوي بلون محايد ناعم."},{"id":"p19","name":"Volume Sleeve Top","type":"top","price":0,"currency":"EGP","images":["p19.webp","p19-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Ddgqi4AjEuA/","colours":[{"name":"Beige","images":["p19.webp"]},{"name":"Terracotta","images":["p19-2.webp"]}],"isNew":false,"description":"Top with a volume sleeve, a soft draped neckline and a high collar.","descriptionAr":"توب بأكمام منفوخة ورقبة ناعمة وياقة عالية.","sizes":[]},{"id":"p20","name":"Two-Tone Set","type":"set","price":0,"currency":"EGP","images":["p20.webp","p20-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DdOhB9EDiIz/","colours":[{"name":"Orange","images":["p20.webp"]},{"name":"Blue","images":["p20-2.webp"]}],"isNew":false,"description":"Two-tone striped set with a fitted waistcoat: waistcoat and wide trousers.","descriptionAr":"طقم مخطط بلونين مع فيست ضيّق على الوسط: فيست وبنطلون واسع.","sizes":[]}]};
-window.DIVINE_BRAND={"_readme":"Everything the boutique fills in later lives here. Nothing in this file is invented by the site.","sizeGuide":{"tops":{},"bottoms":{},"outerwear":{}},"model":{},"shipping":{"rates":{}},"stock":{},"discounts":{},"reviews":{},"orders":{"_note":"Where a placed order goes. Fill whatsapp and sheetEndpoint and every order is recorded and can be sent in one tap. Leave sheetEndpoint empty and the order still completes: the confirmation offers WhatsApp instead.","whatsapp":"201000000000","_whatsapp_note":"PLACEHOLDER — replace with the boutique's WhatsApp number, country code first, digits only, no + or spaces (an Egyptian mobile looks like 201012345678).","sheetEndpoint":"","_sheet_note":"PLACEHOLDER — paste the Google Apps Script web-app URL here (Deploy > New deployment > Web app > Anyone). The script appends each order as a row. Empty means orders are not recorded in a sheet."},"policy":{"shipping":"","returns":"","_note":"Optional extra wording for the Shipping and Returns drawers. Empty keeps the built-in sample wording."}};</script>
+<script id="data-fallback">window.DIVINE_PRODUCTS={"updated":"2026-12-29","brand":"Divine","products":[{"id":"p01","name":"Statement Wrap Jacket","type":"jacket","price":0,"currency":"EGP","images":["p01.webp","p01-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhTVkJOIfzy/","colours":[{"name":"Burgundy","images":[]},{"name":"Brown","images":[]},{"name":"Black","images":[]}],"isNew":true,"description":"Statement wrap jacket with a wide belt, styled with zebra-print wide-leg trousers. The second photo shows the three colourways on the rail.","descriptionAr":"جاكيت راب بيلف وبحزام عريض، منسّق مع بنطلون واسع بطبع الحمار الوحشي. الصورة التانية بتوضّح التلات ألوان على الاستاند.","sizes":[],"nameAr":"جاكيت راب بحزام"},{"id":"p02","name":"Fur & Leather Coat","type":"coat","price":0,"currency":"EGP","images":["p02.webp","p02-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhQ3JckoSIU/","colours":[],"isNew":true,"description":"Fur-collar coat with a leather finish, built for the cold evenings. The rail photo shows the colourways the boutique hung.","descriptionAr":"بالطو بياقة فرو وتشطيب جلد، معمول لليالي الشتا. صورة الاستاند بتوضّح الألوان اللي البوتيك عارضها.","sizes":[],"nameAr":"بالطو فرو وجلد"},{"id":"p03","name":"Fringe Corset","type":"corset","price":0,"currency":"EGP","images":["p03.webp","p03-2.webp","p03-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhBSGm6Idsm/","colours":[{"name":"Brown","images":["p03.webp"]},{"name":"Burgundy","images":["p03-2.webp"]},{"name":"Black","images":["p03-3.webp"]}],"isNew":true,"description":"Strapless corset with a fringed hem, worn with jeans or wide trousers.","descriptionAr":"كورسيه بدون حمالات بطرف مهدّب، يتلبس مع جينز أو بنطلون واسع.","sizes":[],"nameAr":"كورسيه بطرف مهدّب"},{"id":"p04","name":"Tweed Set","type":"set","price":0,"currency":"EGP","images":["p04.webp","p04-2.webp","p04-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhLf04Onlh8/","colours":[{"name":"Navy","images":["p04.webp"]},{"name":"Brown","images":["p04-2.webp"]},{"name":"Burgundy","images":["p04-3.webp"]},{"name":"Black","images":[]}],"isNew":true,"description":"Tweed set with gold buttons, cut close to the body: jacket and mini skirt. The boutique lists it in navy, brown, burgundy and black.","descriptionAr":"طقم تويد بأزرار دهبي وقصة قريبة من الجسم: جاكيت وجيبة قصيرة. البوتيك بيقول إنه متوفر بكحلي وبني ونبيتي وأسود.","sizes":[],"nameAr":"طقم تويد"},{"id":"p05","name":"Bow-Tie Tweed Dress","type":"dress","price":0,"currency":"EGP","images":["p05.webp","p05-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhJI0C_novi/","colours":[{"name":"Cream","images":[]},{"name":"Black","images":[]}],"isNew":true,"description":"Tweed mini dress with a large bow at the neck and a pleated hem. The rail photo shows it in cream and black.","descriptionAr":"فستان تويد ميني بفيونكة كبيرة على الرقبة وطرف بليسيه. صورة الاستاند بتوضّحه بالكريمي والأسود.","sizes":[],"nameAr":"فستان تويد بفيونكة"},{"id":"p06","name":"Gold-Button Leather Co-ord","type":"co-ord","price":0,"currency":"EGP","images":["p06.webp","p06-2.webp","p06-3.webp","p06-4.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DgemMcIDSC2/","colours":[{"name":"Black","images":["p06.webp"]},{"name":"Cream","images":["p06-2.webp","p06-3.webp"]},{"name":"Olive","images":["p06-4.webp"]}],"isNew":true,"description":"Leather co-ord with statement gold buttons: jacket and wide trousers.","descriptionAr":"طقم جلد بأزرار دهبية لافتة: جاكيت وبنطلون واسع.","sizes":[],"nameAr":"طقم جلد بأزرار ذهبي"},{"id":"p07","name":"Cropped Collar Jacket","type":"jacket","price":0,"currency":"EGP","images":["p07.webp","p07-2.webp","p07-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhQHCISod38/","colours":[{"name":"Navy","images":["p07.webp"]},{"name":"Brown","images":["p07-2.webp"]},{"name":"Burgundy","images":["p07-3.webp"]}],"isNew":false,"description":"Cropped jacket with a wide collar, cut to sit at the waist.","descriptionAr":"جاكيت قصة قصيرة بياقة عريضة، بيقف على الوسط.","sizes":[],"nameAr":"جاكيت بياقة قصيرة"},{"id":"p08","name":"Shirt, Jacket & Belt Look","type":"set","price":0,"currency":"EGP","images":["p08.webp","p08-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhDPEo3IfIq/","colours":[{"name":"Brown","images":["p08.webp"]},{"name":"Burgundy","images":["p08-2.webp"]}],"isNew":false,"description":"Shirt, jacket and belt in one look — the checked shirt and the belt come with the jacket.","descriptionAr":"قميص وجاكيت وحزام في لوك واحد — القميص المخطط والحزام بييجوا مع الجاكيت.","sizes":[],"nameAr":"لوك قميص وجاكيت وحزام"},{"id":"p09","name":"Leather Co-ord","type":"co-ord","price":0,"currency":"EGP","images":["p09.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhBnjbMoXne/","colours":[],"isNew":false,"description":"Leather co-ord with gold buttons: jacket and matching skirt.","sizes":[],"descriptionAr":"طقم جلد بأزرار دهبية: جاكيت وجيبة متطابقين.","nameAr":"طقم جلد"},{"id":"p10","name":"Sequin Fur-Trim Set","type":"set","price":0,"currency":"EGP","images":["p10.webp","p10-2.webp","p10-3.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhIoVpinmSl/","colours":[{"name":"Burgundy","images":["p10.webp"]},{"name":"Black","images":["p10-2.webp"]},{"name":"White","images":[]}],"isNew":false,"description":"Sequin set with fur trim at the cuffs and hem: jacket and mini skirt. The rail photo shows burgundy, black and white.","descriptionAr":"طقم سيكوين بحواف فرو على الأكمام والطرف: جاكيت وجيبة قصيرة. صورة الاستاند بتوضّح النبيتي والأسود والأبيض.","sizes":[],"nameAr":"طقم سيكوين بحواف فرو"},{"id":"p11","name":"Fur Trim Coat","type":"coat","price":0,"currency":"EGP","images":["p11.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DhOJdhPocH2/","colours":[],"isNew":false,"description":"Coat with a fur trim collar and a belted waist.","sizes":[],"descriptionAr":"بالطو بياقة فرو وحزام على الوسط.","nameAr":"بالطو بحواف فرو"},{"id":"p12","name":"Upgraded Jeans","type":"jeans","price":0,"currency":"EGP","images":["p12.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DgPwM2AOScK/","colours":[],"isNew":false,"description":"Straight jeans with a clean finish, styled with a knit.","sizes":[],"descriptionAr":"جينز مستقيم بتشطيب نضيف، منسّق مع تريكو.","nameAr":"جينز مطوّر"},{"id":"p13","name":"Chinese Buttoned Top","type":"top","price":0,"currency":"EGP","images":["p13.webp","p13-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Df19bgqDjoP/","colours":[{"name":"Burgundy","images":["p13.webp"]},{"name":"Black","images":["p13-2.webp"]},{"name":"White","images":[]}],"isNew":false,"description":"Chinese-buttoned top with a high collar, cut close to the body. The boutique lists it in black, burgundy and white.","descriptionAr":"توب بأزرار صينية وياقة عالية، قصة قريبة من الجسم. البوتيك بيقول إنه متوفر بأسود ونبيتي وأبيض.","sizes":[],"nameAr":"توب بأزرار صينية"},{"id":"p14","name":"Animal-Print Leather Jacket","type":"jacket","price":0,"currency":"EGP","images":["p14.webp","p14-2.webp","p14-3.webp","p14-4.webp","p14-5.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DfrwI6MDp3d/","colours":[{"name":"Red","images":["p14.webp","p14-5.webp"]},{"name":"Brown","images":["p14-2.webp"]},{"name":"Black","images":["p14-3.webp"]},{"name":"Beige","images":["p14-4.webp"]}],"isNew":false,"description":"Animal-print textured leather jacket with a belted waist, in the four colours the boutique posted.","descriptionAr":"جاكيت جلد بطبع حيواني وحزام على الوسط، بالأربع ألوان اللي البوتيك نزّلهم.","sizes":[],"nameAr":"جاكيت جلد بطبع حيواني"},{"id":"p15","name":"Statement Set","type":"set","price":0,"currency":"EGP","images":["p15.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DfkJkIEDnoL/","colours":[],"isNew":false,"description":"Statement set in red, cut as one look.","sizes":[],"descriptionAr":"طقم أحمر بلون واحد، متقصّ كـ لوك كامل.","nameAr":"طقم ستايتمنت"},{"id":"p16","name":"Full Fit Set","type":"set","price":0,"currency":"EGP","images":["p16.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Dey2AVfjlls/","colours":[],"isNew":false,"description":"Full fit set — top and trousers styled together.","sizes":[],"descriptionAr":"طقم كامل — توب وبنطلون منسّقين مع بعض.","nameAr":"طقم بقَصّة واسعة"},{"id":"p17","name":"The Combo Set","type":"set","price":0,"currency":"EGP","images":["p17.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DexdXl_DGjb/","colours":[],"isNew":false,"description":"The combo: two pieces designed to be worn together.","sizes":[],"descriptionAr":"الكومبو: قطعتين معمولين يتلبسوا مع بعض.","nameAr":"طقم كومبو"},{"id":"p18","name":"Winter Knit Set","type":"knit","price":0,"currency":"EGP","images":["p18.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Dew4-NxOlBz/","colours":[],"isNew":false,"description":"Winter knit set in a soft neutral.","sizes":[],"descriptionAr":"طقم تريكو شتوي بلون محايد ناعم.","nameAr":"طقم تريكو شتوي"},{"id":"p19","name":"Volume Sleeve Top","type":"top","price":0,"currency":"EGP","images":["p19.webp","p19-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/Ddgqi4AjEuA/","colours":[{"name":"Beige","images":["p19.webp"]},{"name":"Terracotta","images":["p19-2.webp"]}],"isNew":false,"description":"Top with a volume sleeve, a soft draped neckline and a high collar.","descriptionAr":"توب بأكمام منفوخة ورقبة ناعمة وياقة عالية.","sizes":[],"nameAr":"توب بأكمام منفوشة"},{"id":"p20","name":"Two-Tone Set","type":"set","price":0,"currency":"EGP","images":["p20.webp","p20-2.webp"],"available":true,"source":"https://www.instagram.com/divineboutique.eg/p/DdOhB9EDiIz/","colours":[{"name":"Orange","images":["p20.webp"]},{"name":"Blue","images":["p20-2.webp"]}],"isNew":false,"description":"Two-tone striped set with a fitted waistcoat: waistcoat and wide trousers.","descriptionAr":"طقم مخطط بلونين مع فيست ضيّق على الوسط: فيست وبنطلون واسع.","sizes":[],"nameAr":"طقم بلونين"}]};</script>
 <script src="config.js"></script>
 <!-- ===== PIXELS — switch on by pasting the IDs in config.js (pixels.meta / pixels.tiktok) =====
      Both IDs are empty, so no pixel script loads and no event leaves the page.
@@ -788,7 +836,7 @@ window.DIVINE_AR = {
   "Piece or type": "قطعة أو نوع", "Category": "الفئة", "Size": "المقاس", "Colour": "اللون", "Price": "السعر", "Qty": "الكمية",
   "More from the house": "كمان من البيت",
   "Transfer to the boutique wallet, then send the order number.": "حوّلي على محفظة البوتيك، وبعدين ابعتي رقم الطلب.",
-  "Cash on delivery": "الدفع عند الاستلام",
+  "Cash on delivery": "الدفع عند الاستلام", "You pay the courier when your order arrives.": "بتدفعي للمندوب لما الأوردر يوصل",
   "Pay the courier when the order arrives.": "بتدفعي للمندوب لما الطلب يوصل.",
   "The boutique's WhatsApp number is a slot to fill at handover — until then, copy the order and send it to them on Instagram.": "رقم واتساب البوتيك بيتحط وقت التسليم — لحد ساعتها انسخي الطلب وابعتيه ليهم على إنستجرام.",
   "Clear all": "امسحي الكل", "Show results": "اعرضي النتايج",
@@ -796,7 +844,7 @@ window.DIVINE_AR = {
   "Bottoms": "بناطيل", "Other": "تانية",
   "New season": "موسم جديد", "View": "شوفي", "Sample price": "سعر تجريبي",
   "Sizes": "المقاسات", "on request": "عند الطلب", "Add to bag": "ضيفي للشنطة",
-  "Last pieces": "آخر قطع", "Price on request": "السعر عند الطلب",
+  "Last pieces": "آخر قطع", "Price on request": "السعر عند الطلب", "piece": "قطعة", "pieces": "قطع",
   "Delivery across Egypt": "توصيل لكل مصر", "To every governorate": "لكل المحافظات",
   "Exchange & return": "استبدال واسترجاع", "Message us and we arrange it": "كلّمينا وإحنا نرتّبها",
   "Confirmed before payment": "تأكيد قبل الدفع", "You approve the total first": "إنتي اللي بتوافقي على الإجمالي الأول",
@@ -923,7 +971,7 @@ window.DIVINE_AR = {
   "Notes": "ملاحظات",
   "Payment method": "طريقة الدفع",
   "Payment": "الدفع",
-  "Cash on delivery — agreed with the boutique on confirmation": "الدفع عند الاستلام — بيتّفق عليه مع البوتيك عند التأكيد",
+  "Cash on delivery — you pay the courier when your order arrives.": "الدفع عند الاستلام — بتدفعي للمندوب لما الأوردر يوصل",
   "Order request sent": "تم إرسال الطلب",
   "The boutique will confirm the total, shipping and delivery date. Nothing has been paid.": "البوتيك هيأكد الإجمالي والشحن وميعاد التوصيل. مفيش أي مبلغ اتدفع.",
   "No account needed": "مفيش حساب مطلوب",
@@ -954,13 +1002,14 @@ window.DIVINE_AR = {
   "Price on request": "السعر من البوتيك",
   "Sample price — prices come from the boutique. Nothing on this page is a price you pay.": "سعر تجريبي — الأسعار بتيجي من البوتيك. مفيش سعر على الصفحة دي بتدفعيه.",
   "Keep this reference — it is how the boutique finds your order.": "احتفظي بالرقم ده — البوتيك بيلاقي طلبك بيه.",
-  "jacket": "جاكيت", "coat": "بالطو", "set": "طقم", "co-ord": "طقم", "corset": "كورسيه",
+  "Prices come from the boutique. The price filter starts working once they are added.": "الأسعار بتيجي من البوتيك، وفلتر السعر هيشتغل أول ما تتضاف.", "Two sample pieces — nothing is charged.": "قطعتين تجريبيتين — مفيش أي مبلغ بيتحصّل",
+  "jacket": "جاكيت", "Your name": "اسمك", "coat": "بالطو", "set": "طقم", "co-ord": "طقم", "corset": "كورسيه", "colour": "لون", "colours": "ألوان", "Save": "احفظي", "All colours": "كل الألوان",
   "top": "توب", "blazer": "بليزر", "dress": "فستان", "jeans": "بنطلون", "knit": "تريكو", "look": "لوك"
 };
 window.DIVINE_AR_RULES = [
   [/^(\d+) pieces?$/i, "$1 قطعة"],
   [/^(\d+) of (\d+)$/i, "$1 من $2"],
-  [/^(\d+) colour(s)?$/i, "$1 لون"],
+  [/^(\d+) colour(s)?$/i, "$1 ألوان"],
   [/^DIVINE · (.+)$/, function(m){ var t={"jacket":"جاكيت","coat":"بالطو","set":"طقم","co-ord":"طقم","corset":"كورسيه","top":"توب","blazer":"بليزر","dress":"فستان","jeans":"بنطلون","knit":"تريكو","look":"لوك"}; return "Divine · " + (t[m[1]] || m[1]); }],
   [/^Shipping to (.+)$/, "الشحن لـ $1"],
   [/^Delivering to: (.+)$/, "التوصيل لـ: $1"],
@@ -1174,6 +1223,8 @@ window.DIVINE_AR_RULES = [
       }
     }catch(e){}
   }
+  /* the brand's own English name stays the key; Arabic gets its own label */
+  function pn(p){ return (LANG==="ar" && p && p.nameAr) ? p.nameAr : (p ? p.name : ""); }
   function find(id){ for(var i=0;i<products.length;i++){ if(products[i].id===id) return products[i]; } return null; }
   function save(){ try{ localStorage.setItem("divine_cart_v2", JSON.stringify(cart)); }catch(e){} }
   function count(){ var n=0; for(var k in cart){ n += cart[k].qty; } return n; }
@@ -1219,17 +1270,17 @@ window.DIVINE_AR_RULES = [
   function card(p){
     /* the boutique has not given prices, so the card never shows 0 EGP: one note above the
        grid says the prices are sample, and every card says price on request. */
-    var price = (p.price!=null && p.price>0) ? money(p.price)+'<em class="sptag">Sample price</em>' : T("Price on request");
+    var price = (p.price!=null && p.price>0) ? money(p.price)+'<em class="sptag">Sample price</em>' : '';
     var img = imgOf(p);
-    var colours = (p.colours && p.colours.length) ? '<span class="colours">'+p.colours.length+' colour'+(p.colours.length>1?'s':'')+'</span>' : '';
+    var colours = (p.colours && p.colours.length) ? '<span class="colours">'+p.colours.length+' '+T(p.colours.length>1?"colours":"colour")+'</span>' : '';
     return '<article class="card rv in">'+
-      '<a class="ph" href="#item/'+p.id+'"><img src="'+img+'" alt="'+esc(p.name)+'" loading="lazy" width="640" height="800">'+
+      '<a class="ph" href="#item/'+p.id+'"><img src="'+img+'" alt="'+esc(pn(p))+'" loading="lazy" width="640" height="800">'+
         (p.isNew?'<span class="tag">New season</span>':'<span class="tag">'+p.type+'</span>')+
         '<span class="quick">View</span></a>'+
-      '<button class="heart'+(wish[p.id]?' on':'')+'" data-wish="'+p.id+'" aria-label="Save '+esc(p.name)+'">'+HEART+'</button>'+
+      '<button class="heart'+(wish[p.id]?' on':'')+'" data-wish="'+p.id+'" aria-label="'+esc(T("Save"))+' '+esc(pn(p))+'">'+HEART+'</button>'+
       '<div class="body">'+
-        '<a class="brandline" href="#item/'+p.id+'">DIVINE · '+p.type+'</a>'+
-        '<h3><a href="#item/'+p.id+'">'+esc(p.name)+'</a></h3>'+
+        '<a class="brandline" href="#item/'+p.id+'">DIVINE · '+T(p.type)+'</a>'+
+        '<h3><a href="#item/'+p.id+'">'+esc(pn(p))+'</a></h3>'+
         '<div class="priceline"><span>'+price+'</span>'+colours+'</div>'+
         ((p.sizes&&p.sizes.length) ? '<div class="sizesline">'+T("Sizes")+' <b>'+p.sizes.join(" · ")+'</b></div>' : '')+
         (stockOf(p.id) ? '<span class="stocktag">'+esc(stockOf(p.id))+'</span>' : '')+
@@ -1297,7 +1348,7 @@ window.DIVINE_AR_RULES = [
     products.forEach(function(p){ pColours(p).forEach(function(c){ if(cols.indexOf(c)<0) cols.push(c); }); });
     $("fColours").innerHTML = cols.map(function(c){
       var bg = SWATCH[c] ? SWATCH[c] : "linear-gradient(135deg,#5c1f2e,#22304a 50%,#cbb79a)";
-      return '<button data-col="'+esc(c)+'" class="'+(F.colours.indexOf(c)>=0?'on':'')+'" title="'+esc(c)+'" style="background:'+bg+'"></button>';
+      return '<button data-col="'+esc(c)+'" class="'+(F.colours.indexOf(c)>=0?'on':'')+'" title="'+esc(tv(c))+'" style="background:'+bg+'"></button>';
     }).join("");
     var maxP = 0; products.forEach(function(p){ if(p.price!=null && p.price>maxP) maxP = p.price; });
     if(maxP > 0){
@@ -1306,8 +1357,8 @@ window.DIVINE_AR_RULES = [
       $("fRange").oninput = function(){ F.max = +this.value; $("fRangeVal").textContent = this.value + " " + cur; };
     } else {
       $("fPrice").innerHTML = '<input class="frange" type="range" min="0" max="100" value="100" disabled>'+
-        '<div class="frlab"><span>0 '+cur+'</span><span>—</span></div>'+
-        '<p class="fnote">The boutique has not sent prices yet, so every piece sits at 0 '+cur+'. The range filter starts working the moment real prices are added.</p>';
+        '<div class="frlab"><span>—</span><span>—</span></div>'+
+        '<p class="fnote">'+T("Prices come from the boutique. The price filter starts working once they are added.")+'</p>';
     }
   }
 
@@ -1319,7 +1370,7 @@ window.DIVINE_AR_RULES = [
   function add(id, colour, size){
     var k = keyOf(id, colour, size);
     if(cart[k]) cart[k].qty++; else cart[k] = {id:id, colour:colour||"", size:size||"", qty:1};
-    save(); renderCart(); toast("Added to bag");
+    save(); renderCart(); toast(T("Added to bag"));
     divineTrack("AddToCart", {content_ids:[id], content_type:"product", value:(find(id)&&find(id).price)||0, currency:cur}, id);
   }
   function renderCart(){
@@ -1330,13 +1381,13 @@ window.DIVINE_AR_RULES = [
     if(!keys.length){
       $("cartBody").innerHTML = '<p class="empty">Your bag is empty. Add a piece from the shop, or load a sample bag to try the whole flow.</p>'+
         '<div class="emptybox"><button class="btn solid block" id="loadSample" type="button">Load sample bag</button>'+
-        '<p class="hint">Two sample pieces, 0 EGP — nothing is charged.</p></div>';
+        '<p class="hint">'+T("Two sample pieces — nothing is charged.")+'</p></div>';
     } else {
       $("cartBody").innerHTML = keys.map(function(k){
         var it = cart[k], p = find(it.id); if(!p) return "";
         var meta = [T(p.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
         return '<div class="line"><img src="'+imgOf(p)+'" alt="">'+
-          '<div class="info"><b>'+esc(p.name)+'</b><span>'+esc(meta.join(" · "))+'</span>'+
+          '<div class="info"><b>'+esc(pn(p))+'</b><span>'+esc(meta.join(" · "))+'</span>'+
           '<div class="qty"><button data-dec="'+k+'">−</button><span>'+it.qty+'</span><button data-inc="'+k+'">+</button></div></div>'+
           '<button class="rm" data-rm="'+k+'">Remove</button></div>';
       }).join("");
@@ -1467,17 +1518,17 @@ window.DIVINE_AR_RULES = [
       p.sizes.map(function(sz){ return '<button class="sw'+(sz===itemState.size?' on':'')+'" data-size="'+sz+'">'+sz+'</button>'; }).join("")+'</div>');
     $("itemPage").innerHTML =
       '<a class="backlink" href="#">← Back to the shop</a>'+
-      '<div class="item-head"><span class="brandline">DIVINE · '+p.type+'</span><h1>'+esc(p.name)+'</h1>'+
+      '<div class="item-head"><span class="brandline">DIVINE · '+T(p.type)+'</span><h1>'+esc(pn(p))+'</h1>'+
       '<p>'+esc((LANG==="ar" && p.descriptionAr) ? p.descriptionAr : (p.description||""))+'</p></div>'+
       '<div class="item-grid">'+
         '<div><div class="gal-main">'+(main
-          ? '<img id="galMain" src="'+main+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'
+          ? '<img id="galMain" src="'+main+'" alt="'+esc(pn(p))+'" loading="lazy" decoding="async">'
           : '<div class="nophoto" id="galMain"><span>'+esc(T("Photo coming from the boutique"))+'</span></div>')+'</div>'+
           (photos.length>1?'<div class="thumbs">'+photos.map(function(src,i){ return '<button class="'+(i===itemState.img?'on':'')+'" data-img="'+i+'"><img src="'+src+'" alt=""></button>'; }).join("")+'</div>':'')+
         '</div>'+
         '<div>'+
           colourHtml + sizeHtml +
-          '<div class="item-price">'+(p.price!=null?money(p.price):"Price on request")+'</div>'+
+          '<div class="item-price">'+((p.price!=null&&p.price>0)?money(p.price):T("Price on request"))+'</div>'+
           (stockOf(p.id) ? '<span class="stocktag">'+esc(stockOf(p.id))+'</span>' : '')+
           '<p class="hint" style="margin-bottom:14px">Your order is confirmed by the boutique before anything is charged. No card details are taken here.</p>'+
           '<button class="btn solid block" id="itemAdd">Add to bag</button>'+
@@ -1492,7 +1543,7 @@ window.DIVINE_AR_RULES = [
         var pieces = (st.pieces||[]).map(function(id){
           var q = find(id); if(!q) return '';
           var im = imgOf(q);
-          return '<a class="sp" href="#item/'+q.id+'"><img src="'+im+'" alt="'+esc(q.name)+'"><span><b>'+esc(q.name)+'</b><span>'+q.type+' · '+money(q.price)+'</span></span></a>';
+          return '<a class="sp" href="#item/'+q.id+'"><img src="'+im+'" alt="'+esc(pn(q))+'"><span><b>'+esc(pn(q))+'</b><span>'+T(q.type)+' · '+(q.price>0?money(q.price):T("Price on request"))+'</span></span></a>';
         }).join("");
         return '<div class="styling"><h2>Styled by the house</h2><div class="sub">Shot by Divine — tap a piece to open it</div>'+
           '<div class="style-grid"><div class="style-look"><img src="'+st.image+'" alt="Divine styling"><span class="lbl">The look</span></div>'+
@@ -1523,7 +1574,7 @@ window.DIVINE_AR_RULES = [
       drawItem(p);
     };
     var bar = $("stickyBar");
-    bar.innerHTML = '<div class="nm">'+esc(p.name)+'<span>'+esc(tv((p.colours&&p.colours[itemState.colour])?p.colours[itemState.colour].name:""))+(itemState.size?' · '+itemState.size:'')+'</span></div>'+
+    bar.innerHTML = '<div class="nm">'+esc(pn(p))+'<span>'+esc(tv((p.colours&&p.colours[itemState.colour])?p.colours[itemState.colour].name:""))+(itemState.size?' · '+itemState.size:'')+'</span></div>'+
       '<button class="btn solid" id="stickyAdd">Add to bag</button>';
     $("stickyAdd").onclick = function(){ add(p.id, (p.colours&&p.colours.length)?p.colours[itemState.colour].name:"", (p.sizes&&p.sizes.length)?itemState.size:""); openCart(); };
     bar.className = "stickybar";
@@ -1573,7 +1624,7 @@ window.DIVINE_AR_RULES = [
       note:(pay.enabled?"Pay securely on the gateway.":((pay.card&&pay.card.note)||"Coming soon — card payment is not live yet.")), usable:!!pay.enabled});
     var walletReady = !!(pay.wallet && (pay.wallet.vodafoneCash || pay.wallet.instapay));
     if((!pay.wallet || pay.wallet.enabled!==false) && walletReady) m.push({id:"wallet", label:(pay.wallet&&pay.wallet.label)||"E-wallet (Vodafone Cash / InstaPay)", note:"Transfer to the boutique wallet, then send the order number.", usable:true});
-    if(!pay.cod || pay.cod.enabled!==false) m.push({id:"cod", label:(pay.cod&&pay.cod.label)||"Cash on delivery", note:"Pay the courier when the order arrives.", usable:true});
+    if(!pay.cod || pay.cod.enabled!==false) m.push({id:"cod", label:(pay.cod&&pay.cod.label)||"Cash on delivery", note:"You pay the courier when your order arrives.", usable:true});
     return m;
   }
   function startCardPayment(order){
@@ -1586,9 +1637,9 @@ window.DIVINE_AR_RULES = [
       var it=cart[k], p=find(it.id); if(!p) return "";
       n+=it.qty;
       var meta=[T(p.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
-      return '<div class="srow"><span>'+esc(p.name)+' <i>×'+it.qty+' · '+esc(meta.join(", "))+'</i></span><b>'+(p.price!=null?money(p.price*it.qty):"—")+'</b></div>';
+      return '<div class="srow"><span>'+esc(pn(p))+' <i>×'+it.qty+' · '+esc(meta.join(", "))+'</i></span><b>'+((p.price!=null&&p.price>0)?money(p.price*it.qty):T("Price on request"))+'</b></div>';
     }).join("");
-    return '<div class="summary">'+rows+'<div class="srow stotal"><span>'+n+' piece'+(n===1?'':'s')+'</span><b>'+totalText()+'</b></div></div>';
+    return '<div class="summary">'+rows+'<div class="srow stotal"><span>'+n+' '+T(n===1?"piece":"pieces")+'</span><b>'+totalText()+'</b></div></div>';
   }
   function openCheckout(){
     if(!count()) return;
@@ -1598,15 +1649,14 @@ window.DIVINE_AR_RULES = [
     $("sheet").innerHTML =
       '<h3>'+T("Place your order")+'<span class="samplemark inline">'+T("SAMPLE")+'</span></h3>'+
       '<div class="steps-ind"><b>'+T("1 Details &amp; payment")+'</b><i>'+T("2 Confirmation")+'</i></div>'+
-      '<div class="demonote"><b>'+T("Demo order — nothing is charged")+'</b><span>'+T("This is a sample design concept. No payment is taken, no card details are asked for, and the boutique does not receive this order.")+'</span></div>'+
       summaryRows()+
       '<form id="orderForm">'+
-        '<div class="field"><label>'+T("Full name")+'</label><input name="name" required autocomplete="name" placeholder="'+T("Demo Customer")+'"><button class="demofill" type="button" id="demoFill">'+T("Fill demo details")+'</button></div>'+
+        '<div class="field"><label>'+T("Full name")+'</label><input name="name" required autocomplete="name" placeholder="'+T("Your name")+'"></div>'+
         '<div class="field"><label>'+T("Mobile (WhatsApp)")+'</label><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="'+T("01xxxxxxxxx")+'"></div>'+
         '<div class="field"><label>'+T("City / governorate")+'</label><select name="city" required style="width:100%;background:#161616;border:1px solid var(--line);color:var(--cream);border-radius:6px;padding:12px;font-size:14px;font-family:inherit">'+
           '<option value="">'+T("Choose a governorate")+'</option>'+GOVS.map(function(g){ return '<option value="'+g+'">'+esc(tv(g))+'</option>'; }).join("")+'</select></div>'+
         '<div class="field" id="shipBox"><label>Shipping</label><div class="srow" style="padding:0"><span id="shipLabel">Calculated by the boutique</span><b id="shipVal">Confirmed by the boutique</b></div></div>'+
-        '<div class="field"><label>Discount code</label><div style="display:flex;gap:8px"><input name="code" placeholder="Enter code" autocomplete="off" style="flex:1"><button class="btn ghost" type="button" id="applyCode" style="padding:12px 14px;font-size:10px">Apply</button></div><p class="hint" id="codeMsg" style="margin:6px 0 0"></p></div>'+
+        '<div class="field"><label>Discount code</label><div style="display:flex;gap:8px"><input name="code" placeholder="Enter code" autocomplete="off" style="flex:1"><button class="btn ghost" type="button" id="applyCode" style="padding:12px 14px;font-size:12px">Apply</button></div><p class="hint" id="codeMsg" style="margin:6px 0 0"></p></div>'+
         '<div class="field"><label>Address</label><textarea name="address" rows="2"></textarea></div>'+
         '<div class="field"><label>Notes</label><textarea name="note" rows="2"></textarea></div>'+
         '<div class="payhead">Payment method</div>'+
@@ -1665,7 +1715,7 @@ window.DIVINE_AR_RULES = [
       if(mm.id==="card"){ var r=startCardPayment({number:num}); if(!r.ok){ toast("Card payment is not connected yet"); return; } }
       var items=Object.keys(cart).map(function(k){
         var it=cart[k], p=find(it.id);
-        return {id:it.id, name:p?p.name:it.id, type:p?p.type:"", colour:it.colour, size:it.size, qty:it.qty, price:(p&&p.price!=null)?p.price:null, image:(p&&p.images&&p.images[0])||""};
+        return {id:it.id, name:p?pn(p):it.id, type:p?p.type:"", colour:it.colour, size:it.size, qty:it.qty, price:(p&&p.price!=null)?p.price:null, image:(p&&p.images&&p.images[0])||""};
       });
       var shipRate = (BD.shipping && BD.shipping.rates && BD.shipping.rates[f.city]!=null) ? BD.shipping.rates[f.city] : null;
       var order={number:num, at:new Date().toISOString(), items:items, customer:f, total:total(),
@@ -1733,12 +1783,13 @@ window.DIVINE_AR_RULES = [
     if(!order){ location.hash=""; return; }
     var items = order.items.map(function(it){
       var meta=[T(it.type)]; if(it.colour) meta.push(tv(it.colour)); if(it.size) meta.push(T("Size")+" "+it.size);
-      return '<div class="oitem"><img src="'+esc(it.image)+'" alt=""><div class="oi"><b>'+esc(it.name)+'</b><span>'+esc(meta.join(" · "))+'</span><span>'+T("Qty")+' '+it.qty+((it.price!=null && it.price>0) ? ' · '+money(it.price*it.qty) : '')+'</span></div></div>';
+      return '<div class="oitem"><img src="'+esc(it.image)+'" alt=""><div class="oi"><b>'+esc((find(it.id)?pn(find(it.id)):"") || it.name)+'</b><span>'+esc(meta.join(" · "))+'</span><span>'+T("Qty")+' '+it.qty+((it.price!=null && it.price>0) ? ' · '+money(it.price*it.qty) : '')+'</span></div></div>';
     }).join("");
     $("orderPage").innerHTML =
       '<a class="backlink" href="#">'+T("← Back to the shop")+'</a>'+
       '<div class="order-card">'+
         '<span class="samplemark">'+T("SAMPLE")+'</span>'+
+        '<div class="demonote"><b>'+T("Demo order — nothing is charged")+'</b><span>'+T("This is a sample design concept. No payment is taken, no card details are asked for, and the boutique does not receive this order.")+'</span></div>'+
         '<h1>'+T("Order saved")+'</h1>'+
         '<div class="oref">'+T("Reference")+' '+esc(order.number)+'</div>'+
         '<p class="hint" style="margin-top:8px">'+T("The boutique will confirm the total, shipping and delivery date. Nothing has been paid.")+'</p>'+
@@ -1747,10 +1798,10 @@ window.DIVINE_AR_RULES = [
         (order.discount? '<div class="srow"><span>'+T("Discount")+' '+esc(order.discountLabel||"")+'</span><b>−'+money(order.discount)+'</b></div>':'')+
         '<div class="ototal"><span>'+T("Total")+'</span><b'+(order.total==null?' class="long"':'')+'>'+(order.total==null ? T("To be confirmed by the boutique") : money(order.total))+'</b></div>'+
         '<div class="srow payrow"><span>'+T("Payment")+'</span><b>'+
-          (order.payment==="cod" ? T("Cash on delivery — agreed with the boutique on confirmation")
+          (order.payment==="cod" ? T("Cash on delivery — you pay the courier when your order arrives.")
                                  : esc(T(order.paymentLabel||order.payment)))+'</b></div>'+
         '<p class="hint">'+T("Delivering to")+': '+esc(order.customer.name)+' · '+esc(order.customer.phone)+' · '+esc(tv(order.customer.city))+'</p>'+
-        '<div class="actions"><a class="btn ghost" href="shipping.html">'+T("Shipping")+'</a><a class="btn ghost" href="returns.html">'+T("Returns")+'</a></div>'+
+        '<div class="actions"><a class="btn ghost" href="shipping.html">'+T("Shipping")+'</a></div>'+
         '<p class="hint" style="margin-top:14px">'+T("Shipping is quoted to your governorate before you pay, and exchange is arranged with the boutique on the same thread.")+'</p>'+
         '<p class="hint">'+T("Quote this reference when you message the boutique.")+'</p>'+
         (waLink(order)
