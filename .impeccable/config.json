@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "cream-palette",
+      "kicker-above-heading",
+      "hero-eyebrow-chip",
+      "marquee",
+      "numbered-section-labels"
+    ],
+    "ignoreFiles": [
+      "**/_attic/**",
+      "**/index (2).html",
+      "**/index (4).html",
+      "**/index (5).html",
+      "**/services (4).html"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2027-01-01T14:13:14.099Z",
+        "reason": "Display serif chosen for the shop's voice"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2027-01-01T14:13:14.602Z",
+        "reason": "Body sans chosen for legibility"
+      }
+    ]
+  }
+}
