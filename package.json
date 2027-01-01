@@ -1,0 +1,13 @@
+{
+  "name": "site-samples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Design samples for local businesses. Every sample is scanned before it reaches a prospect.",
+  "scripts": {
+    "design:check": "node scripts/design-check.mjs",
+    "design:check:url": "node scripts/design-check.mjs --url"
+  },
+  "devDependencies": {
+    "impeccable": "4.13.22"
+  }
+}
