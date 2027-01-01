@@ -132,8 +132,8 @@
   .hero .bg{position:absolute;top:-8%;left:0;right:0;bottom:-8%;z-index:-2}
   .hero .bg picture{display:block;width:100%;height:100%}
   .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 4%;filter:saturate(.92)}
-  .hero:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;z-index:-1;
-    background:linear-gradient(180deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,.15) 34%,rgba(10,10,10,.9) 100%)}
+  .hero .hero-veil{position:absolute;top:0;left:0;right:0;bottom:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,.42) 34%,rgba(10,10,10,.9) 100%)}
   .hero-in{max-width:1280px;margin:0 auto;padding:0 22px 48px;width:100%}
   .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,14vw,160px);line-height:.86;letter-spacing:.04em}
@@ -203,7 +203,7 @@
   .contact{border-top:1px solid var(--line)}
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
   @media(max-width:860px){.cols{grid-template-columns:1fr;gap:16px}}
-  .cols h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .cols h3,.cols h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
   .cols p,.cols a{font-size:14px;line-height:1.9;color:var(--cream-dim)}
   .cols a:hover{color:var(--cream)}
   footer{border-top:1px solid var(--line);padding:26px 22px;text-align:center;color:#b3aca2;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
@@ -235,7 +235,7 @@
   .qty{display:inline-flex;align-items:center;gap:10px;margin-top:8px;border:1px solid var(--line);border-radius:999px;padding:4px 8px}
   .qty button{background:transparent;border:0;color:var(--cream);font-size:14px;width:20px}
   .qty span{font-size:12px;min-width:14px;text-align:center}
-  .line .rm{background:transparent;border:0;color:#6f6960;font-size:12px;letter-spacing:.12em;text-transform:uppercase;align-self:flex-start}
+  .line .rm{background:transparent;border:0;color:#9a948a;font-size:12px;letter-spacing:.12em;text-transform:uppercase;align-self:flex-start}
   .drawer-foot{border-top:1px solid var(--line);padding:16px 18px}
   .total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
   .total b{font-family:var(--serif);font-size:20px;color:var(--cream);letter-spacing:.02em;text-transform:none}
@@ -279,7 +279,7 @@
   .quick{position:absolute;left:0;right:0;bottom:0;background:rgba(10,10,10,.82);color:var(--cream);text-align:center;
     font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:9px;opacity:0;transition:.3s}
   .card .ph:hover .quick{opacity:1}
-  .steps-ind{display:flex;gap:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6f6960;margin-bottom:16px}
+  .steps-ind{display:flex;gap:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a948a;margin-bottom:16px}
   .steps-ind b{color:var(--gold);font-weight:500}
   .pdp{display:grid;grid-template-columns:1fr;gap:16px}
   @media(min-width:620px){.pdp{grid-template-columns:1fr 1fr;gap:22px}}
@@ -290,7 +290,7 @@
   .size.on{border-color:var(--gold);color:var(--gold)}
   .summary{background:#141414;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:16px}
   .srow{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--cream-dim);padding:5px 0}
-  .srow i{font-style:normal;color:#6f6960}
+  .srow i{font-style:normal;color:#9a948a}
   .srow b{color:var(--cream);font-weight:400;white-space:nowrap}
   .srow.stotal{border-top:1px solid var(--line);margin-top:6px;padding-top:9px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
   .payhead{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:18px 0 10px}
@@ -458,7 +458,7 @@
   .social a:hover{border-color:var(--gold);color:var(--gold)}
   .social svg{width:16px;height:16px}
   .foot-bottom{max-width:1280px;margin:26px auto 0;padding-top:16px;border-top:1px solid var(--line);
-    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6f6960}
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a948a}
   @media(max-width:760px){ .foot-in{grid-template-columns:1fr 1fr;gap:24px} .foot .fbrand{font-size:18px} }
   .styling{margin-top:40px}
   .styling h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,4vw,30px);margin:0 0 6px}
@@ -481,7 +481,7 @@
   .sortsel option{background:#101010;color:var(--cream)}
   .shopbar{display:flex;align-items:center;gap:8px;margin:0 0 14px}
   .sinput{flex:1;min-width:0;background:#141414;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:10px 14px;font-size:12px;font-family:inherit}
-  .sinput::placeholder{color:#6f6960}
+  .sinput::placeholder{color:#9a948a}
   .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(12,12,12,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);
     padding:10px 14px;display:none;align-items:center;gap:12px;transform:translateY(100%);transition:transform .3s}
   .stickybar.on{display:flex;transform:translateY(0)}
@@ -554,9 +554,9 @@ html[dir="rtl"] .mainnav{font-size:12px}
 .hero p{font-size:16px;line-height:1.7}
 .card .add,.card .dm{font-size:12px}
 .order-card .actions .btn,.ffoot .btn{font-size:12px}
-.kicker,.sec-head span,.chip,.cols h4,.field label{font-size:12px}
+.kicker,.sec-head span,.chip,.cols h3,.cols h4,.field label{font-size:12px}
 .sheet .sub,.styling .sub,.revs .sub{font-size:12px}
-.card .tag,.sptag{font-size:10px}
+.card .tag,.sptag{font-size:11px}
 .infotag{font-size:11px}
 .sizesline{font-size:11px}
 .line .rm{font-size:12px;color:#a09a8f}
@@ -598,6 +598,7 @@ html[dir="rtl"] .mainnav{font-size:12px}
 
 <div id="home">
 <div class="hero" id="top">
+  <div class="hero-veil" aria-hidden="true"></div>
   <div class="bg"><picture>
     <source media="(max-width:860px)" srcset="hero-mobile.webp">
     <img src="hero-desktop.webp" alt="Divine — evening look" width="1600" height="1067" fetchpriority="high" decoding="async">
@@ -687,9 +688,9 @@ html[dir="rtl"] .mainnav{font-size:12px}
 <section id="contact" class="contact">
   <div class="sec-head rv"><h2>Visit &amp; Contact</h2><span>Two boutiques</span></div>
   <div class="cols">
-    <div class="rv"><h4>El Ekbal</h4><p>25 El Ekbal St.<br>next to McDonald’s<br>Alexandria</p></div>
-    <div class="rv"><h4>Smouha</h4><p>15 Mostafa Kamel St.<br>Smouha<br>Alexandria</p></div>
-    <div class="rv"><h4>Reach us</h4>
+    <div class="rv"><h3>El Ekbal</h3><p>25 El Ekbal St.<br>next to McDonald’s<br>Alexandria</p></div>
+    <div class="rv"><h3>Smouha</h3><p>15 Mostafa Kamel St.<br>Smouha<br>Alexandria</p></div>
+    <div class="rv"><h3>Reach us</h3>
       <p><a href="tel:+2035850360">03 5850360</a><br><a href="tel:+2034272196">03 4272196</a></p>
       <p><a id="igLink" href="https://www.instagram.com/divineboutique.eg/" target="_blank" rel="noopener">@divineboutique.eg</a></p>
     </div>
