@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- sample bar ---------- */
 .sample{position:relative;z-index:60;background:var(--wine);color:#F6E7C8;text-align:center;
-  font-size:13px;line-height:1.5;padding:8px 14px;letter-spacing:.02em}
+  font-size:13px;line-height:1.5;padding:8px 14px;letter-spacing:0}
 .sample b{font-weight:400;opacity:.95}
 @media (max-width:640px){.sample{font-size:13px;padding:7px 12px;line-height:1.45}.sample b{display:block;margin-top:1px;font-size:13px;opacity:.8;direction:ltr;unicode-bidi:isolate}}
 
@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(8,8,10,.72);backdrop-fil
 header .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{display:flex;flex-direction:column;line-height:1}
 .logo b{font-family:Georgia,serif;font-size:20px;letter-spacing:.30em;font-weight:400;color:var(--ink)}
-.logo i{font-style:normal;font-size:13px;letter-spacing:.34em;color:var(--gold);margin-top:6px}
+.logo i{font-style:normal;font-size:13px;letter-spacing:.18em;color:var(--gold);margin-top:6px}
 nav{display:none;gap:30px;font-size:13px;color:var(--mut)}
 nav a{position:relative;padding-block:6px;transition:color .3s}
 nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--gold);
@@ -91,7 +91,7 @@ h1 em{font-style:normal;color:var(--gold2)}
 
 /* ---------- strip ---------- */
 .strip{border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg2)}
-.strip .in{display:flex;gap:0;white-space:nowrap;padding-block:13px;font-size:13px;letter-spacing:.26em;color:var(--mut)}
+.strip .in{display:flex;gap:0;white-space:nowrap;padding-block:13px;font-size:13px;letter-spacing:0;color:var(--mut)}
 .strip span{display:inline-flex;align-items:center;gap:22px;padding-inline:22px}
 .strip span::after{content:"◆";color:var(--gold);font-size:13px;letter-spacing:0}
 @media(prefers-reduced-motion:no-preference){
@@ -135,7 +135,7 @@ section{position:relative}
 .gal a img{width:100%;height:100%;object-fit:cover;transition:all .5s cubic-bezier(.16,1,.3,1) cubic-bezier(.16,1,.3,1)}
 .gal a:hover img{transform:scale(1.05)}
 .gal .cap{position:absolute;inset-inline:0;bottom:0;padding:14px;font-size:13px;color:#EDE6DA;
-  background:linear-gradient(180deg,transparent,rgba(8,8,10,.85));letter-spacing:.08em}
+  background:linear-gradient(180deg,transparent,rgba(8,8,10,.85));letter-spacing:0}
 @media(max-width:899px){
   .gal a:nth-child(1){grid-column:1/-1;aspect-ratio:16/11}
 }
@@ -148,13 +148,13 @@ section{position:relative}
 .rev{background:var(--bg2);border-block:1px solid var(--line)}
 .rev .top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:26px;padding-block:clamp(44px,8vw,80px) 8px}
 .rev .score{font-family:var(--serif);font-size:clamp(56px,15vw,96px);line-height:.9;color:var(--gold2)}
-.rev .score small{font-size:.3em;color:var(--mut);font-family:var(--sans)}
+.rev .score small{font-size:16px;color:var(--mut);font-family:var(--sans)}
 .rev .meta{font-size:13px;color:var(--mut);line-height:2}
 .rev .meta b{color:var(--ink);font-weight:400}
 .qs{display:grid;grid-template-columns:1fr;gap:0;padding-block:clamp(20px,4vw,32px) clamp(40px,7vw,64px)}
 .q{border-top:1px solid var(--line);padding-block:26px}
 .q p{margin:0;font-family:var(--serif);font-size:clamp(17px,4.4vw,21px);line-height:1.85;color:#E8E0D4}
-.q .who{margin-top:14px;font-size:13px;color:var(--mut);letter-spacing:.06em}
+.q .who{margin-top:14px;font-size:13px;color:var(--mut);letter-spacing:0}
 @media(min-width:900px){.qs{grid-template-columns:repeat(3,1fr);gap:0 40px}
   .q{border-top:0;padding-block:20px}.qs{border-top:1px solid var(--line)}}
 
@@ -167,7 +167,7 @@ section{position:relative}
 .info{border-top:1px solid var(--line)}
 .info div{display:flex;justify-content:space-between;gap:20px;padding-block:16px;border-bottom:1px solid var(--line);
   font-size:16px;line-height:1.75}
-.info span{color:var(--mut);font-size:13px;letter-spacing:.14em}
+.info span{color:var(--mut);font-size:13px;letter-spacing:0}
 .info b{font-weight:400}
 @media(min-width:900px){.book-grid{grid-template-columns:1fr 1fr;align-items:center}}
 
@@ -201,9 +201,9 @@ a.btn,button,.btn,.pill,.cta,.add,.dm,.go,.add-btn,.waorder,.book{min-height:44p
 .gal .cap{font-size:12px}
 .q .who,.info span,footer .in{font-size:12px}
 footer .lat{font-size:11px}
-.logo i{font-size:10px}
-.sample{font-size:11px}
-.sample b{font-size:11px}
+.logo i{font-size:11px}
+.sample{font-size:12px}
+.sample b{font-size:12px}
 section{padding-block:64px}
 </style>
 <meta property="og:image" content="https://mariamdady07-pixel.github.io/site-samples/wujoh/hero.jpg">
